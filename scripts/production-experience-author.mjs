@@ -506,7 +506,12 @@ function contentShape(site, route) {
       : null,
     claimEvidence,
     services: site.services || [],
-    proof: (site.differentiators || []).slice(0, 3).map(String),
+    // The authoring content is rendered as a proof band. Bare fragments run
+    // together visually, so normalize each item to a complete sentence.
+    proof: (site.differentiators || []).slice(0, 3).map((value) => {
+      const text = String(value || "").trim();
+      return text && !/[.!?]$/u.test(text) ? `${text}.` : text;
+    }),
     process: (site.conversion?.process || []).slice(0, 4).map(String),
     faqs: (site.conversion?.faqs || []).slice(0, 8),
     locations: dedupeLocations(site.locations),
