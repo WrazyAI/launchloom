@@ -195,16 +195,25 @@
 }
 
 /* The services index hero must stack on mobile. A generated two-column grid
-   at 390px squeezes the copy into a sliver and can place the image over it. */
+   at 390px squeezed the copy into a zero-width sliver, leaving the H1 with no
+   rendered width even though it was present in the DOM. Use block flow so no
+   authored grid template can collapse the heading. */
 @media (max-width: 719px) {
   [data-services-index-hero] > div {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 24px !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: normal !important;
   }
 
   [data-services-index-hero] > div > * {
+    width: auto !important;
+    max-width: 100% !important;
     min-width: 0;
+  }
+
+  [data-services-index-hero] > div > * + * {
+    margin-top: 24px;
   }
 }
 
