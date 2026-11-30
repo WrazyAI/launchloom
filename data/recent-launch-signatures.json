@@ -1,42 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-30T20:45:00.211Z",
+  "updatedAt": "2026-11-30T21:54:22.853Z",
   "launches": [
-    {
-      "id": "2026-11-11-cedar-stone-plumbing-attempt-278-run-43086631930-attempt-1",
-      "launchedAt": "2026-11-11T19:47:38.885Z",
-      "stage": "attempt",
-      "reservationKey": "278-run-43086631930-attempt-1",
-      "businessName": "Cedar & Stone Plumbing",
-      "businessKind": "home-services",
-      "recipe": "local-trades",
-      "packId": "bold-utility",
-      "variantId": "portrait",
-      "layoutFingerprint": "bold-utility|portrait|utility-pill|guided-portrait|embedded-qualifier|service-grid|quiet-ledger|conversation-handoff|humanist-calm|human-context|conversational|restrained|css|0|guided-stack|hero/conversion/services/about/trust/social-proof/faq/location-map/contact",
-      "creativeFamilyId": "",
-      "referenceFamilyId": "",
-      "routeFamilyIds": [
-        "colorlib-fixwell-quote-desk",
-        "typographic-poster",
-        "utility-diagnostic",
-        "web-homeservices-morris-jenkins",
-        "web-homeservices-roto-rooter"
-      ],
-      "heroArchetypes": [
-        "image-overlay",
-        "split-form"
-      ],
-      "referenceIds": [
-        "colorlib-fixwell-quote-desk",
-        "web-homeservices-morris-jenkins",
-        "web-homeservices-roto-rooter"
-      ],
-      "routeSignatures": [
-        "call-forward-trade-utility-navigation|hero-integrated-quote-form|problem-oriented-service-index|bold-practical-grotesk|quote-opening-to-needs-to-coverage-to-process-to-questions|bright-work-context-image-with-soft-overlay",
-        "compact two-tier blue-and-white navigation with service categories and a high-co|a deep-blue campaign poster places a uniformed technician beside a bold home-com|large blue service tiles with yellow borders and unmistakable pictograms|heavy rounded sans statements with compact explanatory sans|service navigation -> technician campaign hero -> three service category tiles -|friendly uniformed technician photography and household-service scenes",
-        "stacked utility navigation with a location action, service menus, and a red sche|a pale-lavender split stage pairs a service van and technician with a large phon|four illustrated service tiles for urgent plumbing, water damage, drains, and wa|condensed uppercase sans headings with plain sans explanations|utility navigation -> split service hero -> diagonal purple service grid -> tech|documentary van and technician photographs, followed by service and customer sce"
-      ]
-    },
     {
       "id": "2026-11-11-cedar-stone-plumbing-attempt-278-run-43110671669-attempt-1",
       "launchedAt": "2026-11-11T22:25:01.179Z",
@@ -1783,45 +1748,44 @@
         "compact-architectural-index|featured-project-tableau-with-metadata|capabilities-after-project-index-and-principles|restrained-neutral-grotesk|featured-work-to-practice-to-project-archive-to-enquiry|archival-project-image-with-ruled-metadata",
         "micro-wordmark-and-restrained-anchors|graphic-opening-field-before-practice-statement|type-led-service-index-after-project-collage|expressive-grotesk-with-editorial-accents|graphic-open-to-practice-to-asymmetric-projects-to-services-to-dark-close|asymmetric-project-collage-with-line-drawing-notes"
       ]
+    },
+    {
+      "id": "2026-11-30-silt-line-architecture-studio-attempt-314-run-46520530215-attempt-1",
+      "launchedAt": "2026-11-30T21:54:22.850Z",
+      "stage": "attempt",
+      "reservationKey": "314-run-46520530215-attempt-1",
+      "businessName": "Silt & Line Architecture Studio",
+      "businessKind": "architecture",
+      "recipe": "general-editorial",
+      "packId": "bold-utility",
+      "variantId": "portrait",
+      "layoutFingerprint": "bold-utility|portrait|utility-pill|guided-portrait|embedded-qualifier|service-grid|quiet-ledger|conversation-handoff|humanist-calm|human-context|conversational|restrained|css|0|guided-stack|hero/conversion/services/about/trust/social-proof/faq/location-map/contact",
+      "creativeFamilyId": "",
+      "referenceFamilyId": "",
+      "routeFamilyIds": [
+        "architecture-cinematic-interior-opening",
+        "architecture-uncaptioned-room-image-opening",
+        "archive-rail",
+        "colorlib-drafthouse-atlas",
+        "guided-conversation"
+      ],
+      "heroArchetypes": [
+        "image-overlay"
+      ],
+      "referenceIds": [
+        "colorlib-drafthouse-atlas",
+        "web-architecture-indie-interiors",
+        "web-architecture-simpson-studio"
+      ],
+      "routeSignatures": [
+        "A compact wordmark and thin, widely spaced project, studio, services and contact|A large, uncaptioned interior photograph leads, followed by a left-aligned studi|Use a vertical, editorial service stack for the studio's disciplines, not unifor|Restrained modern sans; modest but confident headings, narrow body measure and g|image-led opening -> studio promise and work action -> integrated process split |Large architectural photographs alternate with quiet text blocks; a low, horizon",
+        "Fine uppercase navigation and a monogram-like mark rest over a light, low-profil|An immersive warm interior opening with small centered serif copy gives way to a|Explain interior design and procurement in one considered editorial chapter, the|Small elegant serif headings and uppercase labels, with narrow calm paragraphs a|immersive opening photograph -> introductory statement band -> studio split -> s|Full-height residential interiors alternate with copy and a three-image project",
+        "compact-architectural-index|featured-project-tableau-with-metadata|capabilities-after-project-index-and-principles|restrained-neutral-grotesk|featured-work-to-practice-to-project-archive-to-enquiry|archival-project-image-with-ruled-metadata"
+      ]
     }
   ],
   "launchesByBusinessKind": {
     "home-services": [
-      {
-        "id": "2026-11-11-cedar-stone-plumbing-attempt-278-run-43064737383-attempt-1",
-        "launchedAt": "2026-11-11T17:13:20.118Z",
-        "stage": "attempt",
-        "reservationKey": "278-run-43064737383-attempt-1",
-        "businessName": "Cedar & Stone Plumbing",
-        "businessKind": "home-services",
-        "recipe": "local-trades",
-        "packId": "kinetic-poster",
-        "variantId": "standard",
-        "layoutFingerprint": "kinetic-poster|standard|command-bar|poster-split|quick-request|diagnostic-list|evidence-strip|action-poster|graphic-impact|bold-documentary|kinetic|still|css|0|poster-stack|hero/conversion/services/coverage/process/social-proof/faq/location-map/contact",
-        "creativeFamilyId": "",
-        "referenceFamilyId": "",
-        "routeFamilyIds": [
-          "colorlib-fixwell-quote-desk",
-          "typographic-poster",
-          "utility-diagnostic",
-          "web-homeservices-morris-jenkins",
-          "web-homeservices-roto-rooter"
-        ],
-        "heroArchetypes": [
-          "image-overlay",
-          "split-form"
-        ],
-        "referenceIds": [
-          "colorlib-fixwell-quote-desk",
-          "web-homeservices-morris-jenkins",
-          "web-homeservices-roto-rooter"
-        ],
-        "routeSignatures": [
-          "call-forward-trade-utility-navigation|hero-integrated-quote-form|problem-oriented-service-index|bold-practical-grotesk|quote-opening-to-needs-to-coverage-to-process-to-questions|bright-work-context-image-with-soft-overlay",
-          "compact two-tier blue-and-white navigation with service categories and a high-co|a deep-blue campaign poster places a uniformed technician beside a bold home-com|large blue service tiles with yellow borders and unmistakable pictograms|heavy rounded sans statements with compact explanatory sans|service navigation -> technician campaign hero -> three service category tiles -|friendly uniformed technician photography and household-service scenes",
-          "stacked utility navigation with a location action, service menus, and a red sche|a pale-lavender split stage pairs a service van and technician with a large phon|four illustrated service tiles for urgent plumbing, water damage, drains, and wa|condensed uppercase sans headings with plain sans explanations|utility navigation -> split service hero -> diagonal purple service grid -> tech|documentary van and technician photographs, followed by service and customer sce"
-        ]
-      },
       {
         "id": "2026-11-11-cedar-stone-plumbing-attempt-278-run-43086631930-attempt-1",
         "launchedAt": "2026-11-11T19:47:38.885Z",
@@ -2328,6 +2292,41 @@
           "deep green wordmark and direct service navigation|split-media|service grid followed by a clear contact close|large clean sans heading with a calm local-service voice|navigation -> split-hero -> about -> service-grid -> team -> contact-form -> tes|wide garden photography and approved service imagery",
           "light service navigation with a strong quote control and a slim offer strip|a dark-green photographic stage with a technician in a yard and a bright lime ca|small pest-category pictograms and a three-part inspection-treatment-communicati|rounded modern sans statements with calm small explanatory copy|service navigation -> technician-led image hero -> four prevention benefits -> p|technician and home-garden scenes framed by organic leaf and lawn imagery",
           "thin red availability strip over a white service bar with a yellow booking contr|a garage and electrician photograph is interrupted by a red halftone message cir|dark squared tiles with yellow line icons and short task labels|bold compact sans headings and short neutral supporting copy|service navigation -> photo and halftone opening -> black electrical service gri|uniformed electrician photographs in large circular crops plus household electri"
+        ]
+      },
+      {
+        "id": "2026-11-11-cedar-stone-plumbing-attempt-278-run-43064737383-attempt-1",
+        "launchedAt": "2026-11-11T17:13:20.118Z",
+        "stage": "attempt",
+        "reservationKey": "278-run-43064737383-attempt-1",
+        "businessName": "Cedar & Stone Plumbing",
+        "businessKind": "home-services",
+        "recipe": "local-trades",
+        "packId": "kinetic-poster",
+        "variantId": "standard",
+        "layoutFingerprint": "kinetic-poster|standard|command-bar|poster-split|quick-request|diagnostic-list|evidence-strip|action-poster|graphic-impact|bold-documentary|kinetic|still|css|0|poster-stack|hero/conversion/services/coverage/process/social-proof/faq/location-map/contact",
+        "creativeFamilyId": "",
+        "referenceFamilyId": "",
+        "routeFamilyIds": [
+          "colorlib-fixwell-quote-desk",
+          "typographic-poster",
+          "utility-diagnostic",
+          "web-homeservices-morris-jenkins",
+          "web-homeservices-roto-rooter"
+        ],
+        "heroArchetypes": [
+          "image-overlay",
+          "split-form"
+        ],
+        "referenceIds": [
+          "colorlib-fixwell-quote-desk",
+          "web-homeservices-morris-jenkins",
+          "web-homeservices-roto-rooter"
+        ],
+        "routeSignatures": [
+          "call-forward-trade-utility-navigation|hero-integrated-quote-form|problem-oriented-service-index|bold-practical-grotesk|quote-opening-to-needs-to-coverage-to-process-to-questions|bright-work-context-image-with-soft-overlay",
+          "compact two-tier blue-and-white navigation with service categories and a high-co|a deep-blue campaign poster places a uniformed technician beside a bold home-com|large blue service tiles with yellow borders and unmistakable pictograms|heavy rounded sans statements with compact explanatory sans|service navigation -> technician campaign hero -> three service category tiles -|friendly uniformed technician photography and household-service scenes",
+          "stacked utility navigation with a location action, service menus, and a red sche|a pale-lavender split stage pairs a service van and technician with a large phon|four illustrated service tiles for urgent plumbing, water damage, drains, and wa|condensed uppercase sans headings with plain sans explanations|utility navigation -> split service hero -> diagonal purple service grid -> tech|documentary van and technician photographs, followed by service and customer sce"
         ]
       },
       {
@@ -4032,6 +4031,40 @@
           "A compact wordmark and thin, widely spaced project, studio, services and contact|A large, uncaptioned interior photograph leads, followed by a left-aligned studi|Use a vertical, editorial service stack for the studio's disciplines, not unifor|Restrained modern sans; modest but confident headings, narrow body measure and g|image-led opening -> studio promise and work action -> integrated process split |Large architectural photographs alternate with quiet text blocks; a low, horizon",
           "compact-architectural-index|featured-project-tableau-with-metadata|capabilities-after-project-index-and-principles|restrained-neutral-grotesk|featured-work-to-practice-to-project-archive-to-enquiry|archival-project-image-with-ruled-metadata",
           "micro-wordmark-and-restrained-anchors|graphic-opening-field-before-practice-statement|type-led-service-index-after-project-collage|expressive-grotesk-with-editorial-accents|graphic-open-to-practice-to-asymmetric-projects-to-services-to-dark-close|asymmetric-project-collage-with-line-drawing-notes"
+        ]
+      },
+      {
+        "id": "2026-11-30-silt-line-architecture-studio-attempt-314-run-46520530215-attempt-1",
+        "launchedAt": "2026-11-30T21:54:22.850Z",
+        "stage": "attempt",
+        "reservationKey": "314-run-46520530215-attempt-1",
+        "businessName": "Silt & Line Architecture Studio",
+        "businessKind": "architecture",
+        "recipe": "general-editorial",
+        "packId": "bold-utility",
+        "variantId": "portrait",
+        "layoutFingerprint": "bold-utility|portrait|utility-pill|guided-portrait|embedded-qualifier|service-grid|quiet-ledger|conversation-handoff|humanist-calm|human-context|conversational|restrained|css|0|guided-stack|hero/conversion/services/about/trust/social-proof/faq/location-map/contact",
+        "creativeFamilyId": "",
+        "referenceFamilyId": "",
+        "routeFamilyIds": [
+          "architecture-cinematic-interior-opening",
+          "architecture-uncaptioned-room-image-opening",
+          "archive-rail",
+          "colorlib-drafthouse-atlas",
+          "guided-conversation"
+        ],
+        "heroArchetypes": [
+          "image-overlay"
+        ],
+        "referenceIds": [
+          "colorlib-drafthouse-atlas",
+          "web-architecture-indie-interiors",
+          "web-architecture-simpson-studio"
+        ],
+        "routeSignatures": [
+          "A compact wordmark and thin, widely spaced project, studio, services and contact|A large, uncaptioned interior photograph leads, followed by a left-aligned studi|Use a vertical, editorial service stack for the studio's disciplines, not unifor|Restrained modern sans; modest but confident headings, narrow body measure and g|image-led opening -> studio promise and work action -> integrated process split |Large architectural photographs alternate with quiet text blocks; a low, horizon",
+          "Fine uppercase navigation and a monogram-like mark rest over a light, low-profil|An immersive warm interior opening with small centered serif copy gives way to a|Explain interior design and procurement in one considered editorial chapter, the|Small elegant serif headings and uppercase labels, with narrow calm paragraphs a|immersive opening photograph -> introductory statement band -> studio split -> s|Full-height residential interiors alternate with copy and a three-image project",
+          "compact-architectural-index|featured-project-tableau-with-metadata|capabilities-after-project-index-and-principles|restrained-neutral-grotesk|featured-work-to-practice-to-project-archive-to-enquiry|archival-project-image-with-ruled-metadata"
         ]
       }
     ],
