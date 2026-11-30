@@ -446,12 +446,19 @@ export class GenerationLedger extends DurableObject<GenerationLedgerEnvironment>
         business_name: string | null;
         preview_url: string | null;
         production_url: string | null;
+        repo: string | null;
       }>(
-        "SELECT issue_number, business_name, preview_url, production_url FROM generations WHERE generation_id = ? LIMIT 1",
+        "SELECT issue_number, business_name, preview_url, production_url, repo FROM generations WHERE generation_id = ? LIMIT 1",
         `issue:${issueNumber}`,
       )
       .toArray()[0];
     return row && row.issue_number === issueNumber ? row : null;
+  }
+
+  /** Client repository for an intake issue, when the trusted ledger recorded it. */
+  async issueRepository(issueNumber: number): Promise<string | null> {
+    const row = this.issueGeneration(issueNumber);
+    return row?.repo ?? null;
   }
 
   /** Verified issue-scoped preview recorded by the trusted completion ingest. */
