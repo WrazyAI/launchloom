@@ -42,6 +42,28 @@ describe("client image art direction", () => {
     expect(prompt).not.toContain("Photograph of");
   });
 
+  it("asks for a furnished cutaway room study for illustrative architecture", () => {
+    const prompt = promptFor(
+      {
+        ...fixture(),
+        businessKind: "architecture",
+        industry: "architecture",
+        services: [{ name: "Custom home design" }],
+        style: {
+          ...(fixture().style || {}),
+          artDirection:
+            "Use original abstract plans or contextual concept imagery marked illustrative.",
+        },
+      },
+      { referenceDna: { familyId: "editorial-monument" } },
+      { id: "hero", focal: "Keep the subject in a central safe crop." },
+    );
+    expect(prompt.startsWith("Illustration of")).toBe(true);
+    expect(prompt).toContain("furnished architectural cutaway room study");
+    expect(prompt).toContain("material depth");
+    expect(prompt).not.toContain("abstract floor plan");
+  });
+
   it("keeps photographic prompts when no illustrative policy is supplied", () => {
     const prompt = promptFor(
       fixture(),
