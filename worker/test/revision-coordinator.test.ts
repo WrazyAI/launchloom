@@ -682,6 +682,7 @@ describe("agent follow-up apply", () => {
       baseSha: preview.sha,
       baseDeploymentId: preview.deploymentId,
       brief: suggestion.brief,
+      feedbackText: "Move the action.",
       suggestionId,
     });
     expect(accepted).toMatchObject({ ok: true, queueStatus: "started" });
@@ -694,6 +695,7 @@ describe("agent follow-up apply", () => {
       baseSha: preview.sha,
       baseDeploymentId: preview.deploymentId,
       brief: suggestion.brief,
+      feedbackText: "Move the action.",
       suggestionId,
     });
     expect(duplicate).toMatchObject({ ok: true, queueStatus: "duplicate" });
@@ -704,6 +706,7 @@ describe("agent follow-up apply", () => {
       baseSha: "d".repeat(40),
       baseDeploymentId: "old",
       brief: suggestion.brief,
+      feedbackText: "Move the action.",
       suggestionId,
     });
     expect(stale).toMatchObject({ ok: false, code: "preview_base_moved" });
@@ -774,6 +777,7 @@ describe("agent follow-up completion atomicity", () => {
       baseSha: basePreview.sha,
       baseDeploymentId: basePreview.deploymentId,
       brief: "Issue\nThe action is hidden.",
+      feedbackText: "Move the action.",
       suggestionId,
     });
     await coordinator.claim("atomic-1");

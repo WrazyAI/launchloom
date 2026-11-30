@@ -62,7 +62,7 @@ jobs:
           git clone "https://x-access-token:${GITHUB_ORG_TOKEN}@github.com/${CLIENT_REPO}.git" "$RUNNER_TEMP/client"
           git -C "$RUNNER_TEMP/client" fetch origin "$BASE_SHA"
           git -C "$RUNNER_TEMP/client" checkout --detach "$BASE_SHA"
-          jq -r '.brief' "$RUNNER_TEMP/agent-request.json" > "$RUNNER_TEMP/agent-feedback.txt"
+          jq -r '.feedback // .brief' "$RUNNER_TEMP/agent-request.json" > "$RUNNER_TEMP/agent-feedback.txt"
           test -s "$RUNNER_TEMP/agent-feedback.txt"
           echo "sha=$BASE_SHA" >> "$GITHUB_OUTPUT"
       - name: Apply the approved brief
