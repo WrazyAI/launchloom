@@ -941,7 +941,7 @@ export function promptFor(site, route, placement) {
   const familyScene = familySceneNouns[routeFamilyId];
   const sceneNoun = imageryPolicy.illustrative
     ? architectural
-      ? "a concept study with an abstract floor plan, axonometric linework, and a tactile material sample"
+      ? "a furnished architectural cutaway room study with material depth, daylight, and visible illustration linework"
       : `a concept study for ${firstService} with visible drawing and diagram qualities`
     : homeServices
       ? "a close tactile still life of copper and brass pipe fittings, a well-used wrench, and a clean workbench in soft daylight"
