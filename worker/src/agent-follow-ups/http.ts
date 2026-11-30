@@ -2,6 +2,7 @@ import type {
   AgentRunEvidence,
   AgentSuggestion,
   AgentSuggestionInput,
+  AgentThreadPage,
   PreviewDelivery,
 } from "../../../src/lib/agent-follow-ups";
 import { buildRevisionBrief } from "./brief";
@@ -116,6 +117,11 @@ export function parseRunEvidence(value: unknown): AgentRunEvidence | null {
     return null;
   const preview = body.preview === null ? null : parsePreviewDelivery(body.preview);
   if (body.preview !== null && !preview) return null;
+  if (
+    preview &&
+    (preview.repository !== repository || preview.attemptId !== attemptId)
+  )
+    return null;
   return {
     attemptId,
     repository,
@@ -264,16 +270,7 @@ type AdminFollowUpEnv = {
   };
   REVISION_COORDINATOR: {
     getByName(name: string): {
-      readAgentThread(repo: string): Promise<{
-        messages: Array<{
-          role: string;
-          text: string;
-          suggestions: AgentSuggestion[];
-        }>;
-        latestEvidence: AgentRunEvidence | null;
-        latestPreview: PreviewDelivery | null;
-        writable: boolean;
-      }>;
+      readAgentThread(repo: string): Promise<AgentThreadPage>;
       agentRunEvidence(
         repo: string,
         attemptId: string,
@@ -424,6 +421,31 @@ async function applyAgentSuggestion(
   );
 }
 
+async function projectAgentThread(
+  thread: AgentThreadPage,
+  attempt: { attemptId: string; deliveryStatus?: string },
+  coordinator: {
+    agentRunEvidence(
+      repo: string,
+      attemptId: string,
+    ): Promise<AgentRunEvidence | null>;
+  },
+  repository: string,
+): Promise<AgentThreadPage> {
+  thread.latestEvidence = await coordinator.agentRunEvidence(
+    repository,
+    attempt.attemptId,
+  );
+  if (
+    !["preview_ready", "published"].includes(
+      String(attempt.deliveryStatus),
+    ) ||
+    thread.latestPreview?.attemptId !== attempt.attemptId
+  )
+    thread.writable = false;
+  return thread;
+}
+
 export async function agentFollowUpsAdmin(
   request: Request,
   env: AdminFollowUpEnv,
@@ -487,17 +509,14 @@ export async function agentFollowUpsAdmin(
   );
   if (request.method === "GET") {
     const thread = await coordinator.readAgentThread(attempt.repository);
-    const selectedEvidence = await coordinator.agentRunEvidence(
-      attempt.repository,
-      attempt.attemptId,
-    );
-    thread.latestEvidence = selectedEvidence;
-    if (
-      !["preview_ready", "published"].includes(String(attempt.deliveryStatus)) ||
-      thread.latestPreview?.attemptId !== attempt.attemptId
-    )
-      thread.writable = false;
-    return json({ thread });
+    return json({
+      thread: await projectAgentThread(
+        thread,
+        attempt,
+        coordinator,
+        attempt.repository,
+      ),
+    });
   }
   if (!env.OPENCODE_GO_API_KEY)
     return json(
@@ -528,7 +547,14 @@ export async function agentFollowUpsAdmin(
   );
   if (reservation.duplicate) {
     const thread = await coordinator.readAgentThread(attempt.repository);
-    return json({ thread });
+    return json({
+      thread: await projectAgentThread(
+        thread,
+        attempt,
+        coordinator,
+        attempt.repository,
+      ),
+    });
   }
   const current = await coordinator.readAgentThread(attempt.repository);
   const selectedEvidence = await coordinator.agentRunEvidence(
@@ -614,10 +640,13 @@ export async function agentFollowUpsAdmin(
     suggestions,
   });
   const thread = await coordinator.readAgentThread(attempt.repository);
-  if (
-    !["preview_ready", "published"].includes(String(attempt.deliveryStatus)) ||
-    thread.latestPreview?.attemptId !== attempt.attemptId
-  )
-    thread.writable = false;
-  return json({ ok: true, thread });
+  return json({
+    ok: true,
+    thread: await projectAgentThread(
+      thread,
+      attempt,
+      coordinator,
+      attempt.repository,
+    ),
+  });
 }
