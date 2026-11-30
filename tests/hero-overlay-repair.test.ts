@@ -98,6 +98,16 @@ describe("media focus plate correction", () => {
     expect(css).toContain("outline-offset: -4px !important");
   });
 
+  it("gives utility-page hover and focus controls an opaque pair", () => {
+    const css = mediaFocusRepairCss();
+    expect(css).toContain(
+      'body[data-ll-route^="/services"] :is(a, button, summary):is(:hover, :focus-visible)',
+    );
+    expect(css).toContain(
+      "form :is(input, textarea, select):is(:hover, :focus-visible)",
+    );
+  });
+
   it("replaces the managed block without duplicating it", () => {
     const first = withMediaFocusCorrection("body { color: #111; }");
     const second = withMediaFocusCorrection(first);

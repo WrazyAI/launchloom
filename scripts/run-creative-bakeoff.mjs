@@ -671,6 +671,13 @@ export function hardFailures(
       requiresImageOverlay &&
       evidence.heroActionBottom > evidence.viewportHeight + 1 &&
       "hero action exceeds mobile viewport for an image-overlay route",
+    // A declared media region with no raster media is an image-led hero that
+    // collapsed into a graphic band. It cannot pass as clean: the approved
+    // imagery contract was not met, and the repair loop must restore the
+    // generated media rather than restyle the stand-in.
+    requiresImageOverlay &&
+      evidence.heroMediaVisualCount === 0 &&
+      "image-led hero rendered no approved media",
     requiresFloatingCopy &&
       heroCardCoverageFinding(evidence, {
         mobile: viewport.name === "mobile",
