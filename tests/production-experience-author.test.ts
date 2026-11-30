@@ -1463,6 +1463,20 @@ export default function Experience`,
     );
   });
 
+  it("punctuates differentiator proof items as complete sentences", () => {
+    const manifest = buildCreativeContentManifest({
+      ...site,
+      differentiators: [
+        "Studies how daylight and circulation shape the brief",
+        "Discusses site constraints before committing.",
+      ],
+    });
+    expect(manifest.values.proof).toEqual([
+      "Studies how daylight and circulation shape the brief.",
+      "Discusses site constraints before committing.",
+    ]);
+  });
+
   it("keeps the client visual brief alongside sealed content", () => {
     const manifest = buildCreativeContentManifest({
       ...site,
