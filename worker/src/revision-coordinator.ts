@@ -97,6 +97,7 @@ export type AgentFollowUpRequest = {
   baseSha: string;
   baseDeploymentId: string;
   brief: string;
+  feedbackText: string;
   suggestionId: string;
 };
 
@@ -126,6 +127,7 @@ export type ClaimResult = {
   request?: {
     source: "feedback" | "agent_follow_up";
     brief: string | null;
+    feedback: string;
     baseSha: string | null;
     baseDeploymentId: string | null;
     suggestionId: string | null;
@@ -1792,7 +1794,7 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
       reviewedPage: preview.previewUrl,
       reviewedSha: input.baseSha,
       category: "Agent follow-up",
-      feedback: input.brief,
+      feedback: input.feedbackText,
       source: "agent_follow_up",
       brief: input.brief,
       baseSha: input.baseSha,
@@ -1998,6 +2000,7 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
             request: {
               source: row.source,
               brief: row.brief,
+              feedback: row.feedback,
               baseSha: row.base_sha,
               baseDeploymentId: row.base_deployment_id,
               suggestionId: row.suggestion_id,
