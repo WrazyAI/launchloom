@@ -1265,7 +1265,8 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
     const writable =
       latestPreview !== null &&
       latestEvidence?.preview?.deploymentId === latestPreview.deploymentId &&
-      latestEvidence?.preview?.previewUrl === latestPreview.previewUrl;
+      latestEvidence?.preview?.previewUrl === latestPreview.previewUrl &&
+      latestEvidence?.preview?.sha === latestPreview.sha;
     return {
       repository: repo,
       messages: rows.map((row) => ({
@@ -1966,6 +1967,19 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
     if (!row) return { run: false, status: "missing" };
     if (row.status !== "dispatched" && row.status !== "dispatching")
       return { run: false, status: row.status };
+    if (row.source === "agent_follow_up") {
+      const preview = await this.latestPreviewDelivery(row.repo);
+      if (
+        !preview ||
+        preview.sha !== row.base_sha ||
+        preview.deploymentId !== row.base_deployment_id
+      ) {
+        await this.markFailed(row, "The preview moved before the revision started.");
+        await this.promoteQueued();
+        await this.scheduleCoordinatorAlarm();
+        return { run: false, status: "failed" };
+      }
+    }
     const now = Date.now();
     this.ctx.storage.sql.exec(
       "UPDATE revision_requests SET status = 'running', started_at = ? WHERE request_id = ?",
@@ -2019,6 +2033,13 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
         throw new Error("Only an agent follow-up can record a preview result.");
       if (row.base_sha && row.base_sha !== result.baseSha)
         throw new Error("Revision result does not match the pinned base.");
+      const currentPreview = await this.latestPreviewDelivery(row.repo);
+      if (
+        currentPreview &&
+        (currentPreview.sha !== row.base_sha ||
+          currentPreview.deploymentId !== row.base_deployment_id)
+      )
+        throw new Error("A newer preview exists for this site.");
     }
     let promoted = row.promoted_request_id
       ? this.row(row.promoted_request_id)
