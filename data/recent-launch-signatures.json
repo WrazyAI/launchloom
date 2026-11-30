@@ -1,43 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-30T17:49:42.281Z",
+  "updatedAt": "2026-11-30T18:48:02.551Z",
   "launches": [
-    {
-      "id": "2026-11-05-brightline-dental-care-attempt-261-run-42076154750-attempt-1",
-      "launchedAt": "2026-11-05T17:42:50.147Z",
-      "stage": "attempt",
-      "reservationKey": "261-run-42076154750-attempt-1",
-      "businessName": "Brightline Dental Care",
-      "businessKind": "dental",
-      "recipe": "care-editorial",
-      "packId": "kinetic-poster",
-      "variantId": "full-bleed",
-      "layoutFingerprint": "kinetic-poster|full-bleed|command-bar|poster-full-bleed|quick-request|problem-grid|evidence-strip|action-poster|graphic-impact|bold-documentary|kinetic|still|css|0|poster-stack|hero/conversion/services/process/coverage/social-proof/faq/location-map/contact",
-      "creativeFamilyId": "",
-      "referenceFamilyId": "",
-      "routeFamilyIds": [
-        "attested-omp-dental-editorial",
-        "editorial-monument",
-        "guided-conversation",
-        "html5up-dimension-clinic",
-        "web-dental-gartside-street-family"
-      ],
-      "heroArchetypes": [
-        "image-led-editorial",
-        "image-overlay",
-        "split-media-copy"
-      ],
-      "referenceIds": [
-        "attested-one-manor-place-dental",
-        "html5up-dental-dimension",
-        "web-dental-gartside-street"
-      ],
-      "routeSignatures": [
-        "centered-segmented-care-menu|single-screen-full-bleed-clinic-interior-with-centered-wordmark|segmented-index-opening-detail-panels|high-contrast-editorial-serif-with-tracked-sans-labels|one-screen-opening-to-selectable-service-panels-to-enquiry|full-bleed-generated-clinical-interior-and-panel-editorial-image",
-        "dark bar with direct consultation and contact routes|deep navy welcome panel balancing a large portrait or clinic image|distinct treatment groups after the opening narrative|elegant high-contrast serif headlines with clear sans body|dark opening -> welcome statement -> practice story -> treatment index -> facili|practice rooms and people arranged as editorial panels",
-        "quiet-dental-utility-links|stacked-neighborhood-promise-beside-clinic-portrait|ruled-dental-service-index-with-expandable-scope|botanical-editorial-serif|intro-to-practice-to-team-to-services-to-family-questions|practice-and-team-photography-with-an-illustrated-detail"
-      ]
-    },
     {
       "id": "2026-11-10-alder-iron-plumbing-co-attempt-217-run-42726217139-attempt-1",
       "launchedAt": "2026-11-10T00:16:22.545Z",
@@ -1782,10 +1746,81 @@
         "A small emblem on the left and compact uppercase portfolio, studio, shop, news a|A full-width interior photograph carries a very large white serif studio title a|Lead with photographic discipline gateways, then explain the approach through a |Expressive high-contrast serif display and section titles paired with small, mea|room photograph and oversized title -> cream craft statement -> three-image disc|Immersive furnished-room photographs, three adjacent feature images, a maker por",
         "Fine uppercase navigation and a monogram-like mark rest over a light, low-profil|An immersive warm interior opening with small centered serif copy gives way to a|Explain interior design and procurement in one considered editorial chapter, the|Small elegant serif headings and uppercase labels, with narrow calm paragraphs a|immersive opening photograph -> introductory statement band -> studio split -> s|Full-height residential interiors alternate with copy and a three-image project"
       ]
+    },
+    {
+      "id": "2026-11-30-silt-line-architecture-studio-attempt-314-run-46487356281-attempt-1",
+      "launchedAt": "2026-11-30T18:48:02.547Z",
+      "stage": "attempt",
+      "reservationKey": "314-run-46487356281-attempt-1",
+      "businessName": "Silt & Line Architecture Studio",
+      "businessKind": "architecture",
+      "recipe": "general-editorial",
+      "packId": "bold-utility",
+      "variantId": "portrait",
+      "layoutFingerprint": "bold-utility|portrait|utility-pill|guided-portrait|embedded-qualifier|service-grid|quiet-ledger|conversation-handoff|humanist-calm|human-context|conversational|restrained|css|0|guided-stack|hero/conversion/services/about/trust/social-proof/faq/location-map/contact",
+      "creativeFamilyId": "",
+      "referenceFamilyId": "",
+      "routeFamilyIds": [
+        "architecture-bottom-anchored-serif-image-title",
+        "architecture-uncaptioned-room-image-opening",
+        "guided-conversation",
+        "lapa-mesh-architects-editorial",
+        "market-collage"
+      ],
+      "heroArchetypes": [
+        "image-overlay",
+        "text-led-editorial"
+      ],
+      "referenceIds": [
+        "lapa-mesh-architects-editorial",
+        "web-architecture-simpson-studio",
+        "web-architecture-studio-peake"
+      ],
+      "routeSignatures": [
+        "A compact wordmark and thin, widely spaced project, studio, services and contact|A large, uncaptioned interior photograph leads, followed by a left-aligned studi|Use a vertical, editorial service stack for the studio's disciplines, not unifor|Restrained modern sans; modest but confident headings, narrow body measure and g|image-led opening -> studio promise and work action -> integrated process split |Large architectural photographs alternate with quiet text blocks; a low, horizon",
+        "A small emblem on the left and compact uppercase portfolio, studio, shop, news a|A full-width interior photograph carries a very large white serif studio title a|Lead with photographic discipline gateways, then explain the approach through a |Expressive high-contrast serif display and section titles paired with small, mea|room photograph and oversized title -> cream craft statement -> three-image disc|Immersive furnished-room photographs, three adjacent feature images, a maker por",
+        "micro-wordmark-and-restrained-anchors|graphic-opening-field-before-practice-statement|type-led-service-index-after-project-collage|expressive-grotesk-with-editorial-accents|graphic-open-to-practice-to-asymmetric-projects-to-services-to-dark-close|asymmetric-project-collage-with-line-drawing-notes"
+      ]
     }
   ],
   "launchesByBusinessKind": {
     "dental": [
+      {
+        "id": "2026-11-05-brightline-dental-care-attempt-261-run-42076154750-attempt-1",
+        "launchedAt": "2026-11-05T17:42:50.147Z",
+        "stage": "attempt",
+        "reservationKey": "261-run-42076154750-attempt-1",
+        "businessName": "Brightline Dental Care",
+        "businessKind": "dental",
+        "recipe": "care-editorial",
+        "packId": "kinetic-poster",
+        "variantId": "full-bleed",
+        "layoutFingerprint": "kinetic-poster|full-bleed|command-bar|poster-full-bleed|quick-request|problem-grid|evidence-strip|action-poster|graphic-impact|bold-documentary|kinetic|still|css|0|poster-stack|hero/conversion/services/process/coverage/social-proof/faq/location-map/contact",
+        "creativeFamilyId": "",
+        "referenceFamilyId": "",
+        "routeFamilyIds": [
+          "attested-omp-dental-editorial",
+          "editorial-monument",
+          "guided-conversation",
+          "html5up-dimension-clinic",
+          "web-dental-gartside-street-family"
+        ],
+        "heroArchetypes": [
+          "image-led-editorial",
+          "image-overlay",
+          "split-media-copy"
+        ],
+        "referenceIds": [
+          "attested-one-manor-place-dental",
+          "html5up-dental-dimension",
+          "web-dental-gartside-street"
+        ],
+        "routeSignatures": [
+          "centered-segmented-care-menu|single-screen-full-bleed-clinic-interior-with-centered-wordmark|segmented-index-opening-detail-panels|high-contrast-editorial-serif-with-tracked-sans-labels|one-screen-opening-to-selectable-service-panels-to-enquiry|full-bleed-generated-clinical-interior-and-panel-editorial-image",
+          "dark bar with direct consultation and contact routes|deep navy welcome panel balancing a large portrait or clinic image|distinct treatment groups after the opening narrative|elegant high-contrast serif headlines with clear sans body|dark opening -> welcome statement -> practice story -> treatment index -> facili|practice rooms and people arranged as editorial panels",
+          "quiet-dental-utility-links|stacked-neighborhood-promise-beside-clinic-portrait|ruled-dental-service-index-with-expandable-scope|botanical-editorial-serif|intro-to-practice-to-team-to-services-to-family-questions|practice-and-team-photography-with-an-illustrated-detail"
+        ]
+      },
       {
         "id": "2026-11-05-brightline-dental-care-attempt-259-run-42065788121-attempt-1",
         "launchedAt": "2026-11-05T16:39:34.279Z",
@@ -1821,42 +1856,6 @@
           "compact-dark-practice-utility-nav|wide-treatment-room-photo-with-outline-type-promise|alternating-image-and-typographic-treatment-chapters|condensed-display-grotesk-with-outline-accent|hero-to-founder-story-to-experience-chapters-to-visit-close|dark-practice-photography-and-large-treatment-scene-crops",
           "quiet-dental-utility-links|stacked-neighborhood-promise-beside-clinic-portrait|ruled-dental-service-index-with-expandable-scope|botanical-editorial-serif|intro-to-practice-to-team-to-services-to-family-questions|practice-and-team-photography-with-an-illustrated-detail",
           "thin white utility header with visible appointment and phone actions|a city panorama behind a centered translucent text panel|small named treatments gathered into a restrained matrix|restrained serif headlines with compact blue sans labels|city-photo opening -> human-scale practice video -> asymmetric clinician and tre|wide city context and authentic practice scenes"
-        ]
-      },
-      {
-        "id": "2026-11-05-brightline-dental-care-attempt-261-run-42076154750-attempt-1",
-        "launchedAt": "2026-11-05T17:42:50.147Z",
-        "stage": "attempt",
-        "reservationKey": "261-run-42076154750-attempt-1",
-        "businessName": "Brightline Dental Care",
-        "businessKind": "dental",
-        "recipe": "care-editorial",
-        "packId": "kinetic-poster",
-        "variantId": "full-bleed",
-        "layoutFingerprint": "kinetic-poster|full-bleed|command-bar|poster-full-bleed|quick-request|problem-grid|evidence-strip|action-poster|graphic-impact|bold-documentary|kinetic|still|css|0|poster-stack|hero/conversion/services/process/coverage/social-proof/faq/location-map/contact",
-        "creativeFamilyId": "",
-        "referenceFamilyId": "",
-        "routeFamilyIds": [
-          "attested-omp-dental-editorial",
-          "editorial-monument",
-          "guided-conversation",
-          "html5up-dimension-clinic",
-          "web-dental-gartside-street-family"
-        ],
-        "heroArchetypes": [
-          "image-led-editorial",
-          "image-overlay",
-          "split-media-copy"
-        ],
-        "referenceIds": [
-          "attested-one-manor-place-dental",
-          "html5up-dental-dimension",
-          "web-dental-gartside-street"
-        ],
-        "routeSignatures": [
-          "centered-segmented-care-menu|single-screen-full-bleed-clinic-interior-with-centered-wordmark|segmented-index-opening-detail-panels|high-contrast-editorial-serif-with-tracked-sans-labels|one-screen-opening-to-selectable-service-panels-to-enquiry|full-bleed-generated-clinical-interior-and-panel-editorial-image",
-          "dark bar with direct consultation and contact routes|deep navy welcome panel balancing a large portrait or clinic image|distinct treatment groups after the opening narrative|elegant high-contrast serif headlines with clear sans body|dark opening -> welcome statement -> practice story -> treatment index -> facili|practice rooms and people arranged as editorial panels",
-          "quiet-dental-utility-links|stacked-neighborhood-promise-beside-clinic-portrait|ruled-dental-service-index-with-expandable-scope|botanical-editorial-serif|intro-to-practice-to-team-to-services-to-family-questions|practice-and-team-photography-with-an-illustrated-detail"
         ]
       },
       {
@@ -4434,6 +4433,41 @@
           "A compact wordmark and thin, widely spaced project, studio, services and contact|A large, uncaptioned interior photograph leads, followed by a left-aligned studi|Use a vertical, editorial service stack for the studio's disciplines, not unifor|Restrained modern sans; modest but confident headings, narrow body measure and g|image-led opening -> studio promise and work action -> integrated process split |Large architectural photographs alternate with quiet text blocks; a low, horizon",
           "A small emblem on the left and compact uppercase portfolio, studio, shop, news a|A full-width interior photograph carries a very large white serif studio title a|Lead with photographic discipline gateways, then explain the approach through a |Expressive high-contrast serif display and section titles paired with small, mea|room photograph and oversized title -> cream craft statement -> three-image disc|Immersive furnished-room photographs, three adjacent feature images, a maker por",
           "Fine uppercase navigation and a monogram-like mark rest over a light, low-profil|An immersive warm interior opening with small centered serif copy gives way to a|Explain interior design and procurement in one considered editorial chapter, the|Small elegant serif headings and uppercase labels, with narrow calm paragraphs a|immersive opening photograph -> introductory statement band -> studio split -> s|Full-height residential interiors alternate with copy and a three-image project"
+        ]
+      },
+      {
+        "id": "2026-11-30-silt-line-architecture-studio-attempt-314-run-46487356281-attempt-1",
+        "launchedAt": "2026-11-30T18:48:02.547Z",
+        "stage": "attempt",
+        "reservationKey": "314-run-46487356281-attempt-1",
+        "businessName": "Silt & Line Architecture Studio",
+        "businessKind": "architecture",
+        "recipe": "general-editorial",
+        "packId": "bold-utility",
+        "variantId": "portrait",
+        "layoutFingerprint": "bold-utility|portrait|utility-pill|guided-portrait|embedded-qualifier|service-grid|quiet-ledger|conversation-handoff|humanist-calm|human-context|conversational|restrained|css|0|guided-stack|hero/conversion/services/about/trust/social-proof/faq/location-map/contact",
+        "creativeFamilyId": "",
+        "referenceFamilyId": "",
+        "routeFamilyIds": [
+          "architecture-bottom-anchored-serif-image-title",
+          "architecture-uncaptioned-room-image-opening",
+          "guided-conversation",
+          "lapa-mesh-architects-editorial",
+          "market-collage"
+        ],
+        "heroArchetypes": [
+          "image-overlay",
+          "text-led-editorial"
+        ],
+        "referenceIds": [
+          "lapa-mesh-architects-editorial",
+          "web-architecture-simpson-studio",
+          "web-architecture-studio-peake"
+        ],
+        "routeSignatures": [
+          "A compact wordmark and thin, widely spaced project, studio, services and contact|A large, uncaptioned interior photograph leads, followed by a left-aligned studi|Use a vertical, editorial service stack for the studio's disciplines, not unifor|Restrained modern sans; modest but confident headings, narrow body measure and g|image-led opening -> studio promise and work action -> integrated process split |Large architectural photographs alternate with quiet text blocks; a low, horizon",
+          "A small emblem on the left and compact uppercase portfolio, studio, shop, news a|A full-width interior photograph carries a very large white serif studio title a|Lead with photographic discipline gateways, then explain the approach through a |Expressive high-contrast serif display and section titles paired with small, mea|room photograph and oversized title -> cream craft statement -> three-image disc|Immersive furnished-room photographs, three adjacent feature images, a maker por",
+          "micro-wordmark-and-restrained-anchors|graphic-opening-field-before-practice-statement|type-led-service-index-after-project-collage|expressive-grotesk-with-editorial-accents|graphic-open-to-practice-to-asymmetric-projects-to-services-to-dark-close|asymmetric-project-collage-with-line-drawing-notes"
         ]
       }
     ],
