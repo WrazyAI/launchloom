@@ -263,9 +263,11 @@ type AdminFollowUpEnv = {
       getAttempt(id: string): Promise<{
         repository: string | null;
         attemptId: string;
+        issueNumber?: number | null;
         previewUrl?: string | null;
         deliveryStatus?: string;
       } | null>;
+      issueRepository(issueNumber: number): Promise<string | null>;
     };
   };
   REVISION_COORDINATOR: {
@@ -328,12 +330,15 @@ async function applyAgentSuggestion(
       { error: { code: "invalid_input", message: "Invalid apply request." } },
       400,
     );
-  const attempt = await env.GENERATION_LEDGER.getByName(
-    "launchloom-generations",
-  ).getAttempt(attemptId);
+  const ledger = env.GENERATION_LEDGER.getByName("launchloom-generations");
+  const attempt = await ledger.getAttempt(attemptId);
   if (!attempt)
     return json({ error: { code: "not_found", message: "Attempt not found." } }, 404);
-  if (!attempt.repository)
+  const siteRepository =
+    (attempt.issueNumber
+      ? await ledger.issueRepository(attempt.issueNumber)
+      : null) || attempt.repository;
+  if (!siteRepository)
     return json(
       { error: { code: "unavailable", message: "This attempt has no client site." } },
       409,
@@ -349,9 +354,9 @@ async function applyAgentSuggestion(
       409,
     );
   const coordinator = env.REVISION_COORDINATOR.getByName(
-    attempt.repository.toLowerCase(),
+    siteRepository.toLowerCase(),
   );
-  const thread = await coordinator.readAgentThread(attempt.repository);
+  const thread = await coordinator.readAgentThread(siteRepository);
   const ownerId = thread.latestPreview?.attemptId;
   if (ownerId && !ownerId.startsWith("agent:") && ownerId !== attemptId) {
     const owner = await env.GENERATION_LEDGER.getByName(
@@ -401,7 +406,7 @@ async function applyAgentSuggestion(
     );
   const result = await coordinator.enqueueAgentFollowUp({
     requestId,
-    repo: attempt.repository,
+    repo: siteRepository,
     baseSha: suggestion.baseSha,
     baseDeploymentId: suggestion.baseDeploymentId,
     brief: suggestion.brief,
@@ -494,27 +499,30 @@ export async function agentFollowUpsAdmin(
   } catch {
     return json({ error: { code: "invalid_input", message: "Invalid attempt." } }, 400);
   }
-  const attempt = await env.GENERATION_LEDGER.getByName(
-    "launchloom-generations",
-  ).getAttempt(attemptId);
+  const ledger = env.GENERATION_LEDGER.getByName("launchloom-generations");
+  const attempt = await ledger.getAttempt(attemptId);
   if (!attempt)
     return json({ error: { code: "not_found", message: "Attempt not found." } }, 404);
-  if (!attempt.repository)
+  const siteRepository =
+    (attempt.issueNumber
+      ? await ledger.issueRepository(attempt.issueNumber)
+      : null) || attempt.repository;
+  if (!siteRepository)
     return json(
       { error: { code: "unavailable", message: "This attempt has no client site." } },
       409,
     );
   const coordinator = env.REVISION_COORDINATOR.getByName(
-    attempt.repository.toLowerCase(),
+    siteRepository.toLowerCase(),
   );
   if (request.method === "GET") {
-    const thread = await coordinator.readAgentThread(attempt.repository);
+    const thread = await coordinator.readAgentThread(siteRepository);
     return json({
       thread: await projectAgentThread(
         thread,
         attempt,
         coordinator,
-        attempt.repository,
+        siteRepository,
       ),
     });
   }
@@ -542,23 +550,23 @@ export async function agentFollowUpsAdmin(
       400,
     );
   const reservation = await coordinator.reserveAgentCommand(
-    attempt.repository,
+    siteRepository,
     requestId,
   );
   if (reservation.duplicate) {
-    const thread = await coordinator.readAgentThread(attempt.repository);
+    const thread = await coordinator.readAgentThread(siteRepository);
     return json({
       thread: await projectAgentThread(
         thread,
         attempt,
         coordinator,
-        attempt.repository,
+        siteRepository,
       ),
     });
   }
-  const current = await coordinator.readAgentThread(attempt.repository);
+  const current = await coordinator.readAgentThread(siteRepository);
   const selectedEvidence = await coordinator.agentRunEvidence(
-    attempt.repository,
+    siteRepository,
     attemptId,
   );
   current.latestEvidence = selectedEvidence;
@@ -593,7 +601,7 @@ export async function agentFollowUpsAdmin(
       intent = classified.intent;
     } catch {
       await coordinator.appendAgentExchange({
-        repo: attempt.repository,
+        repo: siteRepository,
         attemptId,
         adminText: text,
         agentText: "Please choose Ask about this run or Request an improvement.",
@@ -632,21 +640,21 @@ export async function agentFollowUpsAdmin(
     }),
   }));
   await coordinator.appendAgentExchange({
-    repo: attempt.repository,
+    repo: siteRepository,
     attemptId,
     adminText: text,
     agentText: answer,
     intent,
     suggestions,
   });
-  const thread = await coordinator.readAgentThread(attempt.repository);
+  const thread = await coordinator.readAgentThread(siteRepository);
   return json({
     ok: true,
     thread: await projectAgentThread(
       thread,
       attempt,
       coordinator,
-      attempt.repository,
+      siteRepository,
     ),
   });
 }
