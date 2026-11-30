@@ -86,7 +86,7 @@ describe("image coverage delivery guard", () => {
     expect(validateCreativePreviewSelection(input).decision).toBe("clean");
   });
 
-  it("warns when an image-required composition has supporting media but no hero", () => {
+  it("warns when an image-required composition has supporting media but no rendered hero", () => {
     const input = base();
     selected(input).imageCoverage = {
       hero: false,
@@ -95,9 +95,29 @@ describe("image coverage delivery guard", () => {
       count: 1,
       required: true,
     };
+    selected(input).viewports = [
+      { name: "desktop", heroMediaRegionCount: 0, heroMediaVisualCount: 0 },
+      { name: "mobile", heroMediaRegionCount: 0, heroMediaVisualCount: 0 },
+    ];
     const result = validateCreativePreviewSelection(input);
     expect(result.decision).toBe("warned");
     expect(result.warnings.join(" ")).toMatch(/hero imagery/iu);
+  });
+
+  it("accepts an approved supporting asset that renders in the hero", () => {
+    const input = base();
+    selected(input).imageCoverage = {
+      hero: false,
+      secondary: true,
+      tertiary: false,
+      count: 1,
+      required: true,
+    };
+    selected(input).viewports = [
+      { name: "desktop", heroMediaRegionCount: 1, heroMediaVisualCount: 1 },
+      { name: "mobile", heroMediaRegionCount: 1, heroMediaVisualCount: 1 },
+    ];
+    expect(validateCreativePreviewSelection(input).decision).toBe("clean");
   });
 
   it("keeps a clean decision when the required hero rendered", () => {

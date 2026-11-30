@@ -95,7 +95,14 @@ export function validateCreativePreviewSelection({ config, bakeoff, gate } = {})
       warnings.push(
         "No approved imagery was available for an image-required composition.",
       );
-    else if (coverage && coverage.required === true && coverage.hero !== true)
+    else if (
+      coverage &&
+      coverage.required === true &&
+      coverage.hero !== true &&
+      !mediaViewports.some(
+        (viewport) => Number(viewport?.heroMediaVisualCount) > 0,
+      )
+    )
       warnings.push(
         "Hero imagery was not approved for an image-required composition.",
       );
