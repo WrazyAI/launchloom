@@ -405,9 +405,13 @@ export function targetedRepairGuidance(findings = []) {
   const guidance = [];
   const heroFit = hasFinding(findings, /hero exceeds .*viewport/iu);
   if (heroFit) guidance.push(HERO_VIEWPORT_FIT_REPAIR_GUIDANCE);
+  const imageLedMediaMissing = hasFinding(
+    findings,
+    /image-led hero rendered no approved media/iu,
+  );
   if (
-    heroFit &&
-    hasFinding(findings, /image|media|band|full-bleed|overlay/iu)
+    imageLedMediaMissing ||
+    (heroFit && hasFinding(findings, /image|media|band|full-bleed|overlay/iu))
   )
     guidance.push(IMAGE_OVERLAY_HERO_REPAIR_GUIDANCE);
   if (
