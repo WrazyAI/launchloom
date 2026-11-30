@@ -48,6 +48,18 @@ describe("creative repair loop", () => {
     expect(guidance).toContain("hero media must fill the hero stage");
   });
 
+  it("adds content hierarchy guidance for repeated copy and unmatched nav labels", () => {
+    const guidance = repairModule
+      .targetedRepairGuidance([
+        "major hierarchy: The FAQ section shows 'Questions to settle' as the main heading, then repeats the same heading again beside the accordion list.",
+        "major hierarchy: The header navigation includes 'Work' and 'Studio'. No 'Work' section is visible on the page.",
+      ])
+      .join("\n");
+    expect(guidance).toContain("CONTENT HIERARCHY");
+    expect(guidance).toContain("one FAQ heading");
+    expect(guidance).toContain("destinations");
+  });
+
   it("carries separately labeled interaction pairs beyond the three static images and drops stale source evidence", async () => {
     const root = await fs.mkdtemp(
       path.join(os.tmpdir(), "ll-interaction-repair-prompt-"),
