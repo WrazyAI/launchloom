@@ -13,6 +13,7 @@ import {
   selectLiveCandidateScreenshot,
   uploadLiveCandidatePreview,
   colorLiterals,
+  compareRepairStates,
   defaultRepairCandidate,
   normalizeRepair,
   findingsRequirePaletteChange,
@@ -21,6 +22,36 @@ import {
   runVisualGateProcess,
   writeCandidate,
 } from "../scripts/run-rendered-creative-repair.mjs";
+
+describe("repair best-state selection", () => {
+  it("prefers fewer hard failures over more passing dimensions", () => {
+    const carded = { hard: 4, passing: 8, metric: 55 };
+    const repaired = { hard: 0, passing: 5, metric: 45 };
+    expect(compareRepairStates(repaired, carded)).toBe(true);
+    expect(compareRepairStates(carded, repaired)).toBe(false);
+  });
+
+  it("uses passing dimensions and then metric when hard counts tie", () => {
+    expect(
+      compareRepairStates(
+        { hard: 0, passing: 6, metric: 45 },
+        { hard: 0, passing: 5, metric: 50 },
+      ),
+    ).toBe(true);
+    expect(
+      compareRepairStates(
+        { hard: 0, passing: 5, metric: 51 },
+        { hard: 0, passing: 5, metric: 50 },
+      ),
+    ).toBe(true);
+    expect(
+      compareRepairStates(
+        { hard: 0, passing: 5, metric: 49 },
+        { hard: 0, passing: 5, metric: 50 },
+      ),
+    ).toBe(false);
+  });
+});
 
 describe("creative render model resolution", () => {
   it("prefers the pinned environment model over a stale session model", () => {

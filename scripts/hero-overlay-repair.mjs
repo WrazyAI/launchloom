@@ -193,6 +193,27 @@ body[data-ll-route^="/locations"] form :is(input, textarea, select):focus-visibl
   outline-offset: -4px !important;
   box-shadow: none !important;
 }
+/* Hover paints on authored utility pages are frequently translucent or
+   inherited from an overlapping surface, so the audit cannot prove them.
+   Give the control one opaque pair in both hover and focus states. */
+body[data-ll-route^="/services"] :is(a, button, summary):is(:hover, :focus-visible),
+body[data-ll-route^="/locations"] :is(a, button, summary):is(:hover, :focus-visible) {
+  background-color: #0b1511 !important;
+  color: #f7f3e8 !important;
+  border-width: 0 !important;
+  outline: 2px solid #f7f3e8 !important;
+  outline-offset: -3px !important;
+  box-shadow: none !important;
+}
+body[data-ll-route="/"] #contact :is(a, button, summary):is(:hover, :focus-visible),
+body[data-ll-route^="/services"] form :is(input, textarea, select):is(:hover, :focus-visible),
+body[data-ll-route^="/locations"] form :is(input, textarea, select):is(:hover, :focus-visible) {
+  background-color: #f8f6f0 !important;
+  color: #14201d !important;
+  outline: 2px solid #14201d !important;
+  outline-offset: -4px !important;
+  box-shadow: none !important;
+}
 /* Keep sibling hero copy above background hero media when an authored mobile
    grid overlaps them without explicit z-index. */
 :is([data-hero], [data-service-hero]) [data-hero-media]:not(:has([data-hero-copy])) {
