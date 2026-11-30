@@ -20,7 +20,10 @@ function env(enabled = true) {
         getAttempt: async () => ({
           attemptId: "attempt-a",
           repository: "WrazyAI/site-a",
+          issueNumber: 9,
+          deliveryStatus: "preview_ready",
         }),
+        issueRepository: async () => null,
       }),
     },
     REVISION_COORDINATOR: {
@@ -115,7 +118,10 @@ function modelEnv() {
           getAttempt: async () => ({
             attemptId: "attempt-a",
             repository: "WrazyAI/site-a",
+            issueNumber: 9,
+            deliveryStatus: "preview_ready",
           }),
+          issueRepository: async () => null,
         }),
       },
       REVISION_COORDINATOR: {
