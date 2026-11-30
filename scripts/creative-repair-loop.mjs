@@ -400,6 +400,14 @@ At 390x844 the opening is missing the media field: less than 200px of the hero m
 - Keep at least 200px of the media field and the primary action visible at 390x844.
 - Do not hide the media or shrink it to a thin strip.`;
 
+const CONTENT_HIERARCHY_REPAIR_GUIDANCE = `CONTENT HIERARCHY (hard gate)
+The render repeats sealed copy in multiple sections, repeats the FAQ heading, or links a navigation label to a destination with no matching section. Fix it in this repair:
+- Keep each sealed copy block in one canonical section. Remove the duplicate section or bind it to a different sealed token; do not reword sealed copy.
+- Render exactly one FAQ heading, inside #faqs.
+- Use navigation labels that match real destinations. Remove Work or Studio links unless the matching route or section exists.
+- End every differentiator and proof item as a complete sentence with punctuation; render each as its own list item.
+- Do not add an awards or proof section without a sealed copy token that belongs to it.`;
+
 /** Targeted repair directives for the finding classes in this request. */
 export function targetedRepairGuidance(findings = []) {
   const guidance = [];
@@ -435,6 +443,13 @@ export function targetedRepairGuidance(findings = []) {
     )
   )
     guidance.push(CONTRAST_STRUCTURE_REPAIR_GUIDANCE);
+  if (
+    hasFinding(
+      findings,
+      /repeats?|duplicate|no .* section is visible|navigation includes|differentiator line|faq section shows/iu,
+    )
+  )
+    guidance.push(CONTENT_HIERARCHY_REPAIR_GUIDANCE);
   return guidance;
 }
 
