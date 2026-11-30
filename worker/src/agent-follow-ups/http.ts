@@ -295,6 +295,7 @@ type AdminFollowUpEnv = {
         baseSha: string;
         baseDeploymentId: string;
         brief: string;
+        feedbackText: string;
         suggestionId: string;
       }): Promise<
         | { ok: true; requestId: string; queueStatus: string }
@@ -303,6 +304,21 @@ type AdminFollowUpEnv = {
     };
   };
 };
+
+function adminTextForSuggestion(
+  thread: AgentThreadPage,
+  suggestionId: string,
+): string {
+  const index = thread.messages.findIndex((message) =>
+    message.suggestions.some((item) => item.id === suggestionId),
+  );
+  for (let cursor = index - 1; cursor >= 0; cursor -= 1) {
+    const message = thread.messages[cursor];
+    if (message.role === "admin" && message.text.trim())
+      return message.text.trim().slice(0, 2_000);
+  }
+  return "Apply the suggested fix.";
+}
 
 async function applyAgentSuggestion(
   request: Request,
@@ -410,6 +426,7 @@ async function applyAgentSuggestion(
     baseSha: suggestion.baseSha,
     baseDeploymentId: suggestion.baseDeploymentId,
     brief: suggestion.brief,
+    feedbackText: adminTextForSuggestion(thread, suggestion.id),
     suggestionId,
   });
   if (!result.ok) {
