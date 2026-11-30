@@ -17,6 +17,7 @@ function evidence(overrides: Record<string, unknown> = {}) {
     unnamedControls: 0,
     heroBottom: 937,
     heroActionBottom: 900,
+    heroMediaVisualCount: 1,
     viewportHeight: 844,
     overflow: false,
     brokenImages: 0,
@@ -80,5 +81,28 @@ describe("image-overlay hero contract", () => {
     ).not.toContain(
       "hero action exceeds mobile viewport for an image-overlay route",
     );
+  });
+
+  it("fails an image-led hero that renders no approved media", () => {
+    const failures = hardFailures(
+      evidence({ heroMediaVisualCount: 0 }),
+      { name: "desktop" },
+      { requiresImageOverlay: true },
+    );
+    expect(failures).toContain("image-led hero rendered no approved media");
+    expect(
+      hardFailures(
+        evidence({ heroMediaVisualCount: 1 }),
+        { name: "desktop" },
+        { requiresImageOverlay: true },
+      ),
+    ).not.toContain("image-led hero rendered no approved media");
+    expect(
+      hardFailures(
+        evidence({ heroMediaVisualCount: 0 }),
+        { name: "desktop" },
+        { requiresImageOverlay: false },
+      ),
+    ).not.toContain("image-led hero rendered no approved media");
   });
 });

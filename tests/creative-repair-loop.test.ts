@@ -40,6 +40,14 @@ afterEach(async () => {
 });
 
 describe("creative repair loop", () => {
+  it("adds image-overlay repair guidance when an image-led hero has no media", () => {
+    const guidance = repairModule
+      .targetedRepairGuidance(["image-led hero rendered no approved media"])
+      .join("\n");
+    expect(guidance).toContain("IMAGE-OVERLAY HERO REPAIR");
+    expect(guidance).toContain("hero media must fill the hero stage");
+  });
+
   it("carries separately labeled interaction pairs beyond the three static images and drops stale source evidence", async () => {
     const root = await fs.mkdtemp(
       path.join(os.tmpdir(), "ll-interaction-repair-prompt-"),
