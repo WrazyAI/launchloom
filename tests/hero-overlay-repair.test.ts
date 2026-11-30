@@ -98,6 +98,15 @@ describe("media focus plate correction", () => {
     expect(css).toContain("outline-offset: -4px !important");
   });
 
+  it("darkens default service form boundaries to pass 3:1", () => {
+    const css = mediaFocusRepairCss();
+    expect(css).toContain(
+      'body[data-ll-route^="/services"] form :is(input, textarea, select),',
+    );
+    expect(css).toContain("border: 1px solid #5f6461 !important");
+    expect(css).toContain("::placeholder");
+  });
+
   it("gives utility-page hover and focus controls an opaque pair", () => {
     const css = mediaFocusRepairCss();
     expect(css).toContain(

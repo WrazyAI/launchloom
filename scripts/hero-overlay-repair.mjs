@@ -184,6 +184,18 @@ body[data-ll-route^="/services"] form small {
   background: #f7f3e8 !important;
   color: #14201d !important;
 }
+/* Default field borders were #8f8f8b on #ece7dc (2.63:1). A field boundary
+   needs 3:1; use the darker muted ink for the border and placeholder. */
+body[data-ll-route^="/services"] form :is(input, textarea, select),
+body[data-ll-route^="/locations"] form :is(input, textarea, select) {
+  border: 1px solid #5f6461 !important;
+  background-color: #f8f6f0 !important;
+  color: #14201d !important;
+}
+body[data-ll-route^="/services"] form :is(input, textarea, select)::placeholder,
+body[data-ll-route^="/locations"] form :is(input, textarea, select)::placeholder {
+  color: #5f6461 !important;
+}
 body[data-ll-route="/"] form :is(input, textarea, select):focus-visible,
 body[data-ll-route^="/services"] form :is(input, textarea, select):focus-visible,
 body[data-ll-route^="/locations"] form :is(input, textarea, select):focus-visible {
