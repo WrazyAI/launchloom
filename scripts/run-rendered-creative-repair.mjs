@@ -313,15 +313,28 @@ function passingDimensionCount(candidate) {
  */
 function repairState(report, candidate) {
   return {
+    hard: splitFailureLines(candidate?.failures || []).hard.length,
     metric: repairPriority(report, candidate?.candidateId),
     passing: passingDimensionCount(candidate),
   };
 }
 
-function isBetterState(next, existing) {
+/**
+ * A state with fewer hard failures is always the better repair baseline, even
+ * when a higher-scoring state has more passing dimensions. Restoring the
+ * higher-scoring card because it passed one more dimension is how the loop
+ * replayed the same deterministic hero correction every round without ever
+ * converging on the structurally repaired source.
+ */
+export function compareRepairStates(next, existing) {
   if (!existing) return true;
+  if (next.hard !== existing.hard) return next.hard < existing.hard;
   if (next.passing !== existing.passing) return next.passing > existing.passing;
   return next.metric > existing.metric;
+}
+
+function isBetterState(next, existing) {
+  return compareRepairStates(next, existing);
 }
 
 // The per-candidate repair budget is scarce, so the loop repairs the
