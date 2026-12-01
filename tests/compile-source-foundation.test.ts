@@ -142,6 +142,38 @@ describe("source foundation compiler", () => {
     ).toContain("remote-image");
   });
 
+  it("compiles observed catalogue and chapter sections as sealed renderable slots", () => {
+    const created = fixture({
+      html: `<!doctype html>
+<html>
+  <body>
+    <header><p>Offer</p><h1>Built for real work</h1><p>One sentence.</p></header>
+    <section id="work"><h2>Selected work</h2><article><h3>Project A</h3><p>Scope</p></article><article><h3>Project B</h3><p>Scope</p></article></section>
+    <section class="catalogue"><h2>Object catalogue</h2><article><h3>Bench</h3><p>Material</p></article><article><h3>Post</h3><p>Material</p></article></section>
+    <section class="chapters"><h2>Chapter sequence</h2><article><h3>First</h3><p>Detail</p></article><article><h3>Second</h3><p>Detail</p></article></section>
+    <footer>Demo content only.</footer>
+  </body>
+</html>`,
+    });
+    const outputDirectory = path.join(created.directory, "foundation");
+    const result = compileSourceFoundation({
+      repositoryRoot: created.repositoryRoot,
+      dossierId: created.dossierId,
+      outputDirectory,
+      write: true,
+    });
+    expect(result.manifest.compatibility).toBe("renderable");
+    for (const slot of result.manifest.slots) {
+      if (slot.required) expect(slot.contentPath).toBeTruthy();
+    }
+    const html = fs.readFileSync(
+      path.join(outputDirectory, "source", "index.html"),
+      "utf8",
+    );
+    expect(html).not.toContain("Bench");
+    expect(html).not.toContain("Chapter sequence");
+  });
+
   it("builds a complete index and fails check when the index is stale", () => {
     const created = fixture();
     const pendingPath = path.join(
@@ -192,5 +224,37 @@ describe("source foundation compiler", () => {
         check: true,
       }),
     ).toThrow(/stale/iu);
+  });
+
+  it("keeps every required slot bound to sealed content for research-derived sections", () => {
+    const created = fixture({
+      html: `<!doctype html>
+<html><head><title>Sample Brand</title></head><body>
+<nav><a href="#work">Work</a></nav>
+<header><h1>Promise</h1><p>Body</p><a href="#estimate">Request an estimate</a></header>
+<section id="work"><h2>Work</h2><article><h3>Project A</h3><p>Scope A</p></article></section>
+<section class="catalogue"><h2>Object catalogue</h2><article><h3>Bench</h3><p>Detail</p></article></section>
+<section class="chapters"><h2>Chapter sequence</h2><article><h3>First</h3><p>Detail</p></article></section>
+<footer>Demo</footer>
+</body></html>`,
+    });
+    const outputDirectory = path.join(created.directory, "foundation");
+    const result = compileSourceFoundation({
+      repositoryRoot: created.repositoryRoot,
+      dossierId: created.dossierId,
+      outputDirectory,
+      write: true,
+    });
+    expect(result.manifest.compatibility).toBe("renderable");
+    for (const slot of result.manifest.slots) {
+      if (slot.required)
+        expect(slot.contentPath, slot.id).toBeTruthy();
+    }
+    const html = fs.readFileSync(
+      path.join(outputDirectory, "source", "index.html"),
+      "utf8",
+    );
+    expect(html).not.toContain("Project A");
+    expect(html).not.toContain("Bench");
   });
 });

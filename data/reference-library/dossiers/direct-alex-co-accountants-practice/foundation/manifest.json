@@ -19,79 +19,86 @@
       "required": true
     },
     {
-      "id": "unknown",
+      "id": "hero",
       "sourceSelector": "section",
       "order": 2,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
+    },
+    {
+      "id": "conversion",
+      "sourceSelector": "aside",
+      "order": 3,
+      "role": "conversion",
+      "required": true
     },
     {
       "id": "portfolio",
       "sourceSelector": "section",
-      "order": 3,
+      "order": 4,
       "role": "portfolio",
       "required": true
     },
     {
       "id": "about",
       "sourceSelector": "section",
-      "order": 4,
+      "order": 5,
       "role": "about",
       "required": false
     },
     {
       "id": "services",
       "sourceSelector": "section",
-      "order": 5,
+      "order": 6,
       "role": "services",
       "required": true
     },
     {
       "id": "about-2",
       "sourceSelector": "section",
-      "order": 6,
+      "order": 7,
       "role": "about",
       "required": false
     },
     {
       "id": "process",
       "sourceSelector": "section",
-      "order": 7,
+      "order": 8,
       "role": "process",
       "required": false
     },
     {
-      "id": "unknown-2",
+      "id": "unknown",
       "sourceSelector": "section",
-      "order": 8,
+      "order": 9,
       "role": "unknown",
       "required": false
     },
     {
       "id": "testimonials",
       "sourceSelector": "#testimonials",
-      "order": 9,
+      "order": 10,
       "role": "proof",
       "required": false
     },
     {
-      "id": "unknown-3",
+      "id": "hero-2",
       "sourceSelector": "section",
-      "order": 10,
-      "role": "unknown",
-      "required": false
+      "order": 11,
+      "role": "hero",
+      "required": true
     },
     {
       "id": "contact",
       "sourceSelector": "#contact",
-      "order": 11,
+      "order": 12,
       "role": "contact",
       "required": true
     },
     {
       "id": "footer",
       "sourceSelector": "footer",
-      "order": 12,
+      "order": 13,
       "role": "footer",
       "required": false
     }
@@ -180,6 +187,20 @@
       "required": false
     },
     {
+      "id": "conversion.action",
+      "selector": "[data-foundation-slot=\"conversion.action\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
+      "id": "conversion.body",
+      "selector": "[data-foundation-slot=\"conversion.body\"]",
+      "kind": "text",
+      "contentPath": "hero.offer",
+      "required": false
+    },
+    {
       "id": "footer.brand",
       "selector": "footer [data-foundation-footer-brand]",
       "kind": "text",
@@ -194,11 +215,59 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero-2.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
+      "id": "hero-3.body",
+      "selector": "[data-foundation-slot=\"hero-3.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-3.heading",
+      "selector": "[data-foundation-slot=\"hero-3.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-3.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero-3.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
       "id": "hero.image",
       "selector": "[data-foundation-image=\"hero.image\"]",
       "kind": "image",
       "contentPath": "hero.image",
       "required": true
+    },
+    {
+      "id": "hero.secondaryLabel",
+      "selector": "[data-foundation-slot=\"hero.secondaryLabel\"]",
+      "kind": "text",
+      "required": false
     },
     {
       "id": "navigation.brand",
@@ -253,30 +322,6 @@
       "required": true
     },
     {
-      "id": "unknown-2.body",
-      "selector": "[data-foundation-slot=\"unknown-2.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-2.heading",
-      "selector": "[data-foundation-slot=\"unknown-2.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-3.body",
-      "selector": "[data-foundation-slot=\"unknown-3.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-3.heading",
-      "selector": "[data-foundation-slot=\"unknown-3.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
       "id": "unknown.body",
       "selector": "[data-foundation-slot=\"unknown.body\"]",
       "kind": "text",
@@ -318,19 +363,9 @@
   "blockers": [
     {
       "code": "unmapped-section-content",
-      "message": "Section 'unknown-2' has no supported content role.",
-      "selector": "section"
-    },
-    {
-      "code": "unmapped-section-content",
-      "message": "Section 'unknown-3' has no supported content role.",
-      "selector": "section"
-    },
-    {
-      "code": "unmapped-section-content",
       "message": "Section 'unknown' has no supported content role.",
       "selector": "section"
     }
   ],
-  "fingerprint": "d7335c7cfecc5e89511405ef6c6de9e09db6dab50c0276d8c001d5a19f7669b9"
+  "fingerprint": "999cc3b5e2b6047237e04ce27fcd13ea7228448c75ad70f3dcb00493f8f5bee0"
 }

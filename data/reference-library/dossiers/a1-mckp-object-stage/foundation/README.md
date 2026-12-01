@@ -31,6 +31,7 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 Blockers:
 
+- `missing-services`: No services or portfolio section was detected.
 - `unmapped-repeated-items`: Repeated unknown items in 'unknown-2' have no sealed content mapping. (`section`)
 - `unmapped-repeated-items`: Repeated unknown items in 'unknown-7' have no sealed content mapping. (`section`)
 - `unmapped-repeated-items`: Repeated unknown items in 'unknown-9' have no sealed content mapping. (`section`)

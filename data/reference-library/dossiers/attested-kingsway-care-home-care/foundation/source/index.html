@@ -1048,14 +1048,14 @@
 </div>
 
 <main id="main-content" tabindex="-1" class="kc-main kc-main--full"><!-- ① Hero -->
-<section data-foundation-needs-adaptation="true" data-foundation-section="contact" class="kc-hp-hero" aria-label="Introduction">
+<section data-foundation-needs-adaptation="true" data-experience-hero="true" data-foundation-section="hero-2" class="kc-hp-hero" aria-label="Introduction">
   <div class="kc-hp-hero__content">
-    <p data-foundation-slot="contact.body" class="kc-hp-eyebrow">{{contact.body}}</p>
-    <h1 data-foundation-slot="contact.heading">{{contact.heading}}</h1>
+    <p data-foundation-slot="hero-2.body" class="kc-hp-eyebrow">{{hero-2.body}}</p>
+    <h1 data-foundation-slot="hero-2.heading">{{hero-2.heading}}</h1>
     <p class="kc-hp-hero__sub"></p>
     <div class="kc-hp-hero__ctas">
-      <a href="/kingsway-care-1-2-3-step" class="kc-hp-btn kc-hp-btn--dark"></a>
-<a href="tel:01273077444" class="kc-hp-btn kc-hp-btn--ghost"></a>
+      <a data-foundation-slot="hero-2.primaryLabel" href="#contact" class="kc-hp-btn kc-hp-btn--dark">{{hero-2.primaryLabel}}</a>
+<a data-foundation-slot="hero.secondaryLabel" href="#services" class="kc-hp-btn kc-hp-btn--ghost">{{hero.secondaryLabel}}</a>
     </div>
     <ul class="kc-hp-hero__trust">
       <li></li>
@@ -1064,7 +1064,7 @@
     </ul>
   </div>
   <div class="kc-hp-hero__image">
-    <img data-foundation-image="contact.image" style="aspect-ratio:1240/804;" width="1240" height="804" sizes="(max-width:640px) 100vw, min(calc(100vw - 48px), 1140px)" src="{{contact.image}}" alt="" loading="eager" fetchpriority="high">
+    <img data-foundation-image="hero-2.image" style="aspect-ratio:1240/804;" width="1240" height="804" sizes="(max-width:640px) 100vw, min(calc(100vw - 48px), 1140px)" src="{{hero-2.image}}" alt="" loading="eager" fetchpriority="high">
   </div>
 </section>
 
@@ -1549,7 +1549,18 @@
     </div>
   </div></strong></section></main><strong>
 
-<footer data-foundation-license="permission-cleared" data-foundation-section="footer" class="kc-footer" aria-label="Site footer"><span>{{footer.brand}}</span><span>{{footer.credit}}</span></footer>
+<section data-foundation-section="contact" data-foundation-contact="true" id="contact"><div class="xp-season-contact">
+  <div class="xp-season-contact__intro">
+    <p class="xp-season-contact__kicker">{{contact.kicker}}</p>
+    <h2>{{contact.heading}}</h2>
+    <p class="xp-season-contact__body">{{contact.body}}</p>
+    <div class="xp-season-contact__details">
+      <a href="{{contact.phoneHref}}">{{contact.phone}}</a>
+      <a href="{{contact.emailHref}}">{{contact.email}}</a>
+    </div>
+  </div>
+  <div class="xp-season-contact__form" data-foundation-contact-form="">{{contact.form}}</div>
+</div></section><footer data-foundation-license="permission-cleared" data-foundation-section="footer" class="kc-footer" aria-label="Site footer"><span>{{footer.brand}}</span><span>{{footer.credit}}</span></footer>
 
 
 

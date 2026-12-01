@@ -24,14 +24,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 ## Compatibility
 
-- Status: `needs-adaptation`
+- Status: `renderable`
 - Sections: 8
 - Content slots: 19
 - Interactions: 2
 
 Blockers:
 
-- `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
+- None.
 
 ## Normalization removals
 

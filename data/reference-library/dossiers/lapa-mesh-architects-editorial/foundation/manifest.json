@@ -19,56 +19,84 @@
       "required": false
     },
     {
-      "id": "unknown",
+      "id": "hero",
       "sourceSelector": "section",
       "order": 2,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
+    },
+    {
+      "id": "conversion",
+      "sourceSelector": "aside",
+      "order": 3,
+      "role": "conversion",
+      "required": true
     },
     {
       "id": "portfolio",
       "sourceSelector": "section",
-      "order": 3,
+      "order": 4,
       "role": "portfolio",
       "required": true
     },
     {
       "id": "process",
       "sourceSelector": "section",
-      "order": 4,
+      "order": 5,
       "role": "process",
       "required": false
     },
     {
       "id": "services",
       "sourceSelector": "section",
-      "order": 5,
+      "order": 6,
       "role": "services",
       "required": true
     },
     {
       "id": "process-2",
       "sourceSelector": "section",
-      "order": 6,
+      "order": 7,
       "role": "process",
       "required": false
     },
     {
       "id": "portfolio-2",
       "sourceSelector": "section",
-      "order": 7,
+      "order": 8,
       "role": "portfolio",
       "required": true
     },
     {
       "id": "contact",
       "sourceSelector": "section",
-      "order": 8,
+      "order": 9,
       "role": "contact",
       "required": true
     }
   ],
   "slots": [
+    {
+      "id": "conversion.action",
+      "selector": "[data-foundation-slot=\"conversion.action\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
+      "id": "conversion.body",
+      "selector": "[data-foundation-slot=\"conversion.body\"]",
+      "kind": "text",
+      "contentPath": "hero.offer",
+      "required": false
+    },
+    {
+      "id": "hero.heading",
+      "selector": "[data-foundation-slot=\"hero.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
     {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
@@ -109,12 +137,6 @@
       "kind": "text",
       "contentPath": "copy.servicesHeading",
       "required": true
-    },
-    {
-      "id": "unknown.heading",
-      "selector": "[data-foundation-slot=\"unknown.heading\"]",
-      "kind": "text",
-      "required": false
     }
   ],
   "assets": [],
@@ -142,17 +164,7 @@
     "reviews",
     "source-images"
   ],
-  "compatibility": "needs-adaptation",
-  "blockers": [
-    {
-      "code": "missing-hero",
-      "message": "No hero section with an h1 was detected."
-    },
-    {
-      "code": "unmapped-section-content",
-      "message": "Section 'unknown' has no supported content role.",
-      "selector": "section"
-    }
-  ],
-  "fingerprint": "0732f3c75a76c38ab13200f819998f96fad8dffcbd7f079b3732cbc42c0282a6"
+  "compatibility": "renderable",
+  "blockers": [],
+  "fingerprint": "1389d43f3a155ee563c0acdb1c1d84548a7a33ffbb0f8a706b3c92d20541f305"
 }

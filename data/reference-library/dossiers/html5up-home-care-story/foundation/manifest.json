@@ -12,58 +12,65 @@
   },
   "sections": [
     {
-      "id": "unknown",
+      "id": "hero",
       "sourceSelector": "section",
       "order": 1,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
+    },
+    {
+      "id": "conversion",
+      "sourceSelector": "aside",
+      "order": 2,
+      "role": "conversion",
+      "required": true
     },
     {
       "id": "first",
       "sourceSelector": "#first",
-      "order": 2,
-      "role": "unknown",
-      "required": false
-    },
-    {
-      "id": "unknown-2",
-      "sourceSelector": "section",
       "order": 3,
       "role": "unknown",
       "required": false
     },
     {
-      "id": "unknown-3",
+      "id": "unknown",
       "sourceSelector": "section",
       "order": 4,
       "role": "unknown",
       "required": false
     },
     {
-      "id": "unknown-4",
+      "id": "unknown-2",
       "sourceSelector": "section",
       "order": 5,
       "role": "unknown",
       "required": false
     },
     {
-      "id": "unknown-5",
+      "id": "unknown-3",
       "sourceSelector": "section",
       "order": 6,
       "role": "unknown",
       "required": false
     },
     {
-      "id": "contact",
+      "id": "unknown-4",
       "sourceSelector": "section",
       "order": 7,
+      "role": "unknown",
+      "required": false
+    },
+    {
+      "id": "contact",
+      "sourceSelector": "section",
+      "order": 8,
       "role": "contact",
       "required": true
     },
     {
       "id": "footer",
       "sourceSelector": "footer",
-      "order": 8,
+      "order": 9,
       "role": "footer",
       "required": false
     }
@@ -77,6 +84,20 @@
       "required": true
     },
     {
+      "id": "conversion.action",
+      "selector": "[data-foundation-slot=\"conversion.action\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
+      "id": "conversion.body",
+      "selector": "[data-foundation-slot=\"conversion.body\"]",
+      "kind": "text",
+      "contentPath": "hero.offer",
+      "required": false
+    },
+    {
       "id": "footer.brand",
       "selector": "footer [data-foundation-footer-brand]",
       "kind": "text",
@@ -88,6 +109,34 @@
       "selector": "footer [data-foundation-footer-credit]",
       "kind": "text",
       "contentPath": "license.name",
+      "required": true
+    },
+    {
+      "id": "hero.body",
+      "selector": "[data-foundation-slot=\"hero.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero.heading",
+      "selector": "[data-foundation-slot=\"hero.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero.image",
+      "selector": "[data-foundation-image=\"hero.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
+      "id": "hero.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
       "required": true
     },
     {
@@ -155,6 +204,20 @@
       "required": false
     },
     {
+      "id": "unknown-4.secondaryImage",
+      "selector": "[data-foundation-image=\"unknown-4.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
+    },
+    {
+      "id": "unknown-4.tertiaryImage",
+      "selector": "[data-foundation-image=\"unknown-4.tertiaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.tertiaryImage",
+      "required": false
+    },
+    {
       "id": "unknown-5.body",
       "selector": "[data-foundation-slot=\"unknown-5.body\"]",
       "kind": "text",
@@ -163,39 +226,6 @@
     {
       "id": "unknown-5.heading",
       "selector": "[data-foundation-slot=\"unknown-5.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-5.image",
-      "selector": "[data-foundation-image=\"unknown-5.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": false
-    },
-    {
-      "id": "unknown-5.secondaryImage",
-      "selector": "[data-foundation-image=\"unknown-5.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
-      "id": "unknown-5.tertiaryImage",
-      "selector": "[data-foundation-image=\"unknown-5.tertiaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.tertiaryImage",
-      "required": false
-    },
-    {
-      "id": "unknown-6.body",
-      "selector": "[data-foundation-slot=\"unknown-6.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-6.heading",
-      "selector": "[data-foundation-slot=\"unknown-6.heading\"]",
       "kind": "text",
       "required": false
     },
@@ -644,10 +674,6 @@
   "compatibility": "needs-adaptation",
   "blockers": [
     {
-      "code": "missing-hero",
-      "message": "No hero section with an h1 was detected."
-    },
-    {
       "code": "missing-services",
       "message": "No services or portfolio section was detected."
     },
@@ -688,12 +714,12 @@
     },
     {
       "code": "unmapped-repeated-items",
-      "message": "Repeated unknown items in 'unknown-4' have no sealed content mapping.",
+      "message": "Repeated unknown items in 'unknown-3' have no sealed content mapping.",
       "selector": "section"
     },
     {
       "code": "unmapped-repeated-items",
-      "message": "Repeated unknown items in 'unknown-5' have no sealed content mapping.",
+      "message": "Repeated unknown items in 'unknown-4' have no sealed content mapping.",
       "selector": "section"
     },
     {
@@ -718,14 +744,9 @@
     },
     {
       "code": "unmapped-section-content",
-      "message": "Section 'unknown-5' has no supported content role.",
-      "selector": "section"
-    },
-    {
-      "code": "unmapped-section-content",
       "message": "Section 'unknown' has no supported content role.",
       "selector": "section"
     }
   ],
-  "fingerprint": "45099e6eafb378e043782372b1d542946a36718cb609f4d04a563f7beb94090d"
+  "fingerprint": "951af5ecc77a7758f49affa66926527a2f35c6a2d62a6d5a7e74de3c4b05a3c5"
 }

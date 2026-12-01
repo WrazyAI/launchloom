@@ -26,12 +26,13 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 9
-- Content slots: 27
+- Content slots: 24
 - Interactions: 1
 
 Blockers:
 
 - `css-parse-failed`: Could not scope inline style: <css input>:2:9: Unknown word <link (`style`)
+- `unmapped-repeated-items`: Repeated hero items in 'hero-2' have no sealed content mapping. (`#hero`)
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 

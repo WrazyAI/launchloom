@@ -26,14 +26,13 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 12
-- Content slots: 24
+- Content slots: 23
 - Interactions: 2
 
 Blockers:
 
 - `unmapped-repeated-items`: Repeated hero items in 'shopify-section-sections-28409970458958-header' have no sealed content mapping. (`#shopify-section-sections--28409970458958__header`)
 - `unmapped-section-content`: Section 'shopify-section-sections-28409970491726-cart-drawer' has no supported content role. (`#shopify-section-sections--28409970491726__cart-drawer`)
-- `unmapped-section-content`: Section 'shopify-section-template-28409970655566-collection-list-tg3akw' has no supported content role. (`#shopify-section-template--28409970655566__collection_list_TG3AKw`)
 - `unmapped-section-content`: Section 'shopify-section-template-28409970655566-image-with-text-dcpmqg' has no supported content role. (`#shopify-section-template--28409970655566__image_with_text_DcpmQg`)
 - `unmapped-section-content`: Section 'shopify-section-template-28409970655566-multi-column-f7xhfw' has no supported content role. (`#shopify-section-template--28409970655566__multi_column_F7XhFW`)
 - `unmapped-section-content`: Section 'shopify-section-template-28409970655566-slideshow-d6td8w' has no supported content role. (`#shopify-section-template--28409970655566__slideshow_d6TD8w`)

@@ -20,6 +20,10 @@ const SKIP_TEXT_TAGS = new Set([
 ]);
 
 const ROLE_PATTERNS = [
+  {
+    role: "hero",
+    pattern: /\b(?:hero|masthead|opening|banner|stage)\b/iu,
+  },
   { role: "seasons", pattern: /\b(?:seasons?|calendar|schedules?)\b/iu },
   { role: "plans", pattern: /\b(?:plans?|pricing|packages?|maintenance)\b/iu },
   {
@@ -35,11 +39,12 @@ const ROLE_PATTERNS = [
   {
     role: "proof",
     pattern:
-      /\b(?:testimonials?|reviews?|proofs?|results?|case stud(?:y|ies)|client say)\b/iu,
+      /\b(?:testimonials?|reviews?|proofs?|results?|case stud(?:y|ies)|client say|showreels?|footage|video panels?)\b/iu,
   },
   {
     role: "process",
-    pattern: /\b(?:process(?:es)?|steps?|how it works|timeline)\b/iu,
+    pattern:
+      /\b(?:process(?:es)?|steps?|how it works|timeline|chapters?|episodes?|sequence)\b/iu,
   },
   {
     role: "contact",
@@ -58,7 +63,7 @@ const ROLE_PATTERNS = [
   {
     role: "services",
     pattern:
-      /\b(?:services?|practices?|treatments?|menu|programs?|capabilit(?:y|ies))\b/iu,
+      /\b(?:services?|practices?|treatments?|menu|programs?|capabilit(?:y|ies)|catalogues?|collections?|inventor(?:y|ies))\b/iu,
   },
 ];
 

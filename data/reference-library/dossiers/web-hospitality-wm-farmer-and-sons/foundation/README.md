@@ -32,6 +32,7 @@ publish the source assets as client assets. Do not copy the source verbatim.
 Blockers:
 
 - `css-parse-failed`: Could not scope inline style: <css input>:2:9: Unknown word <link (`style`)
+- `missing-services`: No services or portfolio section was detected.
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)

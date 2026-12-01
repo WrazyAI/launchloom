@@ -26,10 +26,10 @@
       "required": true
     },
     {
-      "id": "contact",
+      "id": "hero-2",
       "sourceSelector": "section",
       "order": 3,
-      "role": "contact",
+      "role": "hero",
       "required": true
     },
     {
@@ -98,20 +98,6 @@
       "required": false
     },
     {
-      "id": "contact-2.body",
-      "selector": "[data-foundation-slot=\"contact-2.body\"]",
-      "kind": "text",
-      "contentPath": "businessDescription",
-      "required": true
-    },
-    {
-      "id": "contact-2.heading",
-      "selector": "[data-foundation-slot=\"contact-2.heading\"]",
-      "kind": "text",
-      "contentPath": "copy.contactHeading",
-      "required": true
-    },
-    {
       "id": "contact.body",
       "selector": "[data-foundation-slot=\"contact.body\"]",
       "kind": "text",
@@ -124,13 +110,6 @@
       "kind": "text",
       "contentPath": "copy.contactHeading",
       "required": true
-    },
-    {
-      "id": "contact.image",
-      "selector": "[data-foundation-image=\"contact.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": false
     },
     {
       "id": "conversion.action",
@@ -159,6 +138,40 @@
       "kind": "text",
       "contentPath": "license.name",
       "required": true
+    },
+    {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.image",
+      "selector": "[data-foundation-image=\"hero-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
+      "id": "hero-2.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero-2.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
+      "id": "hero.secondaryLabel",
+      "selector": "[data-foundation-slot=\"hero.secondaryLabel\"]",
+      "kind": "text",
+      "required": false
     },
     {
       "id": "navigation.brand",
@@ -356,5 +369,5 @@
       "selector": "#room"
     }
   ],
-  "fingerprint": "30d644b77d20d91eb8db1874f5442ad008faaf5637ed9d9de4fea0ce83377ce9"
+  "fingerprint": "0cf13e9155c8df2e8a767d07104b7885d327680ad830182f55bbf33caf3b9309"
 }

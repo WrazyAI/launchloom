@@ -26,11 +26,11 @@
       "required": true
     },
     {
-      "id": "unknown",
+      "id": "hero-2",
       "sourceSelector": "section",
       "order": 3,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "classes",
@@ -119,6 +119,27 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.image",
+      "selector": "[data-foundation-image=\"hero-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
       "id": "hero.body",
       "selector": "[data-foundation-slot=\"hero.body\"]",
       "kind": "text",
@@ -170,18 +191,6 @@
       "required": false
     },
     {
-      "id": "unknown-3.heading",
-      "selector": "[data-foundation-slot=\"unknown-3.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-4.body",
-      "selector": "[data-foundation-slot=\"unknown-4.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
       "id": "unknown.body",
       "selector": "[data-foundation-slot=\"unknown.body\"]",
       "kind": "text",
@@ -191,13 +200,6 @@
       "id": "unknown.heading",
       "selector": "[data-foundation-slot=\"unknown.heading\"]",
       "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown.image",
-      "selector": "[data-foundation-image=\"unknown.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
       "required": false
     }
   ],
@@ -294,12 +296,7 @@
       "code": "unmapped-section-content",
       "message": "Section 'timetable' has no supported content role.",
       "selector": "#timetable"
-    },
-    {
-      "code": "unmapped-section-content",
-      "message": "Section 'unknown' has no supported content role.",
-      "selector": "section"
     }
   ],
-  "fingerprint": "019132d32f4fd109943c2a60477b2c62da902933fd505df5c132c2d09b7e0e63"
+  "fingerprint": "2ad5472bb2bc0f88145bee1fa6b135eee1cd78216d2a78592223731dc293e4a1"
 }

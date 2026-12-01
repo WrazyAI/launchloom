@@ -63,17 +63,17 @@
 <main id="main">
 
   <!-- Hero + booking -->
-  <section data-foundation-section="contact" class="hero has-hero-img">
-  <img data-foundation-image="contact.image" class="hero-bg" src="{{contact.image}}" alt="" width="1800" height="1000" loading="eager">
+  <section data-experience-hero="true" data-foundation-section="hero-2" class="hero has-hero-img">
+  <img data-foundation-image="hero-2.image" class="hero-bg" src="{{hero-2.image}}" alt="" width="1800" height="1000" loading="eager">
     <div class="container">
       <div class="row align-items-start g-6">
         <div class="lg:col-7">
           <span class="badge badge-subtle theme-success mb-4"></span>
-          <h1 class="hero-title fs-6xl fw-bold mb-4"></h1>
-          <p data-foundation-slot="contact.body" class="hero-lede fs-lg fg-2 mb-6">{{contact.body}}</p>
+          <h1 data-foundation-slot="hero-2.heading" class="hero-title fs-6xl fw-bold mb-4">{{hero-2.heading}}</h1>
+          <p data-foundation-slot="hero-2.body" class="hero-lede fs-lg fg-2 mb-6">{{hero-2.body}}</p>
           <div class="d-flex flex-wrap gap-3 mb-6">
-            <a class="btn-solid theme-primary btn-lg" href="#booking"></a>
-            <a class="btn-outline theme-secondary btn-lg" href="#services"></a>
+            <a data-foundation-slot="hero-2.primaryLabel" class="btn-solid theme-primary btn-lg" href="#contact">{{hero-2.primaryLabel}}</a>
+            <a data-foundation-slot="hero.secondaryLabel" class="btn-outline theme-secondary btn-lg" href="#services">{{hero.secondaryLabel}}</a>
           </div>
           <div class="row g-4">
             <div class="col-6 md:col-3"><p class="fs-2xl fw-bold mb-0 fg-primary"></p><p class="fs-xs fg-3 mb-0"></p></div>
@@ -85,7 +85,7 @@
 
         <div class="lg:col-5" id="booking">
           <div class="booking">
-            <h2 data-foundation-slot="contact.heading" class="fs-lg fw-semibold mb-1">{{contact.heading}}</h2>
+            <h2 class="fs-lg fw-semibold mb-1"></h2>
             <p class="fg-2 fs-sm mb-4"></p>
 
             
@@ -248,7 +248,18 @@
 
 </main>
 
-<footer data-foundation-license="MIT" data-foundation-section="footer" class="site-footer bg-2 py-6"><span>{{footer.brand}}</span><span>{{footer.credit}}</span></footer>
+<section data-foundation-section="contact" data-foundation-contact="true" id="contact"><div class="xp-season-contact">
+  <div class="xp-season-contact__intro">
+    <p class="xp-season-contact__kicker">{{contact.kicker}}</p>
+    <h2>{{contact.heading}}</h2>
+    <p class="xp-season-contact__body">{{contact.body}}</p>
+    <div class="xp-season-contact__details">
+      <a href="{{contact.phoneHref}}">{{contact.phone}}</a>
+      <a href="{{contact.emailHref}}">{{contact.email}}</a>
+    </div>
+  </div>
+  <div class="xp-season-contact__form" data-foundation-contact-form="">{{contact.form}}</div>
+</div></section><footer data-foundation-license="MIT" data-foundation-section="footer" class="site-footer bg-2 py-6"><span>{{footer.brand}}</span><span>{{footer.credit}}</span></footer>
 
 <!-- Patient portal — OTP + password strength -->
 <dialog class="dialog" id="portalDialog" aria-labelledby="portalTitle">

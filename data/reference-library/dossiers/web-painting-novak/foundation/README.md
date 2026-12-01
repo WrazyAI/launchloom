@@ -26,7 +26,7 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `renderable`
 - Sections: 14
-- Content slots: 43
+- Content slots: 44
 - Interactions: 2
 
 Blockers:
