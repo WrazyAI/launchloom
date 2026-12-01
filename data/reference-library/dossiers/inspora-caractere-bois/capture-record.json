@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.caractere-bois.fr/",
+  "captures": {
+    "desktop": {
+      "url": "https://www.caractere-bois.fr/",
+      "finalUrl": "https://www.caractere-bois.fr/",
+      "httpStatus": 200,
+      "title": "Caractère Bois | Ébénisterie d'Art & Créations Modernes",
+      "capturedAt": "2026-12-01T15:35:48.446Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 7956,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 7956,
+      "documentWidth": 1425,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobile": {
+      "url": "https://www.caractere-bois.fr/",
+      "finalUrl": "https://www.caractere-bois.fr/",
+      "httpStatus": 200,
+      "title": "Caractère Bois | Ébénisterie d'Art & Créations Modernes",
+      "capturedAt": "2026-12-01T15:36:08.351Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 9856,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 9856,
+      "documentWidth": 375,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    }
+  }
+}

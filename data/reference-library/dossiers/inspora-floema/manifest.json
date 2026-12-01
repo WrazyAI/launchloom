@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-floema",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Floema outdoor furniture editorial catalogue",
+  "familyId": "inspora-editorial-catalogue",
+  "source": {
+    "name": "burocratik website",
+    "url": "https://floema.com/en",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=floema",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-01 that exact browser-captured desktop and mobile screenshots of this site and derived mechanics prompts may be retained internally and supplied to the pipeline model as visual reference. This is requester-attested clearance; no source-owner grant was attached or independently verified.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "furniture",
+    "outdoor-products",
+    "sustainability"
+  ],
+  "tags": {
+    "business": [
+      "furniture",
+      "outdoor-products",
+      "sustainability"
+    ],
+    "style": [
+      "editorial-catalogue",
+      "landscape-photography",
+      "green-and-lime"
+    ],
+    "composition": [
+      "full-width-landscape",
+      "pill-navigation",
+      "dark-editorial-band",
+      "product-catalogue",
+      "lime-close"
+    ],
+    "conversion": [
+      "catalogue-entry",
+      "project-contact"
+    ],
+    "motion": {
+      "primitive": "landscape reveal and low-amplitude catalogue shift",
+      "library": "native transforms with restrained scroll reveals",
+      "reducedMotion": "images remain settled and the complete catalogue stays readable"
+    },
+    "imagery": [
+      "landscape-photography",
+      "signage-in-context",
+      "bench-and-post-products"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 14402,
+      "width": 1440,
+      "height": 14402,
+      "sha256": "1517a05930793d09cf111791024a9d6d3980a48e6b59197c05c5a7fbaccc280f"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 15890,
+      "width": 390,
+      "height": 15890,
+      "sha256": "29101b97c074e14de1491becf2317325bbc15d5a474fa351c631c5fbb3509f64"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-01",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=floema",
+    "desktopCapture": {
+      "url": "https://floema.com/en",
+      "finalUrl": "https://floema.com/en",
+      "httpStatus": 200,
+      "title": "Floema® — Spaces for people, made for life.",
+      "capturedAt": "2026-12-01T15:36:26.335Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 14402,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 14402,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://floema.com/en",
+      "finalUrl": "https://floema.com/en",
+      "httpStatus": 200,
+      "title": "Floema® — Spaces for people, made for life.",
+      "capturedAt": "2026-12-01T15:36:50.366Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 15890,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 15890,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "1517a05930793d09cf111791024a9d6d3980a48e6b59197c05c5a7fbaccc280f",
+    "mobileScreenshotSha256": "29101b97c074e14de1491becf2317325bbc15d5a474fa351c631c5fbb3509f64",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video, source HTML, CSS, and copy were not retained."
+  },
+  "referenceDna": {
+    "annotatedDescription": "The page opens with full-width landscape photography of furniture and signage in real outdoor settings. Small pill navigation and restrained captions sit over the imagery. A dark green editorial band introduces the catalogue, where benches and signage posts are shown as a structured inventory. A lime-yellow closing field makes the final action unmistakable. The visual rhythm moves between environment, product, and invitation without a generic card wall.",
+    "heroGeometry": {
+      "mode": "full-width landscape photograph with pill navigation and minimal caption",
+      "alignment": "small pill navigation, one restrained statement, landscape image filling the opening field",
+      "viewport": "brand, place, one line of promise, a collection action, and the landscape are visible"
+    },
+    "navigationGeometry": {
+      "mode": "small pill navigation floating over the opening image",
+      "placement": "compact row at the top of the landscape field",
+      "mobile": "touch-safe pill menu retaining the catalogue and contact actions"
+    },
+    "typography": {
+      "display": "clean editorial sans with wide spacing",
+      "body": "restrained captions that stay legible over photography",
+      "scale": "moderate display lines and very small uppercase annotations"
+    },
+    "palette": {
+      "surfaces": [
+        "landscape photography",
+        "dark green",
+        "lime yellow",
+        "white"
+      ],
+      "ink": "white captions over darkened photography and near-black on lime",
+      "accents": [
+        "yellow annotations"
+      ],
+      "contrastIntent": "captions sit on darkened regions and the lime close uses a dark readable ink"
+    },
+    "imageTreatment": {
+      "mode": "full-width environmental photography followed by structured product views",
+      "crop": "wide landscape crops for context and contained crops for catalogue items",
+      "focalPoint": "the object visible in its real outdoor setting"
+    },
+    "sectionSequence": [
+      "pill navigation over landscape",
+      "full-width environmental opening",
+      "dark green editorial band",
+      "bench and signage catalogue",
+      "material and setting notes",
+      "second landscape interlude",
+      "lime-yellow closing field",
+      "footer"
+    ],
+    "servicePresentation": {
+      "pattern": "products presented as a catalogue of outdoor objects with place and material notes",
+      "interaction": "catalogue items open a detail view; no hover-only description"
+    },
+    "ctaPlacement": {
+      "primary": "open the catalogue from the lime closing field",
+      "secondary": "contact the studio about a project from the opening navigation",
+      "early": "small catalogue link in the pill navigation"
+    },
+    "motion": {
+      "primitive": "landscape reveal and low-amplitude catalogue shift",
+      "library": "native transforms with restrained scroll reveals",
+      "reducedMotion": "images remain settled and the complete catalogue stays readable"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column narrative alternating landscape and catalogue fields",
+      "rules": [
+        "keep the opening image, navigation, and collection action in the first screen",
+        "stack catalogue items rather than shrinking them",
+        "use a dark scrim where captions overlap photography",
+        "keep the lime close readable with dark ink",
+        "preserve a direct project contact route"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying Floema or burocratik names, copy, photography, or product claims",
+      "generic product-card wall",
+      "using gallery photography as client imagery",
+      "unreadable captions over bright landscape areas",
+      "hover-only catalogue detail"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "landscape-opening",
+        "selector": "[data-reference-signature=landscape-opening]",
+        "description": "a full-width outdoor photograph with pill navigation"
+      },
+      {
+        "id": "dark-green-editorial",
+        "selector": "[data-reference-signature=dark-green-editorial]",
+        "description": "a dark green band that introduces the catalogue"
+      },
+      {
+        "id": "lime-closing-field",
+        "selector": "[data-reference-signature=lime-closing-field]",
+        "description": "a vivid lime field carrying the final collection action"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening is a landscape image with restrained navigation and caption",
+      "the catalogue is structured rather than a uniform card wall",
+      "the lime close uses a provably readable dark ink at every viewport"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-01",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-huge",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Huge alternated agency sections",
+  "familyId": "inspora-agency-rhythm",
+  "source": {
+    "name": "Huge website",
+    "url": "https://www.hugeinc.com/",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=huge",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-01 that exact browser-captured desktop and mobile screenshots of this site and derived mechanics prompts may be retained internally and supplied to the pipeline model as visual reference. This is requester-attested clearance; no source-owner grant was attached or independently verified.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "agency",
+    "design-studio",
+    "technology"
+  ],
+  "tags": {
+    "business": [
+      "agency",
+      "design-studio",
+      "technology"
+    ],
+    "style": [
+      "alternating-dark-light",
+      "oversized-type",
+      "pink-accent"
+    ],
+    "composition": [
+      "logo-grid-opening",
+      "black-project-bands",
+      "tilted-case-cards",
+      "video-panels"
+    ],
+    "conversion": [
+      "case-study-entry",
+      "contact-ribbon"
+    ],
+    "motion": {
+      "primitive": "quiet tilt drift on case cards and restrained video-panel reveal",
+      "library": "native transforms and low-amplitude scroll reveals",
+      "reducedMotion": "cards settle flat and every panel remains readable in place"
+    },
+    "imagery": [
+      "client-logo-grid",
+      "case-study-video",
+      "tilted-project-cards"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 21706,
+      "width": 1440,
+      "height": 21706,
+      "sha256": "a5ee827801da28e712ae2dbd2e17cf6549ba5f3c337bc695874726bbd63e3470"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 14787,
+      "width": 390,
+      "height": 14787,
+      "sha256": "49e8e4a877b4092545dbf9d3b88a7e9f90422fb6c518ad9069084cde004aa2b9"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-01",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=huge",
+    "desktopCapture": {
+      "url": "https://www.hugeinc.com/",
+      "finalUrl": "https://www.hugeinc.com/",
+      "httpStatus": 200,
+      "title": "Huge.",
+      "capturedAt": "2026-12-01T15:38:00.368Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 21706,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 21706,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://www.hugeinc.com/",
+      "finalUrl": "https://www.hugeinc.com/",
+      "httpStatus": 200,
+      "title": "Huge.",
+      "capturedAt": "2026-12-01T15:38:10.032Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 14787,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 14787,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "a5ee827801da28e712ae2dbd2e17cf6549ba5f3c337bc695874726bbd63e3470",
+    "mobileScreenshotSha256": "49e8e4a877b4092545dbf9d3b88a7e9f90422fb6c518ad9069084cde004aa2b9",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video, source HTML, CSS, and copy were not retained."
+  },
+  "referenceDna": {
+    "annotatedDescription": "The opening places a compact agency wordmark above a wide white client-logo field. The page then alternates black project sections with pale identity bands. Oversized white statements and small pink labels establish scale, while tilted case-study cards and wide video panels break the grid. The visual argument is made by work samples and pacing rather than by repeated service cards. A short contact invitation closes the sequence.",
+    "heroGeometry": {
+      "mode": "wordmark and wide client-logo field over a white opening band",
+      "alignment": "compact top navigation, large statement line, restrained action, logo field anchoring the first viewport",
+      "viewport": "brand, category, opening statement, one action, and the first logo row are visible without a copy wall"
+    },
+    "navigationGeometry": {
+      "mode": "minimal horizontal agency navigation with a direct contact action",
+      "placement": "slim bar above the logo field",
+      "mobile": "collapse secondary links into a touch-safe menu while keeping the wordmark and contact action"
+    },
+    "typography": {
+      "display": "condensed high-contrast sans for oversized statements",
+      "body": "neutral sans for labels and short descriptions",
+      "scale": "very large display lines paired with tiny uppercase metadata at the same viewport"
+    },
+    "palette": {
+      "surfaces": [
+        "white",
+        "near-black",
+        "pale gray"
+      ],
+      "ink": "white on dark bands and near-black on light bands",
+      "accents": [
+        "small pink accent"
+      ],
+      "contrastIntent": "each band owns a complete foreground pair so display copy and controls remain readable"
+    },
+    "imageTreatment": {
+      "mode": "client logo grids, tilted case-study cards, and wide video panels",
+      "crop": "wide bands with a single dominant visual per section",
+      "focalPoint": "the project visual or video frame that proves the agency's work"
+    },
+    "sectionSequence": [
+      "compact agency navigation",
+      "white client-logo opening band",
+      "oversized statement",
+      "black project band with tilted cards",
+      "video panel interlude",
+      "pale capability band",
+      "second project band",
+      "short contact invitation",
+      "global footer"
+    ],
+    "servicePresentation": {
+      "pattern": "capabilities explained through named project sections rather than uniform service cards",
+      "interaction": "case-study cards open a deeper view; no hover-only content"
+    },
+    "ctaPlacement": {
+      "primary": "contact invitation after the second project band",
+      "secondary": "open a case study from the project band",
+      "early": "contact link in the top navigation"
+    },
+    "motion": {
+      "primitive": "quiet tilt drift on case cards and restrained video-panel reveal",
+      "library": "native transforms and low-amplitude scroll reveals",
+      "reducedMotion": "cards settle flat and every panel remains readable in place"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column alternation with full-width video frames",
+      "rules": [
+        "keep the opening statement and contact action in the first screen",
+        "stack tilted cards rather than shrinking them",
+        "give each dark and light band its own readable foreground pair",
+        "avoid horizontal overflow from rotated cards",
+        "keep case-study links visible without hover"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying Huge names, client logos, case studies, or source copy",
+      "uniform service-card wall",
+      "rotated cards that overflow the viewport",
+      "unreadable ink on either band surface",
+      "hover-only project detail"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "alternating-bands",
+        "selector": "[data-reference-signature=alternating-bands]",
+        "description": "a white identity band followed by a black project band"
+      },
+      {
+        "id": "oversized-statement",
+        "selector": "[data-reference-signature=oversized-statement]",
+        "description": "one large display line supported by tiny uppercase labels"
+      },
+      {
+        "id": "tilted-case-cards",
+        "selector": "[data-reference-signature=tilted-case-cards]",
+        "description": "case-study previews presented as gently angled cards"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening shows the wordmark, one statement, one action, and a logo field",
+      "dark and light bands each keep their own readable foreground pair",
+      "the project section uses tilted cards without horizontal overflow"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-01",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}
