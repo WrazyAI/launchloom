@@ -301,7 +301,7 @@ function attestationMarkdown(
     lines.push(
       "## Permission basis",
       "",
-      "The LaunchLoom requester confirmed on 2026-10-08 that rights were obtained to extract and retain this reference's direct source template and to use it for internal pipeline refinement (design mechanics study and renderer development). This record covers template source retention and internal derivative work only.",
+      "The requester stated that the site owner gave permission to extract and retain this reference's direct source template for internal pipeline refinement (design mechanics study and renderer development). A stated permission is sufficient; no signed owner grant, license file, or separate permission document is required. This statement is recorded as a requester attestation, not an independently verified owner grant, and covers template source retention and internal derivative work only.",
     );
   }
   lines.push(

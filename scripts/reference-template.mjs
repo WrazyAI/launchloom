@@ -289,7 +289,10 @@ export function validateReferenceTemplateRecord(record, options = {}) {
     manifest?.source?.rightsEvidencePath ||
     null;
   const attestationPath = normalized.source.attestationPath;
-  if (dossierRights !== "owned") {
+  const statedPermission =
+    dossierRights === "permission-cleared" &&
+    String(manifest?.source?.rightsEvidence || "").trim().length > 0;
+  if (dossierRights !== "owned" && !statedPermission) {
     if (!attestationPath)
       throw new Error(
         `Reference template '${id}' needs a local rights attestation path.`,
