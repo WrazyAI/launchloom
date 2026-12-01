@@ -29,7 +29,7 @@
       "id": "service-hero",
       "sourceSelector": "#service-hero",
       "order": 3,
-      "role": "services",
+      "role": "hero",
       "required": true
     },
     {
@@ -196,6 +196,27 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero-2.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
       "id": "hero.primaryLabel",
       "selector": "[data-foundation-slot=\"hero.primaryLabel\"]",
       "kind": "text",
@@ -257,20 +278,6 @@
       "required": true
     },
     {
-      "id": "services-2.heading",
-      "selector": "[data-foundation-slot=\"services-2.heading\"]",
-      "kind": "text",
-      "contentPath": "copy.servicesHeading",
-      "required": true
-    },
-    {
-      "id": "services-3.body",
-      "selector": "[data-foundation-slot=\"services-3.body\"]",
-      "kind": "text",
-      "contentPath": "copy.servicesIntro",
-      "required": true
-    },
-    {
       "id": "services.body",
       "selector": "[data-foundation-slot=\"services.body\"]",
       "kind": "text",
@@ -282,21 +289,6 @@
       "selector": "[data-foundation-slot=\"services.heading\"]",
       "kind": "text",
       "contentPath": "copy.servicesHeading",
-      "required": true
-    },
-    {
-      "id": "services.item.name",
-      "selector": "[data-foundation-item=\"services.items\"] name",
-      "kind": "text",
-      "contentPath": "service.name",
-      "required": true
-    },
-    {
-      "id": "services.items",
-      "selector": "[data-foundation-repeat=\"services.items\"]",
-      "kind": "each",
-      "contentPath": "services",
-      "itemPath": "service",
       "required": true
     }
   ],
@@ -361,7 +353,12 @@
       "code": "network-script",
       "message": "Removed an inline script with a network, storage, navigation, or dynamic-code primitive.",
       "selector": "script"
+    },
+    {
+      "code": "unmapped-repeated-items",
+      "message": "Repeated hero items in 'service-hero' have no sealed content mapping.",
+      "selector": "#service-hero"
     }
   ],
-  "fingerprint": "bcb458d8ed6e30a8c6eb20c54ac04167e3273565544ab08940c429a5895a3f24"
+  "fingerprint": "aa832c76b713fae30d682d144bed10492834cb3fe95bc7c0694dda7d8d6e9a36"
 }

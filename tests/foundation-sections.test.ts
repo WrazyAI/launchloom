@@ -140,6 +140,50 @@ describe("foundation section and slot detection", () => {
     expect(result.compatibility).toBe("renderable");
   });
 
+  it("maps a hero-class section with a nested heading to the hero role", () => {
+    const html = `<!doctype html><html><body>
+      <section class="hero"><div><h2>Oversized studio statement</h2><p>One useful sentence.</p></div></section>
+      <section id="work"><h2>Work</h2><article><h3>Project A</h3></article></section>
+      <footer>Demo</footer>
+    </body></html>`;
+    const result = detectFoundationSections({
+      html,
+      dossierId: "sample-reference",
+      license,
+    });
+    expect(result.sections.some((section: any) => section.role === "hero")).toBe(
+      true,
+    );
+    expect(
+      result.blockers.filter(
+        (blocker: any) => blocker.code === "unmapped-section-content",
+      ),
+    ).toEqual([]);
+  });
+
+  it("maps catalogue and chapter sections from the Inspora research", () => {
+    const html = `<!doctype html><html><body>
+      <header><h1>Promise</h1><p>Body</p></header>
+      <section id="work"><h2>Work</h2><article><h3>Project A</h3></article></section>
+      <section class="catalogue"><h2>Object catalogue</h2><article><h3>Bench</h3></article><article><h3>Post</h3></article></section>
+      <section class="chapters"><h2>Chapter sequence</h2><article><h3>First</h3></article><article><h3>Second</h3></article></section>
+      <footer>Demo</footer>
+    </body></html>`;
+    const result = detectFoundationSections({
+      html,
+      dossierId: "sample-reference",
+      license,
+    });
+    const roles = result.sections.map((section: any) => section.role);
+    expect(roles).toContain("services");
+    expect(roles).toContain("process");
+    expect(
+      result.blockers.filter(
+        (blocker: any) => blocker.code === "unmapped-section-content",
+      ),
+    ).toEqual([]);
+  });
+
   it("marks unsupported section content as needs-adaptation", () => {
     const html = `<!doctype html><html><body>
       <header><h1>Promise</h1><p>Body</p></header>
@@ -156,6 +200,27 @@ describe("foundation section and slot detection", () => {
       expect.arrayContaining([
         expect.objectContaining({ code: "unmapped-section-content" }),
       ]),
+    );
+  });
+
+  it("maps observed showreel and catalogue sections into supported roles", () => {
+    const html = `<!doctype html><html><body>
+      <header><h1>Promise</h1><p>Body</p></header>
+      <section id="work"><h2>Work</h2><article><h3>Project A</h3><p>Scope A</p></article><article><h3>Project B</h3><p>Scope B</p></article></section>
+      <section class="showreel"><h2>Work in motion</h2><p>A short studio film.</p></section>
+      <section class="catalogue"><h2>Object catalogue</h2><article><h3>Bench</h3><p>Detail</p></article><article><h3>Post</h3><p>Detail</p></article></section>
+      <footer>Demo</footer>
+    </body></html>`;
+    const result = detectFoundationSections({
+      html,
+      dossierId: "sample-reference",
+      license,
+    });
+    const roles = result.sections.map((section: any) => section.role);
+    expect(roles).toContain("proof");
+    expect(roles).toContain("services");
+    expect(result.blockers.map((blocker: any) => blocker.code)).not.toContain(
+      "unmapped-section-content",
     );
   });
 

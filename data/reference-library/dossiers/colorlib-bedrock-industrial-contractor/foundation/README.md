@@ -26,14 +26,13 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 10
-- Content slots: 24
+- Content slots: 26
 - Interactions: 1
 
 Blockers:
 
 - `network-script`: Foundation script contains a network, analytics, or tracking primitive; the foundation needs adaptation. (`script`)
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
-- `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 
 ## Normalization removals

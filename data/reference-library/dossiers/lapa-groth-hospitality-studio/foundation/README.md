@@ -24,15 +24,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 ## Compatibility
 
-- Status: `needs-adaptation`
-- Sections: 5
-- Content slots: 14
+- Status: `renderable`
+- Sections: 6
+- Content slots: 16
 - Interactions: 1
 
 Blockers:
 
-- `missing-hero`: No hero section with an h1 was detected.
-- `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
+- None.
 
 ## Normalization removals
 

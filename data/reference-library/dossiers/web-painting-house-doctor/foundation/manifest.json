@@ -26,14 +26,14 @@
       "required": true
     },
     {
-      "id": "coverage",
+      "id": "hero-2",
       "sourceSelector": "section",
       "order": 3,
-      "role": "coverage",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
-      "id": "coverage-2",
+      "id": "coverage",
       "sourceSelector": "section",
       "order": 4,
       "role": "coverage",
@@ -89,7 +89,7 @@
       "required": true
     },
     {
-      "id": "coverage-3",
+      "id": "coverage-2",
       "sourceSelector": "section",
       "order": 12,
       "role": "coverage",
@@ -103,7 +103,7 @@
       "required": false
     },
     {
-      "id": "coverage-4",
+      "id": "coverage-3",
       "sourceSelector": "section",
       "order": 14,
       "role": "coverage",
@@ -222,6 +222,20 @@
       "required": false
     },
     {
+      "id": "coverage-2.body",
+      "selector": "[data-foundation-slot=\"coverage-2.body\"]",
+      "kind": "text",
+      "contentPath": "coverageIntro",
+      "required": true
+    },
+    {
+      "id": "coverage-2.heading",
+      "selector": "[data-foundation-slot=\"coverage-2.heading\"]",
+      "kind": "text",
+      "contentPath": "coverageHeading",
+      "required": true
+    },
+    {
       "id": "coverage-3.body",
       "selector": "[data-foundation-slot=\"coverage-3.body\"]",
       "kind": "text",
@@ -231,34 +245,6 @@
     {
       "id": "coverage-3.heading",
       "selector": "[data-foundation-slot=\"coverage-3.heading\"]",
-      "kind": "text",
-      "contentPath": "coverageHeading",
-      "required": true
-    },
-    {
-      "id": "coverage-4.body",
-      "selector": "[data-foundation-slot=\"coverage-4.body\"]",
-      "kind": "text",
-      "contentPath": "coverageIntro",
-      "required": true
-    },
-    {
-      "id": "coverage-4.heading",
-      "selector": "[data-foundation-slot=\"coverage-4.heading\"]",
-      "kind": "text",
-      "contentPath": "coverageHeading",
-      "required": true
-    },
-    {
-      "id": "coverage.body",
-      "selector": "[data-foundation-slot=\"coverage.body\"]",
-      "kind": "text",
-      "contentPath": "coverageIntro",
-      "required": true
-    },
-    {
-      "id": "coverage.heading",
-      "selector": "[data-foundation-slot=\"coverage.heading\"]",
       "kind": "text",
       "contentPath": "coverageHeading",
       "required": true
@@ -320,11 +306,38 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero-2.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
       "id": "hero.primaryLabel",
       "selector": "[data-foundation-slot=\"hero.primaryLabel\"]",
       "kind": "text",
       "contentPath": "hero.primaryLabel",
       "required": true
+    },
+    {
+      "id": "hero.secondaryLabel",
+      "selector": "[data-foundation-slot=\"hero.secondaryLabel\"]",
+      "kind": "text",
+      "required": false
     },
     {
       "id": "navigation.brand",
@@ -562,5 +575,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "0dd2b36d5198bd5bb82dbfdc0b81e573f0907c6073946e0bf6ddf2a6f98d89e6"
+  "fingerprint": "4d7a42e3d28f285c87a3fd2874d366e79842c56f682e0a1117225c5eeb7778c6"
 }

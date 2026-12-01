@@ -31,7 +31,6 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 Blockers:
 
-- `missing-hero`: No hero section with an h1 was detected.
 - `missing-services`: No services or portfolio section was detected.
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)

@@ -22,8 +22,8 @@
       "id": "banner",
       "sourceSelector": "#banner",
       "order": 2,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "unknown",
@@ -91,6 +91,27 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.image",
+      "selector": "[data-foundation-image=\"hero-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -108,6 +129,27 @@
       "id": "unknown-2.heading",
       "selector": "[data-foundation-slot=\"unknown-2.heading\"]",
       "kind": "text",
+      "required": false
+    },
+    {
+      "id": "unknown-2.image",
+      "selector": "[data-foundation-image=\"unknown-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": false
+    },
+    {
+      "id": "unknown-2.secondaryImage",
+      "selector": "[data-foundation-image=\"unknown-2.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
+    },
+    {
+      "id": "unknown-2.tertiaryImage",
+      "selector": "[data-foundation-image=\"unknown-2.tertiaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.tertiaryImage",
       "required": false
     },
     {
@@ -138,47 +180,14 @@
       "required": false
     },
     {
+      "id": "unknown-4.body",
+      "selector": "[data-foundation-slot=\"unknown-4.body\"]",
+      "kind": "text",
+      "required": false
+    },
+    {
       "id": "unknown-4.heading",
       "selector": "[data-foundation-slot=\"unknown-4.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-4.image",
-      "selector": "[data-foundation-image=\"unknown-4.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": false
-    },
-    {
-      "id": "unknown-4.secondaryImage",
-      "selector": "[data-foundation-image=\"unknown-4.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
-      "id": "unknown-4.tertiaryImage",
-      "selector": "[data-foundation-image=\"unknown-4.tertiaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.tertiaryImage",
-      "required": false
-    },
-    {
-      "id": "unknown-5.body",
-      "selector": "[data-foundation-slot=\"unknown-5.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-5.heading",
-      "selector": "[data-foundation-slot=\"unknown-5.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown.body",
-      "selector": "[data-foundation-slot=\"unknown.body\"]",
       "kind": "text",
       "required": false
     },
@@ -186,13 +195,6 @@
       "id": "unknown.heading",
       "selector": "[data-foundation-slot=\"unknown.heading\"]",
       "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown.image",
-      "selector": "[data-foundation-image=\"unknown.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
       "required": false
     }
   ],
@@ -580,11 +582,6 @@
     },
     {
       "code": "unmapped-section-content",
-      "message": "Section 'banner' has no supported content role.",
-      "selector": "#banner"
-    },
-    {
-      "code": "unmapped-section-content",
       "message": "Section 'unknown-2' has no supported content role.",
       "selector": "section"
     },
@@ -604,5 +601,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "570bdc89e98ec27c5766fd9a63abdb861aa4b922325a2b37776fc9a4bc5a148d"
+  "fingerprint": "573f7443a9080f82a879cb310e5336ceda6370e4dbf2ecf0f8e24121fd37a165"
 }

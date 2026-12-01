@@ -26,12 +26,13 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 5
-- Content slots: 17
+- Content slots: 15
 - Interactions: 1
 
 Blockers:
 
 - `missing-services`: No services or portfolio section was detected.
+- `unmapped-repeated-items`: Repeated hero items in 'post-1536' have no sealed content mapping. (`#post-1536`)
 
 ## Normalization removals
 

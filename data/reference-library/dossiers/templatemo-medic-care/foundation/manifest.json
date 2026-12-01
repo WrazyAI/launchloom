@@ -22,8 +22,8 @@
       "id": "hero",
       "sourceSelector": "#hero",
       "order": 2,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "conversion",
@@ -126,6 +126,41 @@
       "required": true
     },
     {
+      "id": "hero.body",
+      "selector": "[data-foundation-slot=\"hero.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero.heading",
+      "selector": "[data-foundation-slot=\"hero.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero.image",
+      "selector": "[data-foundation-image=\"hero.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
+      "id": "hero.secondaryImage",
+      "selector": "[data-foundation-image=\"hero.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
+    },
+    {
+      "id": "hero.tertiaryImage",
+      "selector": "[data-foundation-image=\"hero.tertiaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.tertiaryImage",
+      "required": false
+    },
+    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -191,39 +226,6 @@
       "kind": "image",
       "contentPath": "hero.secondaryImage",
       "required": false
-    },
-    {
-      "id": "unknown.body",
-      "selector": "[data-foundation-slot=\"unknown.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown.heading",
-      "selector": "[data-foundation-slot=\"unknown.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown.image",
-      "selector": "[data-foundation-image=\"unknown.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": false
-    },
-    {
-      "id": "unknown.secondaryImage",
-      "selector": "[data-foundation-image=\"unknown.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
-      "id": "unknown.tertiaryImage",
-      "selector": "[data-foundation-image=\"unknown.tertiaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.tertiaryImage",
-      "required": false
     }
   ],
   "assets": [],
@@ -251,17 +253,7 @@
     "reviews",
     "source-images"
   ],
-  "compatibility": "needs-adaptation",
-  "blockers": [
-    {
-      "code": "missing-hero",
-      "message": "No hero section with an h1 was detected."
-    },
-    {
-      "code": "unmapped-section-content",
-      "message": "Section 'hero' has no supported content role.",
-      "selector": "#hero"
-    }
-  ],
-  "fingerprint": "7a4f135b0bae6e3f150aff70eea0509724d8b152ae0d15a9854fd2cc0645d3ff"
+  "compatibility": "renderable",
+  "blockers": [],
+  "fingerprint": "a610b0e0fd2f05ee98b0c2fb6de33639a0a6d91d0e8993870e5f1c22334d45d6"
 }

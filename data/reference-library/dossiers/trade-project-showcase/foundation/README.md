@@ -26,13 +26,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 12
-- Content slots: 29
+- Content slots: 28
 - Interactions: 4
 
 Blockers:
 
 - `network-script`: Removed an inline script with a network, analytics, or tracking primitive. (`script`)
 - `network-script`: Removed an inline script with a network, storage, navigation, or dynamic-code primitive. (`script`)
+- `unmapped-repeated-items`: Repeated hero items in 'service-hero' have no sealed content mapping. (`#service-hero`)
 
 ## Normalization removals
 

@@ -43,8 +43,8 @@
       "id": "shopify-section-template-28409970655566-collection-list-tg3akw",
       "sourceSelector": "#shopify-section-template--28409970655566__collection_list_TG3AKw",
       "order": 5,
-      "role": "unknown",
-      "required": false
+      "role": "services",
+      "required": true
     },
     {
       "id": "shopify-section-template-28409970655566-image-with-text-dcpmqg",
@@ -247,12 +247,6 @@
       "required": false
     },
     {
-      "id": "unknown-6.body",
-      "selector": "[data-foundation-slot=\"unknown-6.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
       "id": "unknown.body",
       "selector": "[data-foundation-slot=\"unknown.body\"]",
       "kind": "text",
@@ -304,11 +298,6 @@
     },
     {
       "code": "unmapped-section-content",
-      "message": "Section 'shopify-section-template-28409970655566-collection-list-tg3akw' has no supported content role.",
-      "selector": "#shopify-section-template--28409970655566__collection_list_TG3AKw"
-    },
-    {
-      "code": "unmapped-section-content",
       "message": "Section 'shopify-section-template-28409970655566-image-with-text-dcpmqg' has no supported content role.",
       "selector": "#shopify-section-template--28409970655566__image_with_text_DcpmQg"
     },
@@ -328,5 +317,5 @@
       "selector": "#shopify-section-template--28409970655566__slideshow"
     }
   ],
-  "fingerprint": "e68849ea1fa7ee0fcf1a2037d00cbc53ffe225769485921482229dbbb6b57520"
+  "fingerprint": "39241109ca6a18773f704426d20186df1fba08f9fb1eda3571d1f5ad6286c853"
 }

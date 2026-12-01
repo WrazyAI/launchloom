@@ -29,8 +29,8 @@
       "id": "w-node-15ca173b-2a02-7157-99ca-93a14077d81b-5a3bec3c",
       "sourceSelector": "#w-node-_15ca173b-2a02-7157-99ca-93a14077d81b-5a3bec3c",
       "order": 3,
-      "role": "about",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "contact",
@@ -98,15 +98,15 @@
   ],
   "slots": [
     {
-      "id": "about-2.body",
-      "selector": "[data-foundation-slot=\"about-2.body\"]",
+      "id": "about.body",
+      "selector": "[data-foundation-slot=\"about.body\"]",
       "kind": "text",
       "contentPath": "copy.aboutBody",
       "required": true
     },
     {
-      "id": "about-2.heading",
-      "selector": "[data-foundation-slot=\"about-2.heading\"]",
+      "id": "about.heading",
+      "selector": "[data-foundation-slot=\"about.heading\"]",
       "kind": "text",
       "contentPath": "copy.aboutHeading",
       "required": true
@@ -193,10 +193,6 @@
   "compatibility": "needs-adaptation",
   "blockers": [
     {
-      "code": "missing-hero",
-      "message": "No hero section with an h1 was detected."
-    },
-    {
       "code": "missing-services",
       "message": "No services or portfolio section was detected."
     },
@@ -226,5 +222,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "eb788c411242a653b715b0a96c39317c4cc38ac1bb8fe374973c0d65a91967f9"
+  "fingerprint": "4428b7f37ad9899c92509b90a00ef25e052a725109725e71d52570c3ce667af8"
 }

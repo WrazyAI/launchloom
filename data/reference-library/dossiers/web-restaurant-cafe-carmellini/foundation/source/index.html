@@ -293,11 +293,11 @@
 				
 		
 			
-			<section data-foundation-needs-adaptation="true" data-foundation-section="hero-2" id="hero" class="hero hero--gallery hero--fullheight revealable revealed" style="height: 900px;">
+			<section data-foundation-needs-adaptation="true" data-experience-hero="true" data-foundation-section="hero-2" id="hero" class="hero hero--gallery hero--fullheight revealable revealed" style="height: 900px;">
 				
 	<div class="hero__content container">
         
-        <p data-foundation-slot="services.body">{{services.body}}</p>
+        <p data-foundation-slot="hero-2.body">{{hero-2.body}}</p>
         
 	
 		
@@ -313,7 +313,7 @@
       
       
           
-				<div class="slick-list draggable"><ul data-foundation-repeat-parent="services.items" role="presentation" class="slick-track" style="opacity: 1; width: 2880px;"><!--foundation:each:services.items--><li data-foundation-repeat="services.items" class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" id="slick-slide10" tabindex="-1" aria-describedby="slick-slide-control10" style="width: 1440px; position: relative; left: 0px; top: 0px; z-index: 1000; opacity: 1; transition: opacity 2000ms;" role="presentation">
+				<div class="slick-list draggable"><ul role="presentation" class="slick-track" style="opacity: 1; width: 2880px;"><li class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" id="slick-slide10" tabindex="-1" aria-describedby="slick-slide-control10" style="width: 1440px; position: relative; left: 0px; top: 0px; z-index: 1000; opacity: 1; transition: opacity 2000ms;" role="presentation">
 						
 
 						
@@ -322,15 +322,90 @@
 						
 						
 
-						<div data-foundation-slot="services.item.name" class="gallery__item gallery__item-enhancement">{{services.item.name}}</div>
+						<div class="gallery__item gallery__item-enhancement">
+							
+								
+								
+  
+	
+  
+  
+	
+    
+  
+	
+  <picture>
+		<source media="(max-width: 559px)" sizes="100vw">
+		<source media="(min-width: 560px) and (max-width: 767px)" sizes="100vw">
+		<source media="(min-width: 767px) and (max-width: 1024px)" sizes="100vw">
+		<source media="(min-width: 1024px)" sizes="100vw">
+    
+  
+  
+  
+
+  
+
+  
+
+	</picture>
+
+							
+						</div>
 						
 						<div class="gallery__item gallery__item-fallback" data-src="https://images.getbento.com/accounts/b2adc7202c613d8d32788fbe45e0627f/media/images/80883Lobster_Cannelloni_au_Caviar_ES.jpg?w=1200&fit=crop&auto=compress,format&cs=origin&crop=focalpoint&fp-x=0.5&fp-y=0.5">
 							
-								<img data-foundation-image="services.item.image" src="{{services.item.image}}" class="sr-only" alt="">
+								<img data-foundation-image="hero-2.image" src="{{hero-2.image}}" class="sr-only" alt="">
 							
 						</div>
               <span class="sr-only"><span class="ae-compliance-indent" style="display:none;"></span></span>
-        </li><!--/foundation:each:services.items--></ul></div>
+        </li><li class="slick-slide" data-slick-index="1" aria-hidden="true" id="slick-slide11" tabindex="-1" aria-describedby="slick-slide-control11" style="width: 1440px; position: relative; left: -1440px; top: 0px; z-index: 998; opacity: 0; transition: opacity 2000ms;" role="presentation">
+						
+
+						
+						
+
+						
+						
+
+						<div class="gallery__item gallery__item-enhancement">
+							
+								
+								
+  
+	
+  
+  
+	
+    
+  
+	
+  <picture>
+		<source media="(max-width: 559px)" sizes="100vw">
+		<source media="(min-width: 560px) and (max-width: 767px)" sizes="100vw">
+		<source media="(min-width: 767px) and (max-width: 1024px)" sizes="100vw">
+		<source media="(min-width: 1024px)" sizes="100vw">
+    
+  
+  
+  
+
+  
+
+  
+
+	</picture>
+
+							
+						</div>
+						
+						<div class="gallery__item gallery__item-fallback" data-src="https://images.getbento.com/accounts/b2adc7202c613d8d32788fbe45e0627f/media/images/31382CafeÌ_Carmellini_Interior_Hero_WA.jpeg?w=1200&fit=crop&auto=compress,format&cs=origin&crop=focalpoint&fp-x=0.5&fp-y=0.5">
+							
+								<img data-foundation-image="hero-2.secondaryImage" src="{{hero-2.secondaryImage}}" class="sr-only" alt="">
+							
+						</div>
+              <span class="sr-only"><span class="ae-compliance-indent" style="display:none;"></span></span>
+        </li></ul></div>
 			
       
       
