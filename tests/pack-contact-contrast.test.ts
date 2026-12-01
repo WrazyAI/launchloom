@@ -97,3 +97,33 @@ describe("quick answers launcher focus ring", () => {
     expect(rule).not.toMatch(/outline:\s*3px solid var\(--on-brand,/u);
   });
 });
+
+describe("Inspora pack composition blocks", () => {
+  const blocks = [
+    ["/* inspora:typographic-field */", ".xp-folio"],
+    ["/* inspora:poster-band */", ".xp-guide"],
+    ["/* inspora:chapter-numerals */", ".xp-stage"],
+  ] as const;
+
+  it("scopes each new composition block to its pack root", () => {
+    for (const [marker, root] of blocks) {
+      const start = packs.indexOf(marker);
+      expect(start, marker).toBeGreaterThan(-1);
+      const end = packs.indexOf("/* /inspora */", start);
+      expect(end, marker).toBeGreaterThan(start);
+      const block = packs.slice(start, end);
+      const selectors = [...block.matchAll(/([^{}]+)\{/gu)].map((match) =>
+        match[1].replace(/\/\*[\s\S]*?\*\//gu, "").trim(),
+      ).filter(Boolean);
+      expect(selectors.length, marker).toBeGreaterThan(0);
+      for (const selector of selectors)
+        expect(selector.startsWith(root), selector).toBe(true);
+    }
+  });
+
+  it("leaves the contact focus-ring rules untouched", () => {
+    expect(packs).toMatch(/\.xp-guide__contact a:visited/iu);
+    expect(packs).toMatch(/\.xp-results__contact a:visited/iu);
+    expect(packs).not.toContain('[class*="__contact"] a');
+  });
+});
