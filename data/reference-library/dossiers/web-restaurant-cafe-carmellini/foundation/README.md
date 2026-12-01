@@ -26,13 +26,11 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 8
-- Content slots: 21
+- Content slots: 24
 - Interactions: 1
 
 Blockers:
 
-- `missing-services`: No services or portfolio section was detected.
-- `unmapped-repeated-items`: Repeated hero items in 'hero-2' have no sealed content mapping. (`#hero`)
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)

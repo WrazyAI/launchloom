@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "launchloom-foundations",
-  "updatedAt": "2026-12-01T15:53:53.968Z",
+  "updatedAt": "2026-12-01T16:17:54.833Z",
   "policy": "Source-derived foundations preserve composition and mechanics; sealed client content replaces all source copy, imagery, and demo facts.",
   "summary": {
     "total": 153,
@@ -75,9 +75,9 @@
       "compatibility": "needs-adaptation",
       "sourceDigest": "c653bc724510b549848d6f94f87a8c3bc42722083b5e7d89a58add0e99bd11e6",
       "sectionCount": 15,
-      "slotCount": 52,
+      "slotCount": 51,
       "interactionCount": 1,
-      "blockerCount": 5,
+      "blockerCount": 6,
       "blockers": [
         {
           "code": "css-parse-failed",
@@ -88,6 +88,11 @@
           "code": "unmapped-repeated-items",
           "message": "Repeated hero items in 'hero' have no sealed content mapping.",
           "selector": "header"
+        },
+        {
+          "code": "unmapped-section-content",
+          "message": "Section 'seasons' preserves source composition that needs adaptation.",
+          "selector": "section"
         },
         {
           "code": "unmapped-section-content",
@@ -2776,9 +2781,9 @@
       "compatibility": "needs-adaptation",
       "sourceDigest": "2f681df51dafaacac87063052537cc4d51e5189f7c45bab63ec881bc74bba09e",
       "sectionCount": 12,
-      "slotCount": 28,
+      "slotCount": 29,
       "interactionCount": 4,
-      "blockerCount": 3,
+      "blockerCount": 2,
       "blockers": [
         {
           "code": "network-script",
@@ -2789,11 +2794,6 @@
           "code": "network-script",
           "message": "Removed an inline script with a network, storage, navigation, or dynamic-code primitive.",
           "selector": "script"
-        },
-        {
-          "code": "unmapped-repeated-items",
-          "message": "Repeated hero items in 'service-hero' have no sealed content mapping.",
-          "selector": "#service-hero"
         }
       ]
     },
@@ -2804,9 +2804,9 @@
       "compatibility": "needs-adaptation",
       "sourceDigest": "ad5563d64a78bf4207d7d77bf3efe4c77062abb894fce2cb81d001d6587fec60",
       "sectionCount": 12,
-      "slotCount": 28,
+      "slotCount": 29,
       "interactionCount": 4,
-      "blockerCount": 3,
+      "blockerCount": 2,
       "blockers": [
         {
           "code": "network-script",
@@ -2817,11 +2817,6 @@
           "code": "network-script",
           "message": "Removed an inline script with a network, storage, navigation, or dynamic-code primitive.",
           "selector": "script"
-        },
-        {
-          "code": "unmapped-repeated-items",
-          "message": "Repeated hero items in 'service-hero' have no sealed content mapping.",
-          "selector": "#service-hero"
         }
       ]
     },
@@ -3953,16 +3948,12 @@
       "sectionCount": 8,
       "slotCount": 15,
       "interactionCount": 1,
-      "blockerCount": 6,
+      "blockerCount": 5,
       "blockers": [
         {
           "code": "css-parse-failed",
           "message": "Could not scope inline style: <css input>:2:9: Unknown word <link",
           "selector": "style"
-        },
-        {
-          "code": "missing-services",
-          "message": "No services or portfolio section was detected."
         },
         {
           "code": "unmapped-repeated-items",
@@ -4931,19 +4922,10 @@
       "compatibility": "needs-adaptation",
       "sourceDigest": "384459d8aad5c3b6b31aa3ada9f31c21fdff7b92639124ad5f514b25a592a87e",
       "sectionCount": 8,
-      "slotCount": 21,
+      "slotCount": 24,
       "interactionCount": 1,
-      "blockerCount": 6,
+      "blockerCount": 4,
       "blockers": [
-        {
-          "code": "missing-services",
-          "message": "No services or portfolio section was detected."
-        },
-        {
-          "code": "unmapped-repeated-items",
-          "message": "Repeated hero items in 'hero-2' have no sealed content mapping.",
-          "selector": "#hero"
-        },
         {
           "code": "unmapped-repeated-items",
           "message": "Repeated hero items in 'hero' have no sealed content mapping.",
@@ -4973,19 +4955,14 @@
       "compatibility": "needs-adaptation",
       "sourceDigest": "8016558a76ad3b67612705a487c537698bb22eaae934607b9635dfa95a002e52",
       "sectionCount": 9,
-      "slotCount": 24,
+      "slotCount": 27,
       "interactionCount": 1,
-      "blockerCount": 4,
+      "blockerCount": 3,
       "blockers": [
         {
           "code": "css-parse-failed",
           "message": "Could not scope inline style: <css input>:2:9: Unknown word <link",
           "selector": "style"
-        },
-        {
-          "code": "unmapped-repeated-items",
-          "message": "Repeated hero items in 'hero-2' have no sealed content mapping.",
-          "selector": "#hero"
         },
         {
           "code": "unmapped-repeated-items",

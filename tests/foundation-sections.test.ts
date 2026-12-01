@@ -184,6 +184,24 @@ describe("foundation section and slot detection", () => {
     ).toEqual([]);
   });
 
+  it("keeps portfolio sections out of the hero role when stage is in the class", () => {
+    const html = `<!doctype html><html><body>
+      <header><h1>Promise</h1></header>
+      <section class="portfolio stage"><h2>Selected work</h2><article><h3>Project A</h3><p>Scope</p></article><article><h3>Project B</h3><p>Scope</p></article></section>
+      <footer>Demo</footer>
+    </body></html>`;
+    const result = detectFoundationSections({
+      html,
+      dossierId: "sample-reference",
+      license,
+    });
+    const roles = result.sections.map((section: any) => section.role);
+    expect(roles).toContain("portfolio");
+    expect(result.blockers.map((blocker: any) => blocker.code)).not.toContain(
+      "missing-services",
+    );
+  });
+
   it("marks unsupported section content as needs-adaptation", () => {
     const html = `<!doctype html><html><body>
       <header><h1>Promise</h1><p>Body</p></header>

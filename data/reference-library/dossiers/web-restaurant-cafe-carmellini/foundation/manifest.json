@@ -29,7 +29,7 @@
       "id": "hero-2",
       "sourceSelector": "#hero",
       "order": 3,
-      "role": "hero",
+      "role": "portfolio",
       "required": true
     },
     {
@@ -152,27 +152,6 @@
       "required": true
     },
     {
-      "id": "hero-2.body",
-      "selector": "[data-foundation-slot=\"hero-2.body\"]",
-      "kind": "text",
-      "contentPath": "hero.body",
-      "required": true
-    },
-    {
-      "id": "hero-2.image",
-      "selector": "[data-foundation-image=\"hero-2.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": true
-    },
-    {
-      "id": "hero-2.secondaryImage",
-      "selector": "[data-foundation-image=\"hero-2.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -185,6 +164,49 @@
       "kind": "text",
       "contentPath": "brand.name",
       "required": true
+    },
+    {
+      "id": "services.body",
+      "selector": "[data-foundation-slot=\"services.body\"]",
+      "kind": "text",
+      "contentPath": "copy.servicesIntro",
+      "required": true
+    },
+    {
+      "id": "services.image",
+      "selector": "[data-foundation-image=\"services.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": false
+    },
+    {
+      "id": "services.item.image",
+      "selector": "[data-foundation-item=\"services.items\"] img",
+      "kind": "image",
+      "contentPath": "service.image",
+      "required": false
+    },
+    {
+      "id": "services.item.name",
+      "selector": "[data-foundation-item=\"services.items\"] name",
+      "kind": "text",
+      "contentPath": "service.name",
+      "required": true
+    },
+    {
+      "id": "services.items",
+      "selector": "[data-foundation-repeat=\"services.items\"]",
+      "kind": "each",
+      "contentPath": "services",
+      "itemPath": "service",
+      "required": true
+    },
+    {
+      "id": "services.secondaryImage",
+      "selector": "[data-foundation-image=\"services.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
     },
     {
       "id": "unknown-2.heading",
@@ -239,15 +261,6 @@
   "compatibility": "needs-adaptation",
   "blockers": [
     {
-      "code": "missing-services",
-      "message": "No services or portfolio section was detected."
-    },
-    {
-      "code": "unmapped-repeated-items",
-      "message": "Repeated hero items in 'hero-2' have no sealed content mapping.",
-      "selector": "#hero"
-    },
-    {
       "code": "unmapped-repeated-items",
       "message": "Repeated hero items in 'hero' have no sealed content mapping.",
       "selector": "header"
@@ -268,5 +281,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "20eb1bacfd41159ca1c644c98cb1dbaa7a3d8c938ffd218ba6a60d5c45cd5f13"
+  "fingerprint": "306a4d67b7b4b8564b748a026d6574ecb0dc62473913c2f21748e80dce5ebbef"
 }

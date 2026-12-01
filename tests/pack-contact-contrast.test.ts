@@ -100,24 +100,38 @@ describe("quick answers launcher focus ring", () => {
 
 describe("Inspora pack composition blocks", () => {
   const blocks = [
-    ["/* inspora:typographic-field */", ".xp-folio"],
-    ["/* inspora:poster-band */", ".xp-guide"],
-    ["/* inspora:chapter-numerals */", ".xp-stage"],
+    ["inspora:typographic-field", ".xp-folio"],
+    ["inspora:poster-band", ".xp-guide"],
+    ["inspora:chapter-numerals", ".xp-stage"],
   ] as const;
 
-  it("scopes each new composition block to its pack root", () => {
+  function blockFor(marker: string) {
+    const starts = [...packs.matchAll(new RegExp(`/\\* ${marker} \\*/`, "gu"))];
+    expect(starts.length, marker).toBe(1);
+    const start = starts[0].index ?? 0;
+    const end = packs.indexOf("/* /inspora */", start);
+    expect(end, marker).toBeGreaterThan(start);
+    return packs.slice(start, end);
+  }
+
+  it("scopes each unique composition block to its pack root", () => {
     for (const [marker, root] of blocks) {
-      const start = packs.indexOf(marker);
-      expect(start, marker).toBeGreaterThan(-1);
-      const end = packs.indexOf("/* /inspora */", start);
-      expect(end, marker).toBeGreaterThan(start);
-      const block = packs.slice(start, end);
+      const block = blockFor(marker);
       const selectors = [...block.matchAll(/([^{}]+)\{/gu)].map((match) =>
         match[1].replace(/\/\*[\s\S]*?\*\//gu, "").trim(),
       ).filter(Boolean);
       expect(selectors.length, marker).toBeGreaterThan(0);
       for (const selector of selectors)
         expect(selector.startsWith(root), selector).toBe(true);
+    }
+  });
+
+  it("does not override established responsive type rules", () => {
+    for (const [marker] of blocks) {
+      const block = blockFor(marker);
+      expect(block, marker).not.toContain("font-size:");
+      expect(block, marker).not.toContain("max-width:");
+      expect(block, marker).not.toContain("line-height:");
     }
   });
 
