@@ -42,7 +42,6 @@ Blockers:
 - `unmapped-repeated-items`: Repeated unknown items in 'unknown-3' have no sealed content mapping. (`section`)
 - `unmapped-repeated-items`: Repeated unknown items in 'unknown-4' have no sealed content mapping. (`section`)
 - `unmapped-repeated-items`: Repeated unknown items in 'unknown' have no sealed content mapping. (`section`)
-- `unmapped-section-content`: Section 'banner' has no supported content role. (`#banner`)
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-4' has no supported content role. (`section`)

@@ -2744,3 +2744,36 @@
 .inner-experience-bold-utility .inner-hero .breadcrumb a:focus-visible {
   outline-color: var(--ink, #14201d) !important;
 }
+
+/* Inspora research: oversized typographic field opening. */
+/* inspora:typographic-field */
+.xp-folio__hero > h1 {
+  text-wrap: balance;
+}
+.xp-folio__eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+/* /inspora */
+
+/* Inspora research: poster-band rhythm with a small label. */
+/* inspora:poster-band */
+.xp-guide__qualifier {
+  border-top: 1px solid var(--ll-accent, currentColor);
+}
+.xp-guide__eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* /inspora */
+
+/* Inspora research: chapter numerals and restrained destination panels. */
+/* inspora:chapter-numerals */
+.xp-stage__eyebrow {
+  font-variant-numeric: tabular-nums;
+}
+.xp-stage__steps > li {
+  border-top: 1px solid var(--ll-accent, currentColor);
+  padding-top: 0.75rem;
+}
+/* /inspora */

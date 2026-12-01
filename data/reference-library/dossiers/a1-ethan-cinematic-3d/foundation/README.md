@@ -36,7 +36,6 @@ Blockers:
 - `unmapped-section-content`: Section 'seasons' preserves source composition that needs adaptation. (`section`)
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)
-- `unmapped-section-content`: Section 'unknown-4' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 
 ## Normalization removals

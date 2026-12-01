@@ -25,8 +25,8 @@ publish the source assets as client assets. Do not copy the source verbatim.
 ## Compatibility
 
 - Status: `needs-adaptation`
-- Sections: 8
-- Content slots: 20
+- Sections: 9
+- Content slots: 28
 - Interactions: 1
 
 Blockers:

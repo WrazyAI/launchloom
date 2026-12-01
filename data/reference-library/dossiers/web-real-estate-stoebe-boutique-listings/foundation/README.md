@@ -26,7 +26,7 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 22
-- Content slots: 31
+- Content slots: 32
 - Interactions: 1
 
 Blockers:
@@ -48,7 +48,6 @@ Blockers:
 - `unmapped-section-content`: Section 'section-b873a3c3-c2d9-4870-8ac3-20cd7173e520' has no supported content role. (`#section-b873a3c3-c2d9-4870-8ac3-20cd7173e520`)
 - `unmapped-section-content`: Section 'section-d3ff9c60-f173-44eb-9649-f18d88743e77' has no supported content role. (`#section-d3ff9c60-f173-44eb-9649-f18d88743e77`)
 - `unmapped-section-content`: Section 'section-d84e1f3b-909b-4bd1-95af-78c4dfa4970f' has no supported content role. (`#section-d84e1f3b-909b-4bd1-95af-78c4dfa4970f`)
-- `unmapped-section-content`: Section 'section-dacadb99-b0da-4f0c-82e4-674e4b6d9ad6' has no supported content role. (`#section-dacadb99-b0da-4f0c-82e4-674e4b6d9ad6`)
 - `unmapped-section-content`: Section 'section-ebd05da1-2512-41e8-8cee-60b303e21ced' has no supported content role. (`#section-ebd05da1-2512-41e8-8cee-60b303e21ced`)
 
 ## Normalization removals

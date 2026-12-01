@@ -19,65 +19,72 @@
       "required": true
     },
     {
-      "id": "proof",
+      "id": "hero",
       "sourceSelector": "section",
       "order": 2,
-      "role": "proof",
-      "required": false
+      "role": "hero",
+      "required": true
+    },
+    {
+      "id": "conversion",
+      "sourceSelector": "aside",
+      "order": 3,
+      "role": "conversion",
+      "required": true
     },
     {
       "id": "about",
       "sourceSelector": "section",
-      "order": 3,
+      "order": 4,
       "role": "about",
       "required": false
     },
     {
-      "id": "proof-2",
+      "id": "proof",
       "sourceSelector": "section",
-      "order": 4,
+      "order": 5,
       "role": "proof",
       "required": false
     },
     {
       "id": "about-2",
       "sourceSelector": "section",
-      "order": 5,
+      "order": 6,
       "role": "about",
       "required": false
     },
     {
       "id": "services",
       "sourceSelector": "section",
-      "order": 6,
+      "order": 7,
       "role": "services",
       "required": true
     },
     {
       "id": "unknown",
       "sourceSelector": "section",
-      "order": 7,
+      "order": 8,
       "role": "unknown",
       "required": false
     },
     {
       "id": "coverage",
       "sourceSelector": "section",
-      "order": 8,
+      "order": 9,
       "role": "coverage",
       "required": false
     },
     {
       "id": "contact",
       "sourceSelector": "#contact",
-      "order": 9,
+      "order": 10,
       "role": "contact",
       "required": true
     },
     {
       "id": "footer",
       "sourceSelector": "footer",
-      "order": 10,
+      "order": 11,
       "role": "footer",
       "required": false
     }
@@ -152,6 +159,20 @@
       "required": false
     },
     {
+      "id": "conversion.action",
+      "selector": "[data-foundation-slot=\"conversion.action\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
+      "id": "conversion.body",
+      "selector": "[data-foundation-slot=\"conversion.body\"]",
+      "kind": "text",
+      "contentPath": "hero.offer",
+      "required": false
+    },
+    {
       "id": "coverage.heading",
       "selector": "[data-foundation-slot=\"coverage.heading\"]",
       "kind": "text",
@@ -201,25 +222,10 @@
       "required": true
     },
     {
-      "id": "proof-2.heading",
-      "selector": "[data-foundation-slot=\"proof-2.heading\"]",
+      "id": "proof.heading",
+      "selector": "[data-foundation-slot=\"proof.heading\"]",
       "kind": "text",
       "required": false
-    },
-    {
-      "id": "proof.item.quote",
-      "selector": "[data-foundation-item=\"proof.items\"] quote",
-      "kind": "text",
-      "contentPath": "proof.quote",
-      "required": true
-    },
-    {
-      "id": "proof.items",
-      "selector": "[data-foundation-repeat=\"proof.items\"]",
-      "kind": "each",
-      "contentPath": "proof",
-      "itemPath": "proof",
-      "required": true
     },
     {
       "id": "services.heading",
@@ -292,6 +298,11 @@
   "blockers": [
     {
       "code": "unmapped-repeated-items",
+      "message": "Repeated hero items in 'hero' have no sealed content mapping.",
+      "selector": "section"
+    },
+    {
+      "code": "unmapped-repeated-items",
       "message": "Repeated hero items in 'masthead' have no sealed content mapping.",
       "selector": "#masthead"
     },
@@ -301,5 +312,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "5f39a2b36e238a9bc6db6aff0dc656c123b36e38a036fc9c65eec6779775ad94"
+  "fingerprint": "063fd9948cfb907bb53fc057beb2d2266debe4e7ab5f963a0bc5690f713b0df5"
 }

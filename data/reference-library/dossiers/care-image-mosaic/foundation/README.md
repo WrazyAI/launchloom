@@ -26,14 +26,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 12
-- Content slots: 29
+- Content slots: 30
 - Interactions: 4
 
 Blockers:
 
 - `network-script`: Removed an inline script with a network, analytics, or tracking primitive. (`script`)
 - `network-script`: Removed an inline script with a network, storage, navigation, or dynamic-code primitive. (`script`)
-- `unmapped-repeated-items`: Repeated about items in 'care-hero' have no sealed content mapping. (`#care-hero`)
+- `unmapped-repeated-items`: Repeated hero items in 'care-hero' have no sealed content mapping. (`#care-hero`)
 - `unmapped-section-content`: Section 'care-trust' preserves source composition that needs adaptation. (`#care-trust`)
 
 ## Normalization removals

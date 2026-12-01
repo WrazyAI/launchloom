@@ -802,20 +802,18 @@
 <main>
 
    <!-- ─── HERO ─────────────────────────────────────────────── -->
-   <section data-foundation-needs-adaptation="true" data-foundation-section="about" class="kc-hero">
+   <section data-foundation-needs-adaptation="true" data-experience-hero="true" data-foundation-section="hero-2" class="kc-hero">
       <div class="container">
          <div class="row align-items-center">
 
             <!-- Left: headline + CTAs -->
             <div class="col-lg-6 col-xl-6">
                <div class="kc-hero-eyebrow"></div>
-               <h1 data-foundation-slot="about.heading">{{about.heading}}</h1>
-               <p data-foundation-slot="about.body" class="kc-hero-sub">{{about.body}}</p>
+               <h1 data-foundation-slot="hero-2.heading">{{hero-2.heading}}</h1>
+               <p data-foundation-slot="hero-2.body" class="kc-hero-sub">{{hero-2.body}}</p>
                <div class="kc-hero-actions">
-                  <a href="care-assessment" class="kc-btn-primary">
-                     <i class="fa-regular fa-calendar-check"></i></a>
-                  <a href="care-at-home" class="kc-btn-secondary"><i class="fa-regular fa-arrow-right-long"></i>
-                  </a>
+                  <a data-foundation-slot="hero-2.primaryLabel" href="#contact" class="kc-btn-primary">{{hero-2.primaryLabel}}</a>
+                  <a data-foundation-slot="hero.secondaryLabel" href="#services" class="kc-btn-secondary">{{hero.secondaryLabel}}</a>
                </div>
                <div class="kc-hero-trust">
                   <div class="kc-hero-trust-item"><i class="fa-solid fa-circle-check"></i></div>
@@ -829,7 +827,7 @@
             <div class="col-lg-6 col-xl-6">
                <div class="kc-hero-image-wrap">
                   <div class="kc-hero-image">
-                     <img data-foundation-image="about.image" width="373" height="294" src="{{about.image}}" alt="" loading="eager">
+                     <img data-foundation-image="hero-2.image" width="373" height="294" src="{{hero-2.image}}" alt="" loading="eager">
                   </div>
                   <div class="kc-hero-badge">
                      <div class="kc-hero-badge-icon">
@@ -936,15 +934,15 @@
    <!-- ─── /SERVICES ─────────────────────────────────────────── -->
 
    <!-- ─── WHY CHOOSE US ─────────────────────────────────────── -->
-   <section data-foundation-section="about-2" class="kc-why">
+   <section data-foundation-section="about" class="kc-why">
       <div class="container">
 
          <div class="row">
             <div class="col-12">
                <div class="kc-section-header text-center">
                   <span class="kc-section-eyebrow"></span>
-                  <h2 data-foundation-slot="about-2.heading" class="kc-section-title">{{about-2.heading}}</h2>
-                  <p data-foundation-slot="about-2.body" class="kc-section-sub" style="margin:0 auto;">{{about-2.body}}</p>
+                  <h2 data-foundation-slot="about.heading" class="kc-section-title">{{about.heading}}</h2>
+                  <p data-foundation-slot="about.body" class="kc-section-sub" style="margin:0 auto;">{{about.body}}</p>
                </div>
             </div>
          </div>
@@ -955,7 +953,7 @@
             <div class="col-lg-5">
                <div class="kc-why-image-wrap">
                   <div class="kc-why-image">
-                     <img data-foundation-image="about-2.image" width="373" height="294" src="{{about-2.image}}" alt="" loading="lazy">
+                     <img data-foundation-image="about.image" width="373" height="294" src="{{about.image}}" alt="" loading="lazy">
                   </div>
                   <div class="kc-why-badge">
                      <div class="kc-why-badge-icon"><i class="fa-solid fa-user-nurse"></i></div>
@@ -1223,7 +1221,7 @@
          <div class="row align-items-end mb-50">
             <div class="col-lg-7">
                <span class="kc-section-eyebrow"></span>
-               <h2 data-foundation-slot="about-3.heading" class="kc-section-title" style="margin-bottom:0;">{{about-3.heading}}</h2>
+               <h2 data-foundation-slot="about-2.heading" class="kc-section-title" style="margin-bottom:0;">{{about-2.heading}}</h2>
             </div>
             <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
                <a href="blog/" class="kc-btn-secondary"><i class="fa-regular fa-arrow-right-long"></i></a>
@@ -1235,7 +1233,7 @@
                <article class="kc-blog-card">
                   <div class="kc-blog-card-img">
                      <a href="blog/enabling-a-client-to-continue-travel-plans-through-timely-wound-care/">
-                        <img data-foundation-image="about-3.image" width="1200" height="896" src="{{about-3.image}}" alt="" loading="lazy">
+                        <img data-foundation-image="about-2.image" width="1200" height="896" src="{{about-2.image}}" alt="" loading="lazy">
                      </a>
                   </div>
                   <div class="kc-blog-card-body">
@@ -1254,7 +1252,7 @@
                <article class="kc-blog-card">
                   <div class="kc-blog-card-img">
                      <a href="blog/supporting-independence-and-communication-for-a-non-verbal-autistic-client/">
-                        <img data-foundation-image="about-3.secondaryImage" width="1200" height="896" src="{{about-3.secondaryImage}}" alt="" loading="lazy">
+                        <img data-foundation-image="about-2.secondaryImage" width="1200" height="896" src="{{about-2.secondaryImage}}" alt="" loading="lazy">
                      </a>
                   </div>
                   <div class="kc-blog-card-body">
@@ -1273,7 +1271,7 @@
                <article class="kc-blog-card">
                   <div class="kc-blog-card-img">
                      <a href="blog/supporting-a-client-with-peg-feeding-and-limited-mobility/">
-                        <img data-foundation-image="about-3.tertiaryImage" width="1200" height="896" src="{{about-3.tertiaryImage}}" alt="" loading="lazy">
+                        <img data-foundation-image="about-2.tertiaryImage" width="1200" height="896" src="{{about-2.tertiaryImage}}" alt="" loading="lazy">
                      </a>
                   </div>
                   <div class="kc-blog-card-body">
@@ -1340,11 +1338,11 @@
    <!-- ─── /POLICY & COMPLIANCE DOCUMENTS ────────────────────── -->
 
    <!-- ─── JOBS STRIP ────────────────────────────────────────── -->
-   <section data-foundation-section="about-3" class="kc-jobs-strip">
+   <section data-foundation-section="about-2" class="kc-jobs-strip">
       <div class="container">
          <span class="kc-section-eyebrow" style="color:rgba(255,255,255,.7);"></span>
-         <h2 data-foundation-slot="about-4.heading" class="kc-section-title">{{about-4.heading}}</h2>
-         <p data-foundation-slot="about-4.body" class="kc-section-sub">{{about-4.body}}</p>
+         <h2 data-foundation-slot="about-3.heading" class="kc-section-title">{{about-3.heading}}</h2>
+         <p data-foundation-slot="about-3.body" class="kc-section-sub">{{about-3.body}}</p>
          <a href="jobs/" class="kc-btn-navy">
             <i class="fa-solid fa-briefcase-medical"></i></a>
       </div>

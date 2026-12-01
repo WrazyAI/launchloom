@@ -26,10 +26,10 @@
       "required": true
     },
     {
-      "id": "portfolio",
+      "id": "hero-2",
       "sourceSelector": "section",
       "order": 3,
-      "role": "portfolio",
+      "role": "hero",
       "required": true
     },
     {
@@ -154,6 +154,27 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.image",
+      "selector": "[data-foundation-image=\"hero-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -192,13 +213,6 @@
       "kind": "text",
       "contentPath": "copy.servicesHeading",
       "required": true
-    },
-    {
-      "id": "services.image",
-      "selector": "[data-foundation-image=\"services.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": false
     },
     {
       "id": "unknown.body",
@@ -303,5 +317,5 @@
       "selector": "#fees"
     }
   ],
-  "fingerprint": "e4133c7b429ed97b849c2eeb0c8dcd7cdf9779a5f5056c6a08f1f236673ce95c"
+  "fingerprint": "3ef4741ed87f71907fb4c45836f5e3f8d713f7ec7e17e746f8312d14d1176f81"
 }

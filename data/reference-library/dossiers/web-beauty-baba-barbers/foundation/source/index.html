@@ -2083,7 +2083,7 @@
   </nav><main data-foundation-main="true">
 
   <!-- ── HERO ── -->
-  <section data-foundation-section="hero" id="hero" aria-label="Hero">
+  <section data-experience-hero="true" data-foundation-section="hero" id="hero" aria-label="Hero">
     <div class="hero-bg loaded" id="heroBg"></div>
     <div class="hero-overlay"></div>
 
@@ -2106,11 +2106,11 @@
     <div class="hero-inner">
       <div class="hero-left">
         <div class="eyebrow"></div>
-        <h1 data-foundation-slot="proof.heading" class="hero-title">{{proof.heading}}</h1>
-        <p data-foundation-slot="proof.body" class="hero-sub">{{proof.body}}</p>
+        <h1 data-foundation-slot="hero.heading" class="hero-title">{{hero.heading}}</h1>
+        <p data-foundation-slot="hero.body" class="hero-sub">{{hero.body}}</p>
         <div class="hero-actions">
-          <a href="#services" class="btn-primary" data-booksy=""></a>
-          <a href="#practice" class="btn-secondary"></a>
+          <a data-foundation-slot="hero.primaryLabel" href="#contact" class="btn-primary" data-booksy="">{{hero.primaryLabel}}</a>
+          <a data-foundation-slot="hero.secondaryLabel" href="#services" class="btn-secondary">{{hero.secondaryLabel}}</a>
         </div>
         <p class="hero-note">
           <span style="color:var(--warm)"></span>&#160;</p>
@@ -2548,8 +2548,8 @@
     <div class="section-shell">
       <div class="section-head" data-reveal="">
         <span class="section-kicker teal"></span>
-        <h2 data-foundation-slot="proof-2.heading" class="section-title">{{proof-2.heading}}</h2>
-        <p data-foundation-slot="proof-2.body" class="section-copy">{{proof-2.body}}</p>
+        <h2 data-foundation-slot="proof.heading" class="section-title">{{proof.heading}}</h2>
+        <p data-foundation-slot="proof.body" class="section-copy">{{proof.body}}</p>
       </div>
 
       <!-- Reviews quotes -->
@@ -2573,15 +2573,15 @@
 
       <div class="clients-grid" data-reveal="">
         <div class="client-img">
-          <img data-foundation-image="proof-2.image" src="{{proof-2.image}}" alt="" loading="lazy">
+          <img data-foundation-image="proof.image" src="{{proof.image}}" alt="" loading="lazy">
           <div class="client-overlay"></div>
         </div>
         <div class="client-img">
-          <img data-foundation-image="proof-2.secondaryImage" src="{{proof-2.secondaryImage}}" alt="" loading="lazy">
+          <img data-foundation-image="proof.secondaryImage" src="{{proof.secondaryImage}}" alt="" loading="lazy">
           <div class="client-overlay"></div>
         </div>
         <div class="client-img">
-          <img data-foundation-image="proof-2.tertiaryImage" src="{{proof-2.tertiaryImage}}" alt="" loading="lazy">
+          <img data-foundation-image="proof.tertiaryImage" src="{{proof.tertiaryImage}}" alt="" loading="lazy">
           <div class="client-overlay"></div>
         </div>
         <div class="client-img">

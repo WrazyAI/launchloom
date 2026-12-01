@@ -25,13 +25,12 @@ publish the source assets as client assets. Do not copy the source verbatim.
 ## Compatibility
 
 - Status: `needs-adaptation`
-- Sections: 8
-- Content slots: 23
+- Sections: 9
+- Content slots: 26
 - Interactions: 1
 
 Blockers:
 
-- `missing-hero`: No hero section with an h1 was detected.
 - `missing-services`: No services or portfolio section was detected.
 - `network-script`: Removed a local script with a network, storage, navigation, or dynamic-code primitive: assets/js/breakpoints.min.js (`script[src]`)
 - `network-script`: Removed a local script with a network, storage, navigation, or dynamic-code primitive: assets/js/browser.min.js (`script[src]`)
@@ -40,13 +39,12 @@ Blockers:
 - `network-script`: Removed a local script with a network, storage, navigation, or dynamic-code primitive: assets/js/jquery.scrolly.min.js (`script[src]`)
 - `network-script`: Removed a local script with a network, storage, navigation, or dynamic-code primitive: assets/js/main.js (`script[src]`)
 - `network-script`: Removed a local script with a network, storage, navigation, or dynamic-code primitive: assets/js/util.js (`script[src]`)
+- `unmapped-repeated-items`: Repeated unknown items in 'unknown-3' have no sealed content mapping. (`section`)
 - `unmapped-repeated-items`: Repeated unknown items in 'unknown-4' have no sealed content mapping. (`section`)
-- `unmapped-repeated-items`: Repeated unknown items in 'unknown-5' have no sealed content mapping. (`section`)
 - `unmapped-section-content`: Section 'first' has no supported content role. (`#first`)
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-4' has no supported content role. (`section`)
-- `unmapped-section-content`: Section 'unknown-5' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 
 ## Normalization removals
