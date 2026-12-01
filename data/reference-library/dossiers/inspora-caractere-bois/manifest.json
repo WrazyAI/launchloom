@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-caractere-bois",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Caractère Bois atelier catalogue",
+  "familyId": "inspora-atelier-catalogue",
+  "source": {
+    "name": "Studio 9P website",
+    "url": "https://www.caractere-bois.fr/",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=caractere-bois",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-01 that exact browser-captured desktop and mobile screenshots of this site and derived mechanics prompts may be retained internally and supplied to the pipeline model as visual reference. This is requester-attested clearance; no source-owner grant was attached or independently verified.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "furniture",
+    "interior-design",
+    "e-commerce"
+  ],
+  "tags": {
+    "business": [
+      "furniture",
+      "interior-design",
+      "e-commerce"
+    ],
+    "style": [
+      "atelier-editorial",
+      "serif-lettering",
+      "staggered-photography"
+    ],
+    "composition": [
+      "pale-blue-field",
+      "workshop-footage",
+      "staggered-interiors",
+      "isolated-product"
+    ],
+    "conversion": [
+      "collection-entry",
+      "atelier-contact"
+    ],
+    "motion": {
+      "primitive": "footage reveal and low-amplitude photo shift",
+      "library": "native transforms with restrained scroll reveals",
+      "reducedMotion": "all photographs settle in place and footage is replaced by a still frame"
+    },
+    "imagery": [
+      "workshop-video",
+      "interior-photography",
+      "isolated-wood-products"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 7956,
+      "width": 1440,
+      "height": 7956,
+      "sha256": "193755a8e736428d6e101fc40f6d3a08c52da4572f5c438e081fcc66a0ed0f18"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 9856,
+      "width": 390,
+      "height": 9856,
+      "sha256": "d2c0c792615138daaba332a73c803614a6bfa797bffc70b7c62bbb7805a09b87"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-01",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=caractere-bois",
+    "desktopCapture": {
+      "url": "https://www.caractere-bois.fr/",
+      "finalUrl": "https://www.caractere-bois.fr/",
+      "httpStatus": 200,
+      "title": "Caractère Bois | Ébénisterie d'Art & Créations Modernes",
+      "capturedAt": "2026-12-01T15:35:48.446Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 7956,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 7956,
+      "documentWidth": 1425,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://www.caractere-bois.fr/",
+      "finalUrl": "https://www.caractere-bois.fr/",
+      "httpStatus": 200,
+      "title": "Caractère Bois | Ébénisterie d'Art & Créations Modernes",
+      "capturedAt": "2026-12-01T15:36:08.351Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 9856,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 9856,
+      "documentWidth": 375,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "193755a8e736428d6e101fc40f6d3a08c52da4572f5c438e081fcc66a0ed0f18",
+    "mobileScreenshotSha256": "d2c0c792615138daaba332a73c803614a6bfa797bffc70b7c62bbb7805a09b87",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video, source HTML, CSS, and copy were not retained."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A pale blue opening field carries very large dark red serif lettering and a quiet navigation. Workshop footage is followed by staggered interior photographs and isolated product studies with fine outline shapes. Captions stay small and the navigation remains restrained so the objects and rooms carry the page. The sequence reads as an atelier catalogue rather than a product grid. A quiet contact field ends the visit.",
+    "heroGeometry": {
+      "mode": "pale blue typographic field with oversized serif lettering",
+      "alignment": "small top navigation, wide serif wordmark, one collection action, no competing hero photograph",
+      "viewport": "studio identity, one line of promise, a collection action, and a first visual cue are visible"
+    },
+    "navigationGeometry": {
+      "mode": "restrained horizontal atelier navigation",
+      "placement": "thin row above the typographic field",
+      "mobile": "compact disclosure menu preserving the collection and contact actions"
+    },
+    "typography": {
+      "display": "expressive dark serif with wide letterforms",
+      "body": "quiet neutral sans for captions and labels",
+      "scale": "large serif chapter headings with very small descriptive text"
+    },
+    "palette": {
+      "surfaces": [
+        "pale blue",
+        "off-white",
+        "natural wood tones"
+      ],
+      "ink": "dark red serif on pale blue and near-black on off-white",
+      "accents": [
+        "dark red",
+        "fine outline shapes"
+      ],
+      "contrastIntent": "large serif headings stay dark against pale fields and body copy uses a separate readable ink"
+    },
+    "imageTreatment": {
+      "mode": "staggered interior photography interleaved with isolated product studies",
+      "crop": "portrait and landscape crops with generous margins",
+      "focalPoint": "the crafted object or the room that shows it in use"
+    },
+    "sectionSequence": [
+      "thin atelier navigation",
+      "pale blue serif opening",
+      "workshop footage band",
+      "staggered interior photographs",
+      "isolated product studies",
+      "outline-shape pause",
+      "collection index",
+      "quiet contact field",
+      "footer"
+    ],
+    "servicePresentation": {
+      "pattern": "furniture collections presented as atelier chapters with objects in context",
+      "interaction": "product and room visuals link to a deeper collection view"
+    },
+    "ctaPlacement": {
+      "primary": "view the collection after the object studies",
+      "secondary": "contact the atelier from the opening navigation",
+      "early": "small collection link in the opening field"
+    },
+    "motion": {
+      "primitive": "footage reveal and low-amplitude photo shift",
+      "library": "native transforms with restrained scroll reveals",
+      "reducedMotion": "all photographs settle in place and footage is replaced by a still frame"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column atelier story with full-width object studies",
+      "rules": [
+        "keep the serif opening and collection action in the first screen",
+        "stack staggered photographs instead of shrinking them",
+        "preserve generous margins around isolated products",
+        "keep captions readable against pale fields",
+        "retain a direct atelier contact route"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying Caractère Bois or Studio 9P names, copy, photography, or product claims",
+      "uniform e-commerce product-card wall",
+      "presenting gallery imagery as client work",
+      "low-contrast serif on pale fields",
+      "hover-only product information"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "pale-serde-field",
+        "selector": "[data-reference-signature=pale-serde-field]",
+        "description": "a pale blue field with oversized dark red serif lettering"
+      },
+      {
+        "id": "staggered-interiors",
+        "selector": "[data-reference-signature=staggered-interiors]",
+        "description": "interior photographs offset from one another with visible margins"
+      },
+      {
+        "id": "isolated-object",
+        "selector": "[data-reference-signature=isolated-object]",
+        "description": "a wooden product shown alone with fine outline shapes"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening is typographic and spatial rather than a product grid",
+      "interior photographs are staggered with readable captions",
+      "the collection action remains clear on desktop and mobile"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-01",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}

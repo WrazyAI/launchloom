@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.hugeinc.com/",
+  "captures": {
+    "desktop": {
+      "url": "https://www.hugeinc.com/",
+      "finalUrl": "https://www.hugeinc.com/",
+      "httpStatus": 200,
+      "title": "Huge.",
+      "capturedAt": "2026-12-01T15:38:00.368Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 21706,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 21706,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobile": {
+      "url": "https://www.hugeinc.com/",
+      "finalUrl": "https://www.hugeinc.com/",
+      "httpStatus": 200,
+      "title": "Huge.",
+      "capturedAt": "2026-12-01T15:38:10.032Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 14787,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 14787,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    }
+  }
+}
