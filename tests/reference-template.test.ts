@@ -273,6 +273,29 @@ describe("reference templates", () => {
     ).toThrow(/attestation/u);
   });
 
+  it("accepts a stated permission without separate rights files", () => {
+    const { repositoryRoot, directory } = createDossier("permission-cleared", {
+      source: {
+        name: "Sample reference",
+        url: "https://example.test/",
+        rights: "permission-cleared",
+        rightsEvidence:
+          "The site owner stated permission for source extraction on 2026-12-01.",
+      },
+    });
+    writeExtractionRecord(directory, {
+      source: {
+        url: "https://example.test/",
+        retrievedAt: "2026-10-08T00:00:00.000Z",
+      },
+    });
+    const loaded = loadReferenceTemplate("dossiers/sample-reference", {
+      repositoryRoot,
+    });
+    expect(loaded).not.toBeNull();
+    expect(loaded?.status).toBe("extracted");
+  });
+
   it("requires the manifest rights evidence and binds licensed records to it", () => {
     const { directory } = createDossier("licensed");
     fs.rmSync(path.join(directory, "rights", "permission.md"));

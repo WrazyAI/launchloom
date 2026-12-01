@@ -343,6 +343,18 @@ page recipe and unrelated sections. Structural requests must use a supported,
 verifiable operation or be flagged for manual attention. Never claim feedback
 was addressed unless its requested artifact is present in the rendered build.
 
+## Website source extraction
+
+Agents may capture and extract a website's source when the requester states
+that the site owner gave permission. For a `permission-cleared` dossier, a
+stated permission recorded as `source.rightsEvidence` in the manifest is
+sufficient. A signed owner grant, license file, or separate permission document
+is not required. Record the statement honestly as a requester attestation and
+never present it as an independently verified owner grant. Licensed sources
+still follow their license. Extracted source stays internal reference material:
+do not transfer source branding, copy, imagery, fonts, or code into generated
+client sites.
+
 ## Verification
 
 For generated-site changes, run the relevant configuration and recipe tests,

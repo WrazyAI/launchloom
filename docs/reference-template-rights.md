@@ -11,16 +11,21 @@ covers, and the limits that apply until a separate attribution decision.
 - **licensed**: HTML5UP (CC BY 3.0), Colorlib bootstrap-templates (MIT), and
   Spicer Designs (CC BY 4.0). The retained template copies the source package
   under the license recorded in each dossier's `rights/` folder.
-- **permission-cleared**: direct business sites and gallery-discovered sites.
-  The LaunchLoom requester confirmed on 2026-10-08 that rights were obtained
-  to extract and retain each reference's direct source template and to use it
-  for internal pipeline refinement. This extends the earlier
-  screenshot-and-prompt attestations to template source retention.
+- **permission-cleared**: direct business sites, gallery-discovered sites, and
+  other sites whose owner the requester says granted permission. A stated
+  permission recorded as `source.rightsEvidence` in the dossier manifest is
+  sufficient to extract and retain the source template for internal pipeline
+  refinement. No signed owner grant, license file, or separate permission
+  document is required. Record the statement as a requester attestation; do not
+  present it as an independently verified owner grant.
 
-Every non-owned extraction records a local
-`rights/template-extraction.md` attestation and a source-level license or
-permission evidence path. The template loader fails closed when the
-attestation is missing.
+Every `licensed` extraction records a local `rights/template-extraction.md`
+attestation and a source-level license evidence path; the template loader fails
+closed when those are missing. For `permission-cleared` extractions, a stated
+permission in the manifest is enough. The extraction tooling still generates a
+local attestation and fingerprints any declared attestation or rights evidence
+path, but agents do not need to produce those files before extracting a source
+the owner has permitted.
 
 ## Use limits
 

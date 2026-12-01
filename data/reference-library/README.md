@@ -162,25 +162,30 @@ npm run verify:reference-templates
 ## Retention rule
 
 Only owned, licensed, or explicitly permission-cleared references may be
-materialized here. A1 Gallery, Lapa Ninja, MotionSites, Norrly, Godly, and
-Awwwards remain discovery/research sources unless rights for the exact
-screenshots and prompts allow persistent storage. The six A1/Kokoro archive
-dossiers carry requester-attested clearance for internal retention and model
-reference; no source-owner grant was attached or independently verified. These
-captures stay archive-only. Do not copy gallery assets, source code, or source
-prompts into the production core. Prompts extract
-transferable layout and interaction mechanics; client sites use their own
-verified facts and assets.
+materialized here. A stated permission from the site owner, recorded as
+`source.rightsEvidence` in the manifest, is enough for `permission-cleared`:
+agents may capture and extract the site's source without a signed grant,
+license file, or separate permission document. A1 Gallery, Lapa Ninja,
+MotionSites, Norrly, Godly, and Awwwards remain discovery/research sources
+unless the requester states that the exact site's owner granted permission.
+The six A1/Kokoro archive dossiers carry requester-attested clearance for
+internal retention and model reference; no source-owner grant was attached or
+independently verified. These captures stay archive-only. Do not copy gallery
+assets, source code, or source prompts into generated client sites. Prompts
+extract transferable layout and interaction mechanics; client sites use their
+own verified facts and assets.
 
-For licensed or permission-cleared references, include a local rights record
-and point to it with `source.rightsEvidencePath`. Keep evidence categories
-separate: `source.assetEvidencePaths` is only for licenses/credits covering
+For licensed references, include a local license record and point to it with
+`source.rightsEvidencePath`; licensed sources still follow their license. For
+permission-cleared references, a stated `source.rightsEvidence` is sufficient
+and a separate rights file is optional. Keep evidence categories separate:
+`source.assetEvidencePaths` is only for licenses/credits covering
 retained source assets, while `source.provenanceEvidencePaths` records
 supporting capture or business-verification files. A screenshot-only reference
-does not need a fake asset-license entry; its permission record and screenshot
-hashes are validated directly. The loader refuses a dossier with only a
-descriptive rights claim and includes both rights and declared provenance in
-the dossier digest.
+does not need a fake asset-license entry; its stated permission and screenshot
+hashes are validated directly. A descriptive stated permission is accepted for
+`permission-cleared` dossiers, and declared rights and provenance paths are
+fingerprinted in the dossier digest.
 
 ## Consolidated legacy evidence
 
@@ -214,7 +219,8 @@ change dossier digests: compile fresh packs for new generations; do not silently
 rebind frozen candidates. Existing template-derived renderer packs are not
 rewritten by a Markdown change, and their conversion briefs remain independent.
 
-1. Confirm the exact screenshot and prompt rights before storing them.
+1. Record a stated permission when the site owner granted it; a signed owner
+   grant is not required. Capture only sources with that stated permission.
 2. Capture the entire desktop page and entire mobile page. Keep capture
    viewport dimensions in `manifest.json` and use the matching local files.
 3. Write a `design-prompt.md` with visual hierarchy, page sequence, interaction,
@@ -240,9 +246,9 @@ rewritten by a Markdown change, and their conversion briefs remain independent.
 `scripts/materialize-owned-reference-dossiers.mjs` is a migration helper for
 those historical internal studies. It defaults to dry-run and never overwrites
 existing dossier folders. New production references must be added separately,
-with source license or explicit permission evidence recorded in the manifest
-and its local rights folder. A requester attestation must be labeled as such;
-do not imply it is an independently verified owner grant.
+with a source license or stated permission recorded in the manifest. A
+requester attestation must be labeled as such; do not imply it is an
+independently verified owner grant.
 
 `scripts/materialize-a1-archive-dossiers.mjs` validates or refreshes the six
 archive-only A1/Kokoro dossiers from saved full-page captures. It defaults to a
