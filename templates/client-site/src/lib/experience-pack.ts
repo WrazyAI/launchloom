@@ -210,7 +210,7 @@ const packs: Record<ExperiencePackId, PackDefinition> = {
     conversion: "discovery-ribbon",
     proof: "principle-line",
     closing: "cinematic-inquiry",
-    typography: "editorial-contrast",
+    typography: "graphic-impact",
     imageStrategy: "narrative-crops",
     rhythm: "cinematic",
     motion: {
@@ -278,7 +278,7 @@ const packs: Record<ExperiencePackId, PackDefinition> = {
     closing: "conversation-handoff",
     typography: "humanist-calm",
     imageStrategy: "human-context",
-    rhythm: "conversational",
+    rhythm: "kinetic",
     motion: { profile: "restrained", engine: "css", maxPinnedScenes: 0 },
     mobile: "guided-stack",
     variants: [
@@ -408,7 +408,7 @@ const packs: Record<ExperiencePackId, PackDefinition> = {
     closing: "cinematic-inquiry",
     typography: "editorial-contrast",
     imageStrategy: "narrative-crops",
-    rhythm: "cinematic",
+    rhythm: "editorial",
     motion: { profile: "restrained", engine: "css", maxPinnedScenes: 0 },
     mobile: "editorial-stack",
     internalOnly: false,

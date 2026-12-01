@@ -883,3 +883,14 @@ it("neutralizes leftover creative styles before a pack or foundation build", () 
   );
   expect(workflow).toContain("trap 'cp \"$STYLE_BACKUP\" src/generated-experiences/selected/styles.css' EXIT");
 });
+
+it("carries Inspora-derived composition fields on three production packs", () => {
+  const packs = new Map(listExperiencePacks().map((pack) => [pack.packId, pack]));
+  expect(packs.get("cinematic-narrative")?.typography).toBe("graphic-impact");
+  expect(packs.get("bold-utility")?.rhythm).toBe("kinetic");
+  expect(packs.get("stage-index")?.rhythm).toBe("editorial");
+  expect(listExperiencePacks()).toHaveLength(6);
+  expect(new Set(listExperiencePacks().map((pack) => pack.fingerprint)).size).toBe(6);
+  for (const pack of listExperiencePacks())
+    expect(pack.variants.some((variant) => variant.id === "standard")).toBe(true);
+});
