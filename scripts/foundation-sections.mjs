@@ -20,10 +20,6 @@ const SKIP_TEXT_TAGS = new Set([
 ]);
 
 const ROLE_PATTERNS = [
-  {
-    role: "hero",
-    pattern: /\b(?:hero|masthead|opening|banner|stage)\b/iu,
-  },
   { role: "seasons", pattern: /\b(?:seasons?|calendar|schedules?)\b/iu },
   { role: "plans", pattern: /\b(?:plans?|pricing|packages?|maintenance)\b/iu },
   {
@@ -64,6 +60,10 @@ const ROLE_PATTERNS = [
     role: "services",
     pattern:
       /\b(?:services?|practices?|treatments?|menu|programs?|capabilit(?:y|ies)|catalogues?|collections?|inventor(?:y|ies))\b/iu,
+  },
+  {
+    role: "hero",
+    pattern: /\b(?:hero|masthead|opening|banner)\b/iu,
   },
 ];
 

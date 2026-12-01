@@ -2745,49 +2745,11 @@
   outline-color: var(--ink, #14201d) !important;
 }
 
-/* inspora:typographic-field */
-.xp-folio__hero > h1 {
-  max-width: 18ch;
-  font-size: clamp(3.2rem, 7vw, 6.8rem);
-  letter-spacing: -0.05em;
-  line-height: 0.92;
-  text-wrap: balance;
-}
-.xp-folio__eyebrow {
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-/* /inspora */
-
-/* inspora:poster-band */
-.xp-guide__hero-copy > h1 {
-  max-width: 15ch;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-.xp-guide__qualifier {
-  border-top: 1px solid var(--ll-accent, currentColor);
-}
-/* /inspora */
-
-/* inspora:chapter-numerals */
-.xp-stage__promise {
-  font-variant-numeric: tabular-nums;
-}
-.xp-stage__steps > li {
-  border-top: 1px solid var(--ll-accent, currentColor);
-  padding-top: 0.75rem;
-}
-/* /inspora */
-
 /* Inspora research: oversized typographic field opening. */
 /* inspora:typographic-field */
 .xp-folio__hero > h1 {
-  max-width: 16ch;
   text-wrap: balance;
-  letter-spacing: -0.055em;
 }
-
 .xp-folio__eyebrow {
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2798,9 +2760,7 @@
 /* inspora:poster-band */
 .xp-guide__qualifier {
   border-top: 1px solid var(--ll-accent, currentColor);
-  padding-top: 1.25rem;
 }
-
 .xp-guide__eyebrow {
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2811,11 +2771,9 @@
 /* inspora:chapter-numerals */
 .xp-stage__eyebrow {
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.16em;
 }
-
-.xp-stage__promise {
-  max-width: 18ch;
-  text-wrap: balance;
+.xp-stage__steps > li {
+  border-top: 1px solid var(--ll-accent, currentColor);
+  padding-top: 0.75rem;
 }
 /* /inspora */

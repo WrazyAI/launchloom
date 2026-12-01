@@ -29,7 +29,7 @@
       "id": "hero-2",
       "sourceSelector": "#hero",
       "order": 3,
-      "role": "hero",
+      "role": "portfolio",
       "required": true
     },
     {
@@ -180,27 +180,6 @@
       "required": true
     },
     {
-      "id": "hero-2.image",
-      "selector": "[data-foundation-image=\"hero-2.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": true
-    },
-    {
-      "id": "hero-2.secondaryImage",
-      "selector": "[data-foundation-image=\"hero-2.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
-      "id": "hero-2.tertiaryImage",
-      "selector": "[data-foundation-image=\"hero-2.tertiaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.tertiaryImage",
-      "required": false
-    },
-    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -227,6 +206,49 @@
       "kind": "text",
       "contentPath": "copy.servicesHeading",
       "required": true
+    },
+    {
+      "id": "services.image",
+      "selector": "[data-foundation-image=\"services.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": false
+    },
+    {
+      "id": "services.item.image",
+      "selector": "[data-foundation-item=\"services.items\"] img",
+      "kind": "image",
+      "contentPath": "service.image",
+      "required": false
+    },
+    {
+      "id": "services.item.name",
+      "selector": "[data-foundation-item=\"services.items\"] name",
+      "kind": "text",
+      "contentPath": "service.name",
+      "required": true
+    },
+    {
+      "id": "services.items",
+      "selector": "[data-foundation-repeat=\"services.items\"]",
+      "kind": "each",
+      "contentPath": "services",
+      "itemPath": "service",
+      "required": true
+    },
+    {
+      "id": "services.secondaryImage",
+      "selector": "[data-foundation-image=\"services.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
+    },
+    {
+      "id": "services.tertiaryImage",
+      "selector": "[data-foundation-image=\"services.tertiaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.tertiaryImage",
+      "required": false
     },
     {
       "id": "unknown.body",
@@ -275,11 +297,6 @@
     },
     {
       "code": "unmapped-repeated-items",
-      "message": "Repeated hero items in 'hero-2' have no sealed content mapping.",
-      "selector": "#hero"
-    },
-    {
-      "code": "unmapped-repeated-items",
       "message": "Repeated hero items in 'hero' have no sealed content mapping.",
       "selector": "header"
     },
@@ -289,5 +306,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "2ae449af2c8c3c10ae922691dd1a8c8ded63ffcd0d2ab3323d7f481259b83196"
+  "fingerprint": "d1769b05965a6428fb24377e64eb4bcede53c77a2d1d2817728d24fb7fd01aee"
 }

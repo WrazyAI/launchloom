@@ -82,11 +82,11 @@
       "required": true
     },
     {
-      "id": "hero-3",
+      "id": "seasons",
       "sourceSelector": "section",
       "order": 11,
-      "role": "hero",
-      "required": true
+      "role": "seasons",
+      "required": false
     },
     {
       "id": "faq",
@@ -270,48 +270,6 @@
       "required": true
     },
     {
-      "id": "hero-3.body",
-      "selector": "[data-foundation-slot=\"hero-3.body\"]",
-      "kind": "text",
-      "contentPath": "hero.body",
-      "required": true
-    },
-    {
-      "id": "hero-3.heading",
-      "selector": "[data-foundation-slot=\"hero-3.heading\"]",
-      "kind": "text",
-      "contentPath": "hero.heading",
-      "required": true
-    },
-    {
-      "id": "hero-3.image",
-      "selector": "[data-foundation-image=\"hero-3.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": true
-    },
-    {
-      "id": "hero-3.primaryLabel",
-      "selector": "[data-foundation-slot=\"hero-3.primaryLabel\"]",
-      "kind": "text",
-      "contentPath": "hero.primaryLabel",
-      "required": true
-    },
-    {
-      "id": "hero-3.secondaryImage",
-      "selector": "[data-foundation-image=\"hero-3.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
-      "id": "hero-3.tertiaryImage",
-      "selector": "[data-foundation-image=\"hero-3.tertiaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.tertiaryImage",
-      "required": false
-    },
-    {
       "id": "hero.body",
       "selector": "[data-foundation-slot=\"hero.body\"]",
       "kind": "text",
@@ -398,6 +356,39 @@
     {
       "id": "proof.tertiaryImage",
       "selector": "[data-foundation-image=\"proof.tertiaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.tertiaryImage",
+      "required": false
+    },
+    {
+      "id": "seasons.body",
+      "selector": "[data-foundation-slot=\"seasons.body\"]",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "id": "seasons.heading",
+      "selector": "[data-foundation-slot=\"seasons.heading\"]",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "id": "seasons.image",
+      "selector": "[data-foundation-image=\"seasons.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": false
+    },
+    {
+      "id": "seasons.secondaryImage",
+      "selector": "[data-foundation-image=\"seasons.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
+    },
+    {
+      "id": "seasons.tertiaryImage",
+      "selector": "[data-foundation-image=\"seasons.tertiaryImage\"]",
       "kind": "image",
       "contentPath": "hero.tertiaryImage",
       "required": false
@@ -516,6 +507,11 @@
     },
     {
       "code": "unmapped-section-content",
+      "message": "Section 'seasons' preserves source composition that needs adaptation.",
+      "selector": "section"
+    },
+    {
+      "code": "unmapped-section-content",
       "message": "Section 'unknown-2' has no supported content role.",
       "selector": "section"
     },
@@ -530,5 +526,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "686b709ee74ff6b5d5eba49d6d6bbbd4807048bb639900ddde0edaae87b6c1be"
+  "fingerprint": "e5e1f6bb1f795a1e152d8c0c29580210d027e0aec659e49eda6d524c68c564c3"
 }

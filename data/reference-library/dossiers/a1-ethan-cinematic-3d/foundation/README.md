@@ -26,13 +26,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 15
-- Content slots: 52
+- Content slots: 51
 - Interactions: 1
 
 Blockers:
 
 - `css-parse-failed`: Could not scope inline style: <css input>:6:7: Unclosed block (`style`)
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
+- `unmapped-section-content`: Section 'seasons' preserves source composition that needs adaptation. (`section`)
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)

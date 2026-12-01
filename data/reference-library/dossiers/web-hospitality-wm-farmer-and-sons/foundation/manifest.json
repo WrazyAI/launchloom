@@ -29,7 +29,7 @@
       "id": "hero-2",
       "sourceSelector": "#hero",
       "order": 3,
-      "role": "hero",
+      "role": "portfolio",
       "required": true
     },
     {
@@ -112,20 +112,6 @@
       "required": true
     },
     {
-      "id": "hero-2.body",
-      "selector": "[data-foundation-slot=\"hero-2.body\"]",
-      "kind": "text",
-      "contentPath": "hero.body",
-      "required": true
-    },
-    {
-      "id": "hero-2.image",
-      "selector": "[data-foundation-image=\"hero-2.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": true
-    },
-    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -138,6 +124,20 @@
       "kind": "text",
       "contentPath": "brand.name",
       "required": true
+    },
+    {
+      "id": "services.body",
+      "selector": "[data-foundation-slot=\"services.body\"]",
+      "kind": "text",
+      "contentPath": "copy.servicesIntro",
+      "required": true
+    },
+    {
+      "id": "services.image",
+      "selector": "[data-foundation-image=\"services.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": false
     },
     {
       "id": "unknown-2.body",
@@ -203,10 +203,6 @@
       "selector": "style"
     },
     {
-      "code": "missing-services",
-      "message": "No services or portfolio section was detected."
-    },
-    {
       "code": "unmapped-repeated-items",
       "message": "Repeated hero items in 'hero' have no sealed content mapping.",
       "selector": "header"
@@ -227,5 +223,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "b39fd3841e65637b112f7965933bc3077cadcb47d0ab89d64dae7e2f3550c6f8"
+  "fingerprint": "5f03d59bf48478063e9d7d1a53a6990f5504161f62d1720927a9a7ad537d6142"
 }
