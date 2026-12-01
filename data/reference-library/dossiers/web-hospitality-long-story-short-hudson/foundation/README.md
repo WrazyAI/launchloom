@@ -26,14 +26,13 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 13
-- Content slots: 42
+- Content slots: 43
 - Interactions: 1
 
 Blockers:
 
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown-3' has no supported content role. (`section`)
-- `unmapped-section-content`: Section 'unknown-4' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 
 ## Normalization removals

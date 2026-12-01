@@ -25,12 +25,13 @@ publish the source assets as client assets. Do not copy the source verbatim.
 ## Compatibility
 
 - Status: `needs-adaptation`
-- Sections: 10
+- Sections: 11
 - Content slots: 26
 - Interactions: 1
 
 Blockers:
 
+- `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`section`)
 - `unmapped-repeated-items`: Repeated hero items in 'masthead' have no sealed content mapping. (`#masthead`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 

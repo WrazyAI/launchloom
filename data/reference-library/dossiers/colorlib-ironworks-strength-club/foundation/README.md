@@ -42,7 +42,6 @@ Blockers:
 - `unmapped-section-content`: Section 'coaches' has no supported content role. (`#coaches`)
 - `unmapped-section-content`: Section 'plans' preserves source composition that needs adaptation. (`#plans`)
 - `unmapped-section-content`: Section 'timetable' has no supported content role. (`#timetable`)
-- `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 
 ## Normalization removals
 

@@ -29,8 +29,8 @@
       "id": "post-1536",
       "sourceSelector": "#post-1536",
       "order": 3,
-      "role": "proof",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "contact",
@@ -131,6 +131,13 @@
       "required": true
     },
     {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
       "id": "hero.heading",
       "selector": "[data-foundation-slot=\"hero.heading\"]",
       "kind": "text",
@@ -142,27 +149,6 @@
       "selector": "title",
       "kind": "text",
       "contentPath": "brand.name",
-      "required": true
-    },
-    {
-      "id": "proof.heading",
-      "selector": "[data-foundation-slot=\"proof.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "proof.item.quote",
-      "selector": "[data-foundation-item=\"proof.items\"] quote",
-      "kind": "text",
-      "contentPath": "proof.quote",
-      "required": true
-    },
-    {
-      "id": "proof.items",
-      "selector": "[data-foundation-repeat=\"proof.items\"]",
-      "kind": "each",
-      "contentPath": "proof",
-      "itemPath": "proof",
       "required": true
     }
   ],
@@ -196,7 +182,12 @@
     {
       "code": "missing-services",
       "message": "No services or portfolio section was detected."
+    },
+    {
+      "code": "unmapped-repeated-items",
+      "message": "Repeated hero items in 'post-1536' have no sealed content mapping.",
+      "selector": "#post-1536"
     }
   ],
-  "fingerprint": "bd8186253b08b3d0586bf84d76acff918aebf1266c994bcf637caddc865a05a0"
+  "fingerprint": "490b2a6307b7bae9eb2f886436968013442343e8ce479ef245fbd4559756d340"
 }

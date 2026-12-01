@@ -26,10 +26,10 @@
       "required": true
     },
     {
-      "id": "contact",
+      "id": "hero-2",
       "sourceSelector": "section",
       "order": 3,
-      "role": "contact",
+      "role": "hero",
       "required": true
     },
     {
@@ -89,9 +89,16 @@
       "required": false
     },
     {
+      "id": "contact",
+      "sourceSelector": "#contact",
+      "order": 12,
+      "role": "contact",
+      "required": true
+    },
+    {
       "id": "footer",
       "sourceSelector": "footer",
-      "order": 12,
+      "order": 13,
       "role": "footer",
       "required": false
     }
@@ -183,23 +190,56 @@
     },
     {
       "id": "contact.body",
-      "selector": "[data-foundation-slot=\"contact.body\"]",
+      "selector": "#contact .xp-season-contact__body",
       "kind": "text",
-      "contentPath": "businessDescription",
+      "required": false
+    },
+    {
+      "id": "contact.email",
+      "selector": "#contact .xp-season-contact__details a:last-child",
+      "kind": "text",
+      "contentPath": "brand.email",
+      "required": false
+    },
+    {
+      "id": "contact.emailHref",
+      "selector": "#contact .xp-season-contact__details a:last-child",
+      "kind": "href",
+      "contentPath": "brand.emailHref",
+      "required": false
+    },
+    {
+      "id": "contact.form",
+      "selector": "[data-foundation-contact-form]",
+      "kind": "html",
+      "contentPath": "contact.form",
       "required": true
     },
     {
       "id": "contact.heading",
-      "selector": "[data-foundation-slot=\"contact.heading\"]",
+      "selector": "#contact h2",
       "kind": "text",
       "contentPath": "copy.contactHeading",
       "required": true
     },
     {
-      "id": "contact.image",
-      "selector": "[data-foundation-image=\"contact.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
+      "id": "contact.kicker",
+      "selector": "#contact .xp-season-contact__kicker",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "id": "contact.phone",
+      "selector": "#contact .xp-season-contact__details a:first-child",
+      "kind": "text",
+      "contentPath": "brand.phone",
+      "required": false
+    },
+    {
+      "id": "contact.phoneHref",
+      "selector": "#contact .xp-season-contact__details a:first-child",
+      "kind": "href",
+      "contentPath": "brand.phoneHref",
       "required": false
     },
     {
@@ -244,11 +284,45 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.image",
+      "selector": "[data-foundation-image=\"hero-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
+      "id": "hero-2.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero-2.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
       "id": "hero.primaryLabel",
       "selector": "[data-foundation-slot=\"hero.primaryLabel\"]",
       "kind": "text",
       "contentPath": "hero.primaryLabel",
       "required": true
+    },
+    {
+      "id": "hero.secondaryLabel",
+      "selector": "[data-foundation-slot=\"hero.secondaryLabel\"]",
+      "kind": "text",
+      "required": false
     },
     {
       "id": "navigation.brand",
@@ -363,7 +437,7 @@
     },
     {
       "code": "unmapped-repeated-items",
-      "message": "Repeated contact items in 'contact' have no sealed content mapping.",
+      "message": "Repeated hero items in 'hero-2' have no sealed content mapping.",
       "selector": "section"
     },
     {
@@ -382,5 +456,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "25624ef2662b4d98633c8747fe48f0975c9bcf4ce7766c254f893ebde00e1143"
+  "fingerprint": "05c8f2ea57638e602784cbd6ae9620dd893f289644b6dab90679b3073b262e60"
 }

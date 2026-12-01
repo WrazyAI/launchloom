@@ -29,8 +29,8 @@
       "id": "home",
       "sourceSelector": "#home",
       "order": 3,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "unknown",
@@ -222,6 +222,27 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.image",
+      "selector": "[data-foundation-image=\"hero-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": true
+    },
+    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -254,6 +275,33 @@
       "required": false
     },
     {
+      "id": "unknown-2.heading",
+      "selector": "[data-foundation-slot=\"unknown-2.heading\"]",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "id": "unknown-2.image",
+      "selector": "[data-foundation-image=\"unknown-2.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": false
+    },
+    {
+      "id": "unknown-2.secondaryImage",
+      "selector": "[data-foundation-image=\"unknown-2.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
+    },
+    {
+      "id": "unknown-2.tertiaryImage",
+      "selector": "[data-foundation-image=\"unknown-2.tertiaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.tertiaryImage",
+      "required": false
+    },
+    {
       "id": "unknown-3.body",
       "selector": "[data-foundation-slot=\"unknown-3.body\"]",
       "kind": "text",
@@ -273,55 +321,9 @@
       "required": false
     },
     {
-      "id": "unknown-3.secondaryImage",
-      "selector": "[data-foundation-image=\"unknown-3.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
-      "id": "unknown-3.tertiaryImage",
-      "selector": "[data-foundation-image=\"unknown-3.tertiaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.tertiaryImage",
-      "required": false
-    },
-    {
-      "id": "unknown-4.body",
-      "selector": "[data-foundation-slot=\"unknown-4.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-4.heading",
-      "selector": "[data-foundation-slot=\"unknown-4.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown-4.image",
-      "selector": "[data-foundation-image=\"unknown-4.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": false
-    },
-    {
       "id": "unknown.body",
       "selector": "[data-foundation-slot=\"unknown.body\"]",
       "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown.heading",
-      "selector": "[data-foundation-slot=\"unknown.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "unknown.image",
-      "selector": "[data-foundation-image=\"unknown.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
       "required": false
     }
   ],
@@ -378,11 +380,6 @@
     },
     {
       "code": "unmapped-section-content",
-      "message": "Section 'home' has no supported content role.",
-      "selector": "#home"
-    },
-    {
-      "code": "unmapped-section-content",
       "message": "Section 'subscription' has no supported content role.",
       "selector": "#subscription"
     },
@@ -392,5 +389,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "3a378e7daca2552522d44918f10016f0dfc2191316c8235218aeff13aa1e3f80"
+  "fingerprint": "a06c62ee519a894c6ef00649d385445ea5612fdc47e0da7f2e9be1cb3ca5f18a"
 }

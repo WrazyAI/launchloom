@@ -57,18 +57,18 @@
 </div>
 <a class="xp-ribbon__action" href="#contact">{{conversion.action}} <span aria-hidden="true">→</span></a></aside>
 
-<section data-foundation-needs-adaptation="true" data-foundation-section="unknown" class="site-hero">
-  <img data-foundation-image="unknown.image" class="hero-bg" src="{{unknown.image}}" alt="" width="1800" height="1000" loading="eager">
+<section data-foundation-needs-adaptation="true" data-experience-hero="true" data-foundation-section="hero-2" class="site-hero">
+  <img data-foundation-image="hero-2.image" class="hero-bg" src="{{hero-2.image}}" alt="" width="1800" height="1000" loading="eager">
   <div class="container">
     <div class="row">
       <div class="lg:col-8">
         <div class="hero-copy">
-          <p data-foundation-slot="unknown.body" class="eyebrow fs-sm fg-primary mb-3">{{unknown.body}}</p>
-          <h1 data-foundation-slot="unknown.heading" class="slab hero-slab mb-4">{{unknown.heading}}</h1>
+          <p data-foundation-slot="hero-2.body" class="eyebrow fs-sm fg-primary mb-3">{{hero-2.body}}</p>
+          <h1 data-foundation-slot="hero-2.heading" class="slab hero-slab mb-4">{{hero-2.heading}}</h1>
           <p class="fs-lg fg-2 mb-5" style="max-width:38rem"></p>
           <div class="d-flex flex-wrap gap-3">
-            <a class="btn-solid theme-primary btn-lg" href="#tender"></a>
-            <a class="btn-outline theme-secondary btn-lg" href="#projects"></a>
+            <a data-foundation-slot="hero-2.primaryLabel" class="btn-solid theme-primary btn-lg" href="#contact">{{hero-2.primaryLabel}}</a>
+            <a data-foundation-slot="hero.secondaryLabel" class="btn-outline theme-secondary btn-lg" href="#services">{{hero.secondaryLabel}}</a>
           </div>
         </div>
       </div>
@@ -257,10 +257,10 @@
   </section>
 
   <!-- Accreditations -->
-  <section data-foundation-section="unknown-2" class="section">
+  <section data-foundation-section="unknown" class="section">
     <div class="container">
-      <p data-foundation-slot="unknown-2.body" class="eyebrow fs-sm fg-primary mb-2">{{unknown-2.body}}</p>
-      <h2 data-foundation-slot="unknown-2.heading" class="slab section-title fs-3xl mb-5">{{unknown-2.heading}}</h2>
+      <p data-foundation-slot="unknown.body" class="eyebrow fs-sm fg-primary mb-2">{{unknown.body}}</p>
+      <h2 data-foundation-slot="unknown.heading" class="slab section-title fs-3xl mb-5">{{unknown.heading}}</h2>
       <div class="row g-3">
         <div class="sm:col-6 lg:col-3">
           <div class="accred"></div>

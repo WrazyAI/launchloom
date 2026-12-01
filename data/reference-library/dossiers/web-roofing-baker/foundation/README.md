@@ -26,16 +26,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 15
-- Content slots: 28
+- Content slots: 31
 - Interactions: 1
 
 Blockers:
 
 - `interactive-section-needs-adaptation`: Section 'estimate' preserves an interactive source composition that needs adaptation. (`section`)
-- `interactive-section-needs-adaptation`: Section 'plans' preserves an interactive source composition that needs adaptation. (`section`)
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
 - `unmapped-section-content`: Section 'estimate' preserves source composition that needs adaptation. (`section`)
-- `unmapped-section-content`: Section 'plans' preserves source composition that needs adaptation. (`section`)
 - `unmapped-section-content`: Section 'seasons' preserves source composition that needs adaptation. (`section`)
 
 ## Normalization removals

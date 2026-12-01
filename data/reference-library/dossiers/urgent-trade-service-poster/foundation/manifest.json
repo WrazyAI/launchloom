@@ -26,11 +26,11 @@
       "required": true
     },
     {
-      "id": "process",
+      "id": "hero-2",
       "sourceSelector": "section",
       "order": 3,
-      "role": "process",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "approach",
@@ -164,6 +164,27 @@
       "required": true
     },
     {
+      "id": "hero-2.body",
+      "selector": "[data-foundation-slot=\"hero-2.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero-2.heading",
+      "selector": "[data-foundation-slot=\"hero-2.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero-2.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero-2.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
       "id": "hero.primaryLabel",
       "selector": "[data-foundation-slot=\"hero.primaryLabel\"]",
       "kind": "text",
@@ -189,18 +210,6 @@
       "kind": "text",
       "contentPath": "brand.name",
       "required": true
-    },
-    {
-      "id": "process.body",
-      "selector": "[data-foundation-slot=\"process.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "process.heading",
-      "selector": "[data-foundation-slot=\"process.heading\"]",
-      "kind": "text",
-      "required": false
     },
     {
       "id": "services-2.body",
@@ -255,5 +264,5 @@
       "selector": "#contact"
     }
   ],
-  "fingerprint": "d5da13213e38cc894a0b1583b71569697f13f5d8db41ba550da5dc3dbcb12495"
+  "fingerprint": "ed96349afa188bb07c417738d22fb7fc37840d10e196bf0b7f5d819a42b82b64"
 }

@@ -24,14 +24,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 ## Compatibility
 
-- Status: `needs-adaptation`
+- Status: `renderable`
 - Sections: 7
 - Content slots: 14
 - Interactions: 1
 
 Blockers:
 
-- `unmapped-section-content`: Section 'plans' preserves source composition that needs adaptation. (`section`)
+- None.
 
 ## Normalization removals
 

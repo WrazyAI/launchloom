@@ -25,15 +25,15 @@ publish the source assets as client assets. Do not copy the source verbatim.
 ## Compatibility
 
 - Status: `needs-adaptation`
-- Sections: 12
-- Content slots: 32
+- Sections: 13
+- Content slots: 42
 - Interactions: 2
 
 Blockers:
 
 - `missing-css`: Missing local stylesheet(s): /assets/css/site.css?v=1788877665 (`link[rel=stylesheet]`)
 - `unmapped-repeated-items`: Repeated about items in 'about' have no sealed content mapping. (`section`)
-- `unmapped-repeated-items`: Repeated contact items in 'contact' have no sealed content mapping. (`section`)
+- `unmapped-repeated-items`: Repeated hero items in 'hero-2' have no sealed content mapping. (`section`)
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
 - `unmapped-section-content`: Section 'unknown-2' has no supported content role. (`section`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)

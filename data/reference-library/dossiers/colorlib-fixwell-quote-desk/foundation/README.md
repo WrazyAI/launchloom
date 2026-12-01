@@ -26,16 +26,14 @@ publish the source assets as client assets. Do not copy the source verbatim.
 
 - Status: `needs-adaptation`
 - Sections: 9
-- Content slots: 17
+- Content slots: 18
 - Interactions: 2
 
 Blockers:
 
-- `interactive-section-needs-adaptation`: Section 'estimate' preserves an interactive source composition that needs adaptation. (`section`)
 - `network-script`: Foundation script contains a network, analytics, or tracking primitive; the foundation needs adaptation. (`script`)
 - `unmapped-repeated-items`: Repeated contact items in 'book' have no sealed content mapping. (`#book`)
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
-- `unmapped-section-content`: Section 'estimate' preserves source composition that needs adaptation. (`section`)
 - `unmapped-section-content`: Section 'pricing' preserves source composition that needs adaptation. (`#pricing`)
 
 ## Normalization removals

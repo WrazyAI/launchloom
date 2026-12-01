@@ -627,6 +627,48 @@
       "contentType": "image/png"
     },
     {
+      "path": "data/reference-library/dossiers/inspora-caractere-bois/screenshots/desktop.png",
+      "sha256": "193755a8e736428d6e101fc40f6d3a08c52da4572f5c438e081fcc66a0ed0f18",
+      "bytes": 3548938,
+      "key": "v1/sha256/193755a8e736428d6e101fc40f6d3a08c52da4572f5c438e081fcc66a0ed0f18.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-caractere-bois/screenshots/mobile.png",
+      "sha256": "d2c0c792615138daaba332a73c803614a6bfa797bffc70b7c62bbb7805a09b87",
+      "bytes": 988778,
+      "key": "v1/sha256/d2c0c792615138daaba332a73c803614a6bfa797bffc70b7c62bbb7805a09b87.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-floema/screenshots/desktop.png",
+      "sha256": "1517a05930793d09cf111791024a9d6d3980a48e6b59197c05c5a7fbaccc280f",
+      "bytes": 2854963,
+      "key": "v1/sha256/1517a05930793d09cf111791024a9d6d3980a48e6b59197c05c5a7fbaccc280f.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-floema/screenshots/mobile.png",
+      "sha256": "29101b97c074e14de1491becf2317325bbc15d5a474fa351c631c5fbb3509f64",
+      "bytes": 1544077,
+      "key": "v1/sha256/29101b97c074e14de1491becf2317325bbc15d5a474fa351c631c5fbb3509f64.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-huge/screenshots/desktop.png",
+      "sha256": "a5ee827801da28e712ae2dbd2e17cf6549ba5f3c337bc695874726bbd63e3470",
+      "bytes": 2252876,
+      "key": "v1/sha256/a5ee827801da28e712ae2dbd2e17cf6549ba5f3c337bc695874726bbd63e3470.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-huge/screenshots/mobile.png",
+      "sha256": "49e8e4a877b4092545dbf9d3b88a7e9f90422fb6c518ad9069084cde004aa2b9",
+      "bytes": 758719,
+      "key": "v1/sha256/49e8e4a877b4092545dbf9d3b88a7e9f90422fb6c518ad9069084cde004aa2b9.png",
+      "contentType": "image/png"
+    },
+    {
       "path": "data/reference-library/dossiers/jewelry-panconesi-sculptural-luxury/screenshots/desktop.png",
       "sha256": "e6978437ffbd58581d576fd75faac2ca37b02ec037d87cb27561bb3e0f19bf70",
       "bytes": 6640243,

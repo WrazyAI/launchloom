@@ -11226,6 +11226,175 @@
           "no source assets for generated client"
         ]
       }
+    },
+    {
+      "id": "inspora-huge",
+      "name": "Huge alternated agency sections",
+      "referenceName": "Huge alternated agency sections",
+      "referenceFamilyId": "inspora-agency-rhythm",
+      "source": "Huge",
+      "sourceUrl": "https://www.hugeinc.com/",
+      "rights": "permission-cleared",
+      "industries": [
+        "agency",
+        "design-studio",
+        "technology"
+      ],
+      "moods": [
+        "graphic",
+        "editorial",
+        "confident"
+      ],
+      "navigation": "compact utility navigation",
+      "heroGeometry": "logo-field statement",
+      "servicePresentation": "project-band index",
+      "sectionRhythm": "alternating dark and light bands",
+      "typographyCategory": "condensed display sans",
+      "imageStrategy": "logo grids and video panels",
+      "motionOpportunities": [
+        "tilt drift",
+        "video reveal"
+      ],
+      "familyId": "inspora-agency-rhythm",
+      "dossierPath": "data/reference-library/dossiers/inspora-huge",
+      "mobileBehavior": "single-column alternating bands",
+      "prohibitedPatterns": [
+        "copying Huge names, client logos, case studies, or source copy",
+        "uniform service-card wall",
+        "rotated cards that overflow the viewport",
+        "unreadable ink on either band surface",
+        "hover-only project detail"
+      ],
+      "screenshotPath": "data/reference-library/dossiers/inspora-huge/screenshots/desktop.png",
+      "mobileScreenshotPath": "data/reference-library/dossiers/inspora-huge/screenshots/mobile.png",
+      "referenceNotes": "An agency page that alternates white client-logo grids with black project sections. Oversized typography, small pink accents, tilted case-study cards and full-width video panels give a restrained grid a strong editorial rhythm.",
+      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots; not production-eligible.",
+      "evidenceKind": "requester-attested-screenshots",
+      "sourceStyles": [
+        "alternating-dark-light",
+        "oversized-type",
+        "pink-accent"
+      ],
+      "sourceFonts": [],
+      "referenceTags": [
+        "logo-grid-opening",
+        "black-project-bands",
+        "tilted-case-cards",
+        "video-panels"
+      ]
+    },
+    {
+      "id": "inspora-caractere-bois",
+      "name": "Caractère Bois atelier catalogue",
+      "referenceName": "Caractère Bois atelier catalogue",
+      "referenceFamilyId": "inspora-atelier-catalogue",
+      "source": "Studio 9P",
+      "sourceUrl": "https://www.caractere-bois.fr/",
+      "rights": "permission-cleared",
+      "industries": [
+        "furniture",
+        "interior-design",
+        "e-commerce"
+      ],
+      "moods": [
+        "editorial",
+        "crafted",
+        "calm"
+      ],
+      "navigation": "compact utility navigation",
+      "heroGeometry": "pale serif field",
+      "servicePresentation": "atelier collection chapters",
+      "sectionRhythm": "footage, rooms, objects",
+      "typographyCategory": "expressive dark serif",
+      "imageStrategy": "interiors and isolated products",
+      "motionOpportunities": [
+        "footage reveal",
+        "photo shift"
+      ],
+      "familyId": "inspora-atelier-catalogue",
+      "dossierPath": "data/reference-library/dossiers/inspora-caractere-bois",
+      "mobileBehavior": "single-column atelier story",
+      "prohibitedPatterns": [
+        "copying Caractère Bois or Studio 9P names, copy, photography, or product claims",
+        "uniform e-commerce product-card wall",
+        "presenting gallery imagery as client work",
+        "low-contrast serif on pale fields",
+        "hover-only product information"
+      ],
+      "screenshotPath": "data/reference-library/dossiers/inspora-caractere-bois/screenshots/desktop.png",
+      "mobileScreenshotPath": "data/reference-library/dossiers/inspora-caractere-bois/screenshots/mobile.png",
+      "referenceNotes": "Dark red serif lettering spans pale blue panels on a furniture atelier site. Workshop footage, staggered interior photographs and isolated wooden products sit alongside fine outline shapes with restrained navigation.",
+      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots; not production-eligible.",
+      "evidenceKind": "requester-attested-screenshots",
+      "sourceStyles": [
+        "atelier-editorial",
+        "serif-lettering",
+        "staggered-photography"
+      ],
+      "sourceFonts": [],
+      "referenceTags": [
+        "pale-blue-field",
+        "workshop-footage",
+        "staggered-interiors",
+        "isolated-product"
+      ]
+    },
+    {
+      "id": "inspora-floema",
+      "name": "Floema outdoor furniture editorial catalogue",
+      "referenceName": "Floema outdoor furniture editorial catalogue",
+      "referenceFamilyId": "inspora-editorial-catalogue",
+      "source": "burocratik",
+      "sourceUrl": "https://floema.com/en",
+      "rights": "permission-cleared",
+      "industries": [
+        "furniture",
+        "outdoor-products",
+        "sustainability"
+      ],
+      "moods": [
+        "editorial",
+        "natural",
+        "graphic"
+      ],
+      "navigation": "compact utility navigation",
+      "heroGeometry": "landscape image opening",
+      "servicePresentation": "structured outdoor catalogue",
+      "sectionRhythm": "environment, product, invitation",
+      "typographyCategory": "clean editorial sans",
+      "imageStrategy": "landscape and catalogue products",
+      "motionOpportunities": [
+        "landscape reveal",
+        "catalogue shift"
+      ],
+      "familyId": "inspora-editorial-catalogue",
+      "dossierPath": "data/reference-library/dossiers/inspora-floema",
+      "mobileBehavior": "single-column landscape and catalogue",
+      "prohibitedPatterns": [
+        "copying Floema or burocratik names, copy, photography, or product claims",
+        "generic product-card wall",
+        "using gallery photography as client imagery",
+        "unreadable captions over bright landscape areas",
+        "hover-only catalogue detail"
+      ],
+      "screenshotPath": "data/reference-library/dossiers/inspora-floema/screenshots/desktop.png",
+      "mobileScreenshotPath": "data/reference-library/dossiers/inspora-floema/screenshots/mobile.png",
+      "referenceNotes": "Full-width landscape photography shows outdoor signage and furniture in use. Small pill navigation and restrained white captions lead into dark green editorial sections, a catalog of benches and signage posts, and a lime-yellow closing field.",
+      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots; not production-eligible.",
+      "evidenceKind": "requester-attested-screenshots",
+      "sourceStyles": [
+        "editorial-catalogue",
+        "landscape-photography",
+        "green-and-lime"
+      ],
+      "sourceFonts": [],
+      "referenceTags": [
+        "full-width-landscape",
+        "pill-navigation",
+        "dark-editorial-band",
+        "product-catalogue",
+        "lime-close"
+      ]
     }
   ],
   "retiredRecords": [

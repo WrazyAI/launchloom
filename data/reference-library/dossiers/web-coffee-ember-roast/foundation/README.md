@@ -36,7 +36,6 @@ Blockers:
 - `unmapped-repeated-items`: Repeated hero items in 'hero' have no sealed content mapping. (`header`)
 - `unmapped-repeated-items`: Repeated unknown items in 'subscription' have no sealed content mapping. (`#subscription`)
 - `unmapped-section-content`: Section 'coffee' has no supported content role. (`#coffee`)
-- `unmapped-section-content`: Section 'home' has no supported content role. (`#home`)
 - `unmapped-section-content`: Section 'subscription' has no supported content role. (`#subscription`)
 - `unmapped-section-content`: Section 'unknown' has no supported content role. (`section`)
 

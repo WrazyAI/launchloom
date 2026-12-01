@@ -43,8 +43,8 @@
       "id": "hero-section",
       "sourceSelector": "#hero-section",
       "order": 5,
-      "role": "unknown",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "about",
@@ -173,6 +173,13 @@
       "required": false
     },
     {
+      "id": "hero.heading",
+      "selector": "[data-foundation-slot=\"hero.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -218,12 +225,6 @@
       "required": false
     },
     {
-      "id": "unknown-5.heading",
-      "selector": "[data-foundation-slot=\"unknown-5.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
       "id": "unknown.heading",
       "selector": "[data-foundation-slot=\"unknown.heading\"]",
       "kind": "text",
@@ -258,15 +259,6 @@
   "compatibility": "needs-adaptation",
   "blockers": [
     {
-      "code": "missing-hero",
-      "message": "No hero section with an h1 was detected."
-    },
-    {
-      "code": "unmapped-section-content",
-      "message": "Section 'hero-section' has no supported content role.",
-      "selector": "#hero-section"
-    },
-    {
       "code": "unmapped-section-content",
       "message": "Section 'unknown-2' has no supported content role.",
       "selector": "section"
@@ -292,5 +284,5 @@
       "selector": "section"
     }
   ],
-  "fingerprint": "e0af61b80b43bc692458e808f6d25d150a418eef22c6f0c02d89cf3be091d16c"
+  "fingerprint": "78cb7e3cc2f65efe47fac973fdd5c51c181a725b5b00cfcf8ddcc2820feaac9d"
 }

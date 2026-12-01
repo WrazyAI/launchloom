@@ -56,17 +56,17 @@
 </div>
 <a class="xp-ribbon__action" href="#contact">{{conversion.action}} <span aria-hidden="true">→</span></a></aside>
 
-<section data-foundation-section="contact" class="hero">
-  <img data-foundation-image="contact.image" class="hero-bg" src="{{contact.image}}" alt="" width="1800" height="1000" loading="eager">
+<section data-experience-hero="true" data-foundation-section="hero-2" class="hero">
+  <img data-foundation-image="hero-2.image" class="hero-bg" src="{{hero-2.image}}" alt="" width="1800" height="1000" loading="eager">
   <div class="container">
     <div class="row">
       <div class="lg:col-7">
-        <p data-foundation-slot="contact.body" class="eyebrow-rule mb-4">{{contact.body}}</p>
-        <h1 data-foundation-slot="contact.heading" class="display-serif hero-title mb-4">{{contact.heading}}</h1>
+        <p data-foundation-slot="hero-2.body" class="eyebrow-rule mb-4">{{hero-2.body}}</p>
+        <h1 data-foundation-slot="hero-2.heading" class="display-serif hero-title mb-4">{{hero-2.heading}}</h1>
         <p class="fs-lg fg-2 mb-5" style="max-width:34rem"></p>
         <div class="d-flex flex-wrap gap-3">
-          <a class="btn-solid theme-primary btn-lg" href="#book"></a>
-          <a class="btn-outline theme-secondary btn-lg" href="#menu"></a>
+          <a data-foundation-slot="hero-2.primaryLabel" class="btn-solid theme-primary btn-lg" href="#contact">{{hero-2.primaryLabel}}</a>
+          <a data-foundation-slot="hero.secondaryLabel" class="btn-outline theme-secondary btn-lg" href="#services">{{hero.secondaryLabel}}</a>
         </div>
       </div>
     </div>
@@ -214,8 +214,8 @@
     <div class="container">
       <div class="row g-6">
         <div class="lg:col-5">
-          <p data-foundation-slot="contact-2.body" class="eyebrow-rule mb-3">{{contact-2.body}}</p>
-          <h2 data-foundation-slot="contact-2.heading" class="display-serif section-title fs-4xl mb-4">{{contact-2.heading}}</h2>
+          <p data-foundation-slot="contact.body" class="eyebrow-rule mb-3">{{contact.body}}</p>
+          <h2 data-foundation-slot="contact.heading" class="display-serif section-title fs-4xl mb-4">{{contact.heading}}</h2>
           <p class="fg-2 mb-4"></p>
           <div class="hours-row"><span class="fg-3 fs-sm"></span><span class="fs-sm"></span></div>
           <div class="hours-row"><span class="fg-3 fs-sm"></span><span class="fs-sm"></span></div>

@@ -22,8 +22,8 @@
       "id": "hero",
       "sourceSelector": "#hero",
       "order": 2,
-      "role": "proof",
-      "required": false
+      "role": "hero",
+      "required": true
     },
     {
       "id": "conversion",
@@ -175,6 +175,33 @@
       "required": true
     },
     {
+      "id": "hero.body",
+      "selector": "[data-foundation-slot=\"hero.body\"]",
+      "kind": "text",
+      "contentPath": "hero.body",
+      "required": true
+    },
+    {
+      "id": "hero.heading",
+      "selector": "[data-foundation-slot=\"hero.heading\"]",
+      "kind": "text",
+      "contentPath": "hero.heading",
+      "required": true
+    },
+    {
+      "id": "hero.primaryLabel",
+      "selector": "[data-foundation-slot=\"hero.primaryLabel\"]",
+      "kind": "text",
+      "contentPath": "hero.primaryLabel",
+      "required": true
+    },
+    {
+      "id": "hero.secondaryLabel",
+      "selector": "[data-foundation-slot=\"hero.secondaryLabel\"]",
+      "kind": "text",
+      "required": false
+    },
+    {
       "id": "navigation.brand",
       "selector": "[data-foundation-slot=\"navigation.brand\"]",
       "kind": "text",
@@ -222,39 +249,6 @@
       "required": false
     },
     {
-      "id": "proof-2.body",
-      "selector": "[data-foundation-slot=\"proof-2.body\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "proof-2.heading",
-      "selector": "[data-foundation-slot=\"proof-2.heading\"]",
-      "kind": "text",
-      "required": false
-    },
-    {
-      "id": "proof-2.image",
-      "selector": "[data-foundation-image=\"proof-2.image\"]",
-      "kind": "image",
-      "contentPath": "hero.image",
-      "required": false
-    },
-    {
-      "id": "proof-2.secondaryImage",
-      "selector": "[data-foundation-image=\"proof-2.secondaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.secondaryImage",
-      "required": false
-    },
-    {
-      "id": "proof-2.tertiaryImage",
-      "selector": "[data-foundation-image=\"proof-2.tertiaryImage\"]",
-      "kind": "image",
-      "contentPath": "hero.tertiaryImage",
-      "required": false
-    },
-    {
       "id": "proof.body",
       "selector": "[data-foundation-slot=\"proof.body\"]",
       "kind": "text",
@@ -264,6 +258,27 @@
       "id": "proof.heading",
       "selector": "[data-foundation-slot=\"proof.heading\"]",
       "kind": "text",
+      "required": false
+    },
+    {
+      "id": "proof.image",
+      "selector": "[data-foundation-image=\"proof.image\"]",
+      "kind": "image",
+      "contentPath": "hero.image",
+      "required": false
+    },
+    {
+      "id": "proof.secondaryImage",
+      "selector": "[data-foundation-image=\"proof.secondaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.secondaryImage",
+      "required": false
+    },
+    {
+      "id": "proof.tertiaryImage",
+      "selector": "[data-foundation-image=\"proof.tertiaryImage\"]",
+      "kind": "image",
+      "contentPath": "hero.tertiaryImage",
       "required": false
     },
     {
@@ -341,12 +356,7 @@
     "reviews",
     "source-images"
   ],
-  "compatibility": "needs-adaptation",
-  "blockers": [
-    {
-      "code": "missing-hero",
-      "message": "No hero section with an h1 was detected."
-    }
-  ],
-  "fingerprint": "89b7d609c26a4d3ff1300c05fcf5f27ad79d1e9c0a1354aa8c95f4ac30d94f41"
+  "compatibility": "renderable",
+  "blockers": [],
+  "fingerprint": "30817c09083956d11fc5445e1c550f0a86c1ce30ffddce0f3bfb284218843dff"
 }
