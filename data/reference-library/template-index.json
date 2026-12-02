@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "launchloom-reference-templates",
-  "updatedAt": "2026-12-01T16:28:21.652Z",
+  "updatedAt": "2026-12-02T15:27:46.508Z",
   "policy": "internal-refinement-only; retained under owned, licensed, or permission-cleared rights",
   "summary": {
     "extracted": 148,
-    "pending": 3,
+    "pending": 4,
     "unavailable": 0,
     "failed": 2
   },
@@ -1998,6 +1998,19 @@
       "rights": "permission-cleared",
       "retrievedAt": "2026-10-08T20:37:44.727Z",
       "reason": null
+    },
+    {
+      "id": "inspora-money-in-check",
+      "dossierPath": "data/reference-library/dossiers/inspora-money-in-check",
+      "status": "pending",
+      "method": null,
+      "digest": null,
+      "entrypoint": null,
+      "fileCount": 0,
+      "totalBytes": 0,
+      "rights": "permission-cleared",
+      "retrievedAt": null,
+      "reason": "No template extraction recorded yet."
     }
   ]
 }
