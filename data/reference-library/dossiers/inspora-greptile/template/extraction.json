@@ -1,0 +1,882 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-greptile",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://www.greptile.com",
+    "finalUrl": "https://www.greptile.com/",
+    "httpStatus": 200,
+    "pageTitle": "AI Code Review | Greptile | Catch More Bugs",
+    "retrievedAt": "2026-12-02T16:31:48.213Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 211127,
+      "sha256": "bbbb308756375208e3b5ef2b586027f1f84015b6bc36a53de8ca9e7c10e79dee"
+    },
+    {
+      "path": "source/styles/01.css",
+      "bytes": 52620,
+      "sha256": "3fffe91542cb3bf4435152c754ef4e9df22bb46f8ecd66e9fa21a0662a9f3934"
+    },
+    {
+      "path": "source/styles/02.css",
+      "bytes": 182629,
+      "sha256": "751cd77c8501501bfa2b02948f38ca4806a949743a44f75a9b311d5184f4a620"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://www.greptile.com/logo.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/features/cli/image0.png",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flizard-mobile.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flizard-mobile.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flizard-mobile.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/color/nvidia.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/vanta.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/decagon.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/scale.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Fcustomers%2Fposthog-color.webp&w=128&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Fcustomers%2Fposthog-color.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Fcustomers%2Fposthog-color.webp&w=128&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Fcustomers%2Fposthog-color.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/color/substack.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Fcustomers%2Fworkos-color-wide.webp&w=128&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Fcustomers%2Fworkos-color-wide.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Fcustomers%2Fworkos-color-wide.webp&w=128&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Fcustomers%2Fworkos-color-wide.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Fcustomers%2Fbrex-color-wide.webp&w=128&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Fcustomers%2Fbrex-color-wide.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Fcustomers%2Fbrex-color-wide.webp&w=128&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Fcustomers%2Fbrex-color-wide.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/klaviyo.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/retool.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/color/mintlify.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/color/zapier.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/joby.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/compass.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/bilt.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/logos/home/color/crossmint.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Fbrex-logo.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Fbrex-logo.webp&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbrex-logo.webp&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbrex-logo.webp&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fjames-reggio.e9dddb45.png&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fjames-reggio.e9dddb45.png&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fjames-reggio.e9dddb45.png&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fjames-reggio.e9dddb45.png&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fcustom-rules.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Ffix-in-x.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreptile-mcp.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fclaude-code-plugin.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Ffeatures%2Fagent%2Fgreploop.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/features/trex/sphere-trex-cta.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Fbrex-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbrex-logo.webp&w=32&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbrex-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmarktran.2118a85d.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmarktran.2118a85d.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmarktran.2118a85d.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Fworkos-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fworkos-logo.webp&w=32&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fworkos-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fanirudh.738df9e1.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fanirudh.738df9e1.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fanirudh.738df9e1.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Fbrowserbase-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbrowserbase-logo.webp&w=32&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbrowserbase-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhahnbee.97651ce3.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhahnbee.97651ce3.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhahnbee.97651ce3.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Fmintlify-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fmintlify-logo.webp&w=32&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fmintlify-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fisaiah.ba1aaaff.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fisaiah.ba1aaaff.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fisaiah.ba1aaaff.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Fbland-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbland-logo.webp&w=32&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Fbland-logo.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchasegladish.10590432.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchasegladish.10590432.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchasegladish.10590432.webp&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Flogos%2Ftestimonials%2Frollcredits.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Frollcredits.webp&w=32&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Flogos%2Ftestimonials%2Frollcredits.webp&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/greptile-logo-wireframe.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/_next/image?url=%2Fscales-footer.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fscales-footer.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.greptile.com/wordmark-logo.svg",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 2 of 2 stylesheets retained.",
+  "digest": "41980303af6dfc22f82e824fe8968f1878037db7af25af9d91c8b6a4c32d61a6"
+}

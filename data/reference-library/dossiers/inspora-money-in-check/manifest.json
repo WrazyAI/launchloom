@@ -11,7 +11,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=money-in-check",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02, in response to the request to expand the reference library with Inspora showcase sites, that exact browser-captured desktop and mobile screenshots of this site and derived mechanics prompts may be retained internally and supplied to the pipeline model as visual reference. This is requester-attested clearance; no source-owner grant was attached or independently verified.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -135,7 +135,7 @@
     },
     "desktopScreenshotSha256": "095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8",
     "mobileScreenshotSha256": "342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79",
-    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video, source HTML, CSS, and copy were not retained. A small number of decorative inline illustrations did not resolve during capture; the retained captures still show the complete layout, type hierarchy, and page sequence. Exact capture times and resource diagnostics are in capture-record.json."
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS was extracted on 2026-12-02 under the separate owner approval and is stored under template/source with its own extraction and rights records."
   },
   "referenceDna": {
     "annotatedDescription": "A thin editorial navigation sits above a fine grid on warm paper. The opening gives over most of the viewport to a very large two-line green serif title, with a dark chess object centered over the letterforms and a small illustrated figure at the lower left. A centered author line and a four-part metadata row beneath the title establish scale contrast. A long pale serif passage then tells the story in centered lines. Later chapters alternate a solid green book-cover panel with book-spread photographs carrying dense small serif text and a chart. A compact format-and-price table with one green purchase button leads into a two-column editorial close with a short chapter-sample email form. Mobile keeps the grid and title but stacks the metadata row and paragraphs into a narrow vertical column.",
