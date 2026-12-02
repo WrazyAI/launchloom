@@ -1,6 +1,7 @@
 import {
   Fragment,
   type ReactNode,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -41,7 +42,9 @@ import {
 } from "./generation-activity-format";
 import { formatRelativeTime } from "./format";
 import { useGenerationActivity } from "./useGenerationActivity";
-import { AgentFollowUpThread } from "./AgentFollowUpThread";
+import { AgentFollowUpThread, type RecordedError } from "./AgentFollowUpThread";
+
+type ErrorHandoff = (error: RecordedError) => void;
 
 const FILTERS: Array<{ value: ActivityFilter; label: string }> = [
   { value: "all", label: "All" },
@@ -199,9 +202,11 @@ function UsageGrid({ usage }: { usage: TraceUsage }) {
 function Evidence({
   event,
   formatOutput = false,
+  onErrorHandoff,
 }: {
   event: StoredTraceEvent;
   formatOutput?: boolean;
+  onErrorHandoff?: ErrorHandoff;
 }) {
   const meta = (
     <dl className="admin-activity__facts">
@@ -388,6 +393,15 @@ function Evidence({
             {text(event.payload.message)}
           </pre>
           {meta}
+          {onErrorHandoff ? (
+            <button
+              type="button"
+              className="admin-button admin-button--quiet"
+              onClick={() => onErrorHandoff(event)}
+            >
+              Send to conversation
+            </button>
+          ) : null}
         </>
       );
     case "coverage":
@@ -754,6 +768,7 @@ function ThreadedEntry({
   active,
   follow,
   onPreviewScroll,
+  onErrorHandoff,
 }: {
   entry: ActivityEntry;
   selected: boolean;
@@ -763,6 +778,7 @@ function ThreadedEntry({
   active: boolean;
   follow: { current: boolean };
   onPreviewScroll: () => void;
+  onErrorHandoff?: ErrorHandoff;
 }) {
   const open = isOpenEntry(entry);
   const progress = entry.kind === "model" ? activityProgress(entry) : null;
@@ -964,7 +980,7 @@ function ThreadedEntry({
         >
           {visibleEvidence.map((event) => (
             <div className="admin-activity__evidence-block" key={event.eventId}>
-              <Evidence event={event} />
+              <Evidence event={event} onErrorHandoff={onErrorHandoff} />
             </div>
           ))}
         </div>
@@ -1236,6 +1252,8 @@ export function GenerationActivity({
   const [filter, setFilter] = useState<ActivityFilter>("all");
   const [stageFilter, setStageFilter] = useState<string | null>(null);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [selectedError, setSelectedError] = useState<RecordedError | null>(null);
+  const consumeError = useCallback(() => setSelectedError(null), []);
   const [thinkingState, setThinkingState] = useState<Record<string, boolean>>(
     {},
   );
@@ -1375,6 +1393,15 @@ export function GenerationActivity({
   function select(key: string) {
     setSelectedKey((current) => (threaded && current === key ? null : key));
     follow.current = false;
+  }
+
+  function handOffError(event: RecordedError) {
+    if (
+      event.context.attemptId === identity.attemptId &&
+      event.context.namespace === identity.namespace
+    ) {
+      setSelectedError(event);
+    }
   }
 
   if (!enabled) return null;
@@ -1687,6 +1714,9 @@ export function GenerationActivity({
                         active={active}
                         follow={follow}
                         onPreviewScroll={syncPreviewScroll}
+                        onErrorHandoff={
+                          followUpsEnabled ? handOffError : undefined
+                        }
                       />
                     ) : (
                       <EntryRow
@@ -1815,9 +1845,17 @@ export function GenerationActivity({
             ) : null}
             {followUpsEnabled ? (
               <AgentFollowUpThread
+                key={`${identity.namespace}:${identity.attemptId}`}
                 api={api}
                 attemptId={identity.attemptId}
                 enabled={followUpsEnabled}
+                selectedError={
+                  selectedError?.context.attemptId === identity.attemptId &&
+                  selectedError.context.namespace === identity.namespace
+                    ? selectedError
+                    : null
+                }
+                onErrorConsumed={consumeError}
               />
             ) : (
               <LockedAgentComposer />
