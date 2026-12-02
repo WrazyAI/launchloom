@@ -156,6 +156,74 @@ function normalizeSuggestion(value: unknown): RawSuggestion | null {
   };
 }
 
+const ANSWER_LIMIT = 2_400;
+const STRUCTURED_REPLY_LIMIT = 64_000;
+
+function answerValueStart(text: string): number | null {
+  if (!text.trimStart().startsWith("{")) return null;
+  const quotedString = /"(?:[^"\\]|\\.)*"/sy;
+  const valueOpening = /\s*:\s*"/y;
+  let depth = 0;
+  let expectingKey = false;
+  for (let index = 0; index < text.length; index++) {
+    const char = text[index];
+    if (char === "{" || char === "[") {
+      depth++;
+      if (depth === 1) expectingKey = char === "{";
+    } else if (char === "}" || char === "]") {
+      if (--depth === 0) return null;
+    } else if (char === "," && depth === 1) {
+      expectingKey = true;
+    } else if (char === '"') {
+      quotedString.lastIndex = index;
+      const match = quotedString.exec(text);
+      if (!match) return null;
+      if (depth === 1 && expectingKey) {
+        if (match[0] === '"answer"') {
+          valueOpening.lastIndex = quotedString.lastIndex;
+          return valueOpening.exec(text) ? valueOpening.lastIndex : null;
+        }
+        expectingKey = false;
+      }
+      index = quotedString.lastIndex - 1;
+    }
+  }
+  return null;
+}
+
+function liveAnswer(onText: (text: string) => void) {
+  let prefix = "";
+  let answerStarted = false;
+  let emitted = 0;
+  let finished = false;
+  return (delta: string) => {
+    if (finished) return;
+    prefix = (prefix + delta).slice(0, STRUCTURED_REPLY_LIMIT);
+    if (!answerStarted) {
+      const start = answerValueStart(prefix);
+      if (start === null) {
+        finished = prefix.length === STRUCTURED_REPLY_LIMIT;
+        return;
+      }
+      answerStarted = true;
+      prefix = prefix.slice(start);
+    }
+    // Decode complete escapes and stop at the answer's closing quote.
+    const match = /^((?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*)(")?/u.exec(
+      prefix.slice(0, ANSWER_LIMIT * 6 + 1),
+    );
+    if (match) {
+      const answer = (JSON.parse(`"${match[1]}"`) as string)
+        .slice(0, ANSWER_LIMIT)
+        .replace(/[\uD800-\uDBFF]$/u, "");
+      if (answer.length > emitted) onText(answer.slice(emitted));
+      emitted = answer.length;
+      finished = Boolean(match[2]) || emitted >= ANSWER_LIMIT;
+    }
+    if (prefix.length > ANSWER_LIMIT * 6 + 100) finished = true;
+  };
+}
+
 export async function answerFollowUp({
   apiKey,
   text,
@@ -163,6 +231,7 @@ export async function answerFollowUp({
   evidence,
   history,
   signal,
+  onText,
 }: {
   apiKey: string;
   text: string;
@@ -170,12 +239,13 @@ export async function answerFollowUp({
   evidence: AgentRunEvidence | null;
   history: string;
   signal?: AbortSignal;
+  onText?: (text: string) => void;
 }): Promise<{ answer: string; suggestions: RawSuggestion[] }> {
   const result = await opencodeGoCompletion({
     apiKey,
     model: "deepseek-v4.1-flash",
     system:
-      "You answer an admin about a generated website. Use only the supplied run evidence and thread. If a reason was not recorded, say so. You may propose up to three bounded fixes. Each fix needs a real issue, a probable cause with causeStatus, a suggested fix, edits naming page and section, checks, evidence references, and guardrails. Do not propose a fix when the request is only a question. Never invent facts, prices, reviews, credentials, or outcomes. Never publish or email. Answer in plain language with no em dashes.",
+      "You answer an admin about a generated website. Write the answer field first. Use only the supplied run evidence and thread. If a reason was not recorded, say so. You may propose up to three bounded fixes. Keep each issue to one short, complete sentence under 150 characters. Each fix needs a real issue, a probable cause with causeStatus, a suggested fix, edits naming page and section, checks, evidence references, and guardrails. Do not propose a fix when the request is only a question. Never invent facts, prices, reviews, credentials, or outcomes. Never publish or email. Answer in plain language with no em dashes.",
     user: `RUN EVIDENCE\n${summary(evidence)}\n\nTHREAD\n${history}\n\nADMIN MESSAGE\n${text}\n\nINTENT\n${intent}`,
     outputFormat: {
       type: "json-schema",
@@ -185,13 +255,17 @@ export async function answerFollowUp({
     maxOutputTokens: 3_000,
     sessionId: "launchloom-agent-follow-up-answer",
     signal,
+    onTextDelta: onText && liveAnswer(onText),
   });
   let parsed: { answer?: unknown; suggestions?: unknown };
   try {
     parsed = JSON.parse(result.text) as typeof parsed;
   } catch {
+    if (onText) throw new Error("The streamed answer was incomplete.");
     return { answer: "", suggestions: [] };
   }
+  if (onText && (typeof parsed?.answer !== "string" || !Array.isArray(parsed.suggestions)))
+    throw new Error("The streamed answer did not match the expected format.");
   const suggestions = Array.isArray(parsed.suggestions)
     ? parsed.suggestions
         .slice(0, 3)
@@ -199,7 +273,7 @@ export async function answerFollowUp({
         .filter((item): item is RawSuggestion => item !== null)
     : [];
   return {
-    answer: typeof parsed.answer === "string" ? parsed.answer.slice(0, 2_400) : "",
+    answer: typeof parsed.answer === "string" ? parsed.answer.slice(0, ANSWER_LIMIT) : "",
     suggestions,
   };
 }

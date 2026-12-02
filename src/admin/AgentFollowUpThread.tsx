@@ -1,9 +1,11 @@
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
-  type FormEvent,
+  type ReactNode,
+  type SubmitEvent,
 } from "react";
 import type {
   AgentFollowUpSubmission,
@@ -11,7 +13,7 @@ import type {
   AgentThreadPage,
 } from "../lib/agent-follow-ups";
 import type { StoredTraceEvent } from "../lib/generation-activity";
-import type { AdminApi } from "./api";
+import { ApiRequestError, type AdminApi } from "./api";
 import { requestErrorMessage } from "./format";
 
 export type RecordedError = Extract<StoredTraceEvent, { kind: "error" }>;
@@ -84,6 +86,7 @@ function Card({
     running || failed || needsReview || (!writable && !hasPreview);
   return (
     <article className="admin-follow-up-card" data-status={suggestion.status}>
+      <h4 className="admin-follow-up-card__heading">Suggested fix</h4>
       <p className="admin-follow-up-card__issue">{suggestion.issue}</p>
       <p className="admin-follow-up-card__fix">{suggestion.suggestedFix}</p>
       <p className="admin-follow-up-card__scope">
@@ -125,13 +128,17 @@ function Card({
 export function AgentFollowUpThread({
   api,
   attemptId,
-  enabled,
+  visible,
+  active,
+  topBanner,
   selectedError,
   onErrorConsumed,
 }: {
   api: AdminApi;
   attemptId: string;
-  enabled: boolean;
+  visible: boolean;
+  active: boolean;
+  topBanner?: ReactNode;
   selectedError: RecordedError | null;
   onErrorConsumed: () => void;
 }) {
@@ -140,37 +147,65 @@ export function AgentFollowUpThread({
   const [mode, setMode] =
     useState<AgentFollowUpSubmission["mode"]>("auto");
   const [busy, setBusy] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [pending, setPending] = useState<{
+    question: string;
+    reply: string;
+  } | null>(null);
   const [openedLatest, setOpenedLatest] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const mounted = useRef(true);
+  const submission = useRef<AbortController | null>(null);
+  const retry = useRef<AgentFollowUpSubmission | null>(null);
+  const threadVersion = useRef(0);
+  const transcript = useRef<HTMLDivElement>(null);
+  const follow = useRef(true);
   const composer = useRef<HTMLTextAreaElement>(null);
   const applyIds = useRef<Record<string, string>>({});
 
-  async function refresh() {
+  const refresh = useCallback(async (signal?: AbortSignal) => {
+    const version = ++threadVersion.current;
     try {
-      const next = await api.getAgentThread(attemptId);
-      if (mounted.current) setThread(next);
+      const next = await api.getAgentThread(attemptId, { signal });
+      if (mounted.current && !signal?.aborted && version === threadVersion.current)
+        setThread(next);
     } catch (cause) {
-      if (mounted.current) setError(requestErrorMessage(cause));
+      if (mounted.current && !signal?.aborted && version === threadVersion.current)
+        setError(requestErrorMessage(cause));
     }
-  }
+  }, [api, attemptId]);
 
   useEffect(() => {
     mounted.current = true;
-    if (!enabled) return () => { mounted.current = false; };
-    void refresh();
     return () => {
       mounted.current = false;
+      submission.current?.abort();
     };
-  }, [api, attemptId, enabled]);
+  }, [api, attemptId]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const request = new AbortController();
+    setRefreshing(true);
+    void refresh(request.signal).finally(() => {
+      if (!request.signal.aborted) setRefreshing(false);
+    });
+    return () => request.abort();
+  }, [visible, active, refresh]);
+
+  useLayoutEffect(() => {
+    const element = transcript.current;
+    if (visible && element && follow.current)
+      element.scrollTop = element.scrollHeight;
+  }, [visible, thread, pending]);
 
   useEffect(() => {
     setOpenedLatest(false);
   }, [thread?.latestPreview?.deploymentId]);
 
   useLayoutEffect(() => {
-    if (!enabled || !selectedError) return;
+    if (!visible || !selectedError) return;
     onErrorConsumed();
     composer.current?.focus();
     if (busy) {
@@ -194,40 +229,78 @@ export function AgentFollowUpThread({
     } else {
       setNotice("The recorded error could not fit. Your draft is unchanged.");
     }
-  }, [busy, draft, enabled, selectedError, onErrorConsumed]);
+  }, [busy, draft, visible, selectedError, onErrorConsumed]);
 
   useEffect(() => {
-    if (!thread?.activeRequestId) return;
+    if (!visible || !thread?.activeRequestId) return;
     const timer = window.setInterval(() => void refresh(), 4_000);
     return () => window.clearInterval(timer);
-  }, [thread?.activeRequestId, api, attemptId]);
+  }, [visible, thread?.activeRequestId, refresh]);
 
-  async function submit(event: FormEvent) {
+  const waitingForPreview = mode === "improvement" && refreshing;
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = draft.trim();
-    if (!text || busy) return;
+    if (!text || submission.current || waitingForPreview) return;
+    const previous = retry.current;
+    const input: AgentFollowUpSubmission =
+      previous?.text === text && previous.mode === mode
+        ? previous
+        : {
+            requestId: crypto.randomUUID(),
+            text,
+            mode,
+            ...(mode === "improvement"
+              ? { baseDeploymentId: thread?.latestPreview?.deploymentId || "" }
+              : {}),
+          };
+    retry.current = input;
+    const controller = new AbortController();
+    submission.current = controller;
+    follow.current = true;
     setBusy(true);
+    setPending({ question: text, reply: "" });
     setError(null);
     setNotice(null);
     try {
-      const result = await api.submitAgentFollowUp(attemptId, {
-        requestId: crypto.randomUUID(),
-        text,
-        mode,
-        ...(mode === "improvement"
-          ? { baseDeploymentId: thread?.latestPreview?.deploymentId || "" }
-          : {}),
-      });
+      const result = await api.submitAgentFollowUp(
+        attemptId,
+        input,
+        {
+          signal: controller.signal,
+          onText: (delta) => {
+            if (controller.signal.aborted) return;
+            setPending((current) =>
+              current
+                ? { ...current, reply: (current.reply + delta).slice(0, 2_400) }
+                : current,
+            );
+          },
+        },
+      );
+      if (controller.signal.aborted) return;
+      retry.current = null;
+      setPending(null);
       if (result.fallback) {
         setNotice("Choose Ask about this run or Request an improvement.");
         return;
       }
-      if (result.thread) setThread(result.thread);
+      if (result.thread) {
+        threadVersion.current++;
+        setThread(result.thread);
+      }
       setDraft((current) => (current === draft ? "" : current));
     } catch (cause) {
-      setError(requestErrorMessage(cause));
+      if (!controller.signal.aborted) {
+        setError(requestErrorMessage(cause));
+        if (cause instanceof ApiRequestError && cause.code === "preview_base_moved") {
+          retry.current = null;
+          void refresh();
+        }
+      }
     } finally {
-      setBusy(false);
+      submission.current = null;
+      if (!controller.signal.aborted) setBusy(false);
     }
   }
 
@@ -272,96 +345,135 @@ export function AgentFollowUpThread({
     }
   }
 
-  if (!enabled) return null;
   return (
-    <section className="admin-follow-ups" aria-label="Agent follow-up thread">
-      <div className="admin-follow-ups__thread">
-        {thread?.messages.length ? (
-          thread.messages.map((message) => (
-            <div
-              key={message.id}
-              className={`admin-follow-up-message admin-follow-up-message--${message.role}`}
-            >
-              <span className="admin-follow-up-message__who">
-                {message.role === "admin" ? "You" : "Agent"}
-              </span>
-              <p>{message.text}</p>
-              {message.suggestions.map((suggestion) => (
-                <Card
-                  key={suggestion.id}
-                  suggestion={suggestion}
-                  writable={
-                    thread.writable ||
-                    (openedLatest &&
-                      suggestion.baseDeploymentId ===
-                        thread.latestPreview?.deploymentId)
-                  }
-                  hasPreview={Boolean(thread.latestPreview)}
-                  active={Boolean(thread.activeRequestId)}
-                  onApply={() => void apply(suggestion)}
-                  onOpenLatest={() => {
-                    if (!thread.latestPreview) return;
-                    window.open(
-                      thread.latestPreview.previewUrl,
-                      "_blank",
-                      "noopener,noreferrer",
-                    );
-                  }}
-                  onConfirmLatest={() => setOpenedLatest(true)}
-                />
-              ))}
+    <section
+      className="admin-follow-ups"
+      aria-label="Agent follow-up thread"
+      hidden={!visible}
+    >
+      <div
+        className="admin-follow-ups__thread"
+        ref={transcript}
+        onScroll={(event) => {
+          const element = event.currentTarget;
+          follow.current =
+            element.scrollHeight - element.scrollTop - element.clientHeight <= 28;
+        }}
+      >
+        <div className="admin-follow-ups__transcript">
+          {topBanner}
+          {thread?.messages.length ? (
+            thread.messages.map((message) => (
+              <div
+                key={message.id}
+                className={`admin-follow-up-message admin-follow-up-message--${message.role}`}
+              >
+                <span className="admin-follow-up-message__who">
+                  {message.role === "admin" ? "You" : "Agent"}
+                </span>
+                <p>{message.text}</p>
+                {message.suggestions.map((suggestion) => (
+                  <Card
+                    key={suggestion.id}
+                    suggestion={suggestion}
+                    writable={
+                      thread.writable ||
+                      (openedLatest &&
+                        suggestion.baseDeploymentId ===
+                          thread.latestPreview?.deploymentId)
+                    }
+                    hasPreview={Boolean(thread.latestPreview)}
+                    active={Boolean(thread.activeRequestId)}
+                    onApply={() => void apply(suggestion)}
+                    onOpenLatest={() => {
+                      if (!thread.latestPreview) return;
+                      window.open(
+                        thread.latestPreview.previewUrl,
+                        "_blank",
+                        "noopener,noreferrer",
+                      );
+                    }}
+                    onConfirmLatest={() => setOpenedLatest(true)}
+                  />
+                ))}
+              </div>
+            ))
+          ) : !pending ? (
+            <div className="admin-follow-ups__empty">
+              <h3>Continue this run</h3>
+              <p>
+                Ask what happened or describe an improvement you’d like the
+                agent to suggest.
+              </p>
             </div>
-          ))
-        ) : (
-          <p className="admin-follow-ups__empty">
-            Ask about this run, or describe an improvement.
-          </p>
-        )}
-      </div>
-      {error ? (
-        <p className="admin-inline-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-      {notice ? (
-        <p className="admin-follow-ups__notice" role="status">
-          {notice}
-        </p>
-      ) : null}
-      <form className="admin-follow-ups__composer" onSubmit={submit}>
-        <label className="admin-visually-hidden" htmlFor={`follow-up-${attemptId}`}>
-          Follow-up message
-        </label>
-        <textarea
-          ref={composer}
-          id={`follow-up-${attemptId}`}
-          value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-          rows={2}
-          maxLength={DRAFT_LIMIT}
-          placeholder="Ask about this run, or describe what to improve"
-        />
-        <div className="admin-follow-ups__bar">
-          <select
-            value={mode}
-            onChange={(event) =>
-              setMode(event.target.value as AgentFollowUpSubmission["mode"])
-            }
-            aria-label="Request type"
-          >
-            <option value="auto">Decide automatically</option>
-            <option value="question">Ask about this run</option>
-            <option value="improvement">Request an improvement</option>
-          </select>
-          <button type="submit" disabled={!draft.trim() || busy}>
-            {busy ? "Sending..." : "Send"}
-          </button>
+          ) : null}
+          {pending ? (
+            <>
+              <div className="admin-follow-up-message admin-follow-up-message--admin">
+                <span className="admin-follow-up-message__who">You</span>
+                <p>{pending.question}</p>
+              </div>
+              <div className="admin-follow-up-message admin-follow-up-message--agent">
+                <span className="admin-follow-up-message__who">Agent</span>
+                {pending.reply ? <p>{pending.reply}</p> : null}
+                <span className="admin-follow-up-message__status" role="status">
+                  {busy
+                    ? pending.reply ? "Replying…" : "Preparing a reply…"
+                    : pending.reply ? "Incomplete reply" : "No reply received"}
+                </span>
+              </div>
+            </>
+          ) : null}
         </div>
-      </form>
-      <p className="admin-follow-ups__note">
-        Only recorded actions and visible output are used. A suggestion never
-        changes the site until you choose it.
-      </p>
+      </div>
+      <div className="admin-follow-ups__dock">
+        {error ? (
+          <p className="admin-inline-error" role="alert">
+            {error}
+          </p>
+        ) : null}
+        {notice ? (
+          <p className="admin-follow-ups__notice" role="status">
+            {notice}
+          </p>
+        ) : null}
+        <form className="admin-follow-ups__composer" onSubmit={submit}>
+          <label
+            className="admin-visually-hidden"
+            htmlFor={`follow-up-${attemptId}`}
+          >
+            Follow-up message
+          </label>
+          <textarea
+            ref={composer}
+            id={`follow-up-${attemptId}`}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            rows={2}
+            maxLength={DRAFT_LIMIT}
+            placeholder="Ask about this run, or describe what to improve"
+          />
+          <div className="admin-follow-ups__bar">
+            <select
+              value={mode}
+              onChange={(event) =>
+                setMode(event.target.value as AgentFollowUpSubmission["mode"])
+              }
+              aria-label="Request type"
+            >
+              <option value="auto">Decide automatically</option>
+              <option value="question">Ask about this run</option>
+              <option value="improvement">Request an improvement</option>
+            </select>
+            <button type="submit" disabled={!draft.trim() || busy || waitingForPreview}>
+              {busy ? "Sending..." : "Send"}
+            </button>
+          </div>
+        </form>
+        <p className="admin-follow-ups__note">
+          Replies use recorded run activity. Suggested fixes need your approval.
+        </p>
+      </div>
     </section>
   );
 }

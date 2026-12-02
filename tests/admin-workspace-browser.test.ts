@@ -104,6 +104,7 @@ let heroPng: Buffer;
 let operationsReadCapability = false;
 let activityEnabled = false;
 let agentFollowUpsEnabled = false;
+let streamFollowUpFixture: ((response: http.ServerResponse) => Promise<void>) | null = null;
 let activityFixture: unknown = null;
 let seoDetail: string | null = null;
 
@@ -427,6 +428,10 @@ async function serve(
 
   const followUpMatch = /^\/attempts\/([^/]+)\/agent-follow-ups$/u.exec(suffix);
   if (followUpMatch) {
+    if (request.method === "POST" && streamFollowUpFixture) {
+      await streamFollowUpFixture(response);
+      return;
+    }
     const id = decodeURIComponent(followUpMatch[1]);
     sendJson(response, {
       thread: {
@@ -632,6 +637,7 @@ beforeEach(() => {
   operationsReadCapability = false;
   activityEnabled = false;
   agentFollowUpsEnabled = false;
+  streamFollowUpFixture = null;
   activityFixture = null;
   requests = [];
   health = fixtureHealth();
@@ -5465,11 +5471,24 @@ it("shows the follow-up composer when agent follow-ups are enabled", async () =>
   try {
     const drawer = page.locator("#attempt-inspector");
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    const activity = drawer.getByRole("button", { name: "Run activity", exact: true });
+    expect(await activity.getAttribute("aria-pressed")).toBe("true");
+    await drawer.getByRole("button", { name: "Conversation", exact: true }).click();
     const composer = drawer.getByPlaceholder(
       "Ask about this run, or describe what to improve",
     );
     await visible(composer);
     expect(await composer.isDisabled()).toBe(false);
+    const bounds = await drawer.evaluate((element) => {
+      const thread = element.querySelector(".admin-follow-ups__thread")!;
+      const dock = element.querySelector(".admin-follow-ups__dock")!;
+      return {
+        fits: thread.scrollWidth === thread.clientWidth,
+        composerBelowThread: thread.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top,
+        composerWithinDrawer: dock.getBoundingClientRect().bottom <= element.getBoundingClientRect().bottom,
+      };
+    });
+    expect(bounds).toEqual({ fits: true, composerBelowThread: true, composerWithinDrawer: true });
     expect(await drawer.getByText("Read-only run trace").count()).toBe(0);
     autoErrors(errors);
   } finally {
@@ -5599,10 +5618,12 @@ it("does not carry a pending send into the next error handoff draft", async () =
     const handoff = drawer.getByRole("button", { name: "Send to conversation" });
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
     await drawer.getByRole("button", { name: /candidate render retried/u }).click();
+    await drawer.getByRole("button", { name: "Conversation", exact: true }).click();
     await composer.fill(pendingText);
     await send.click();
     await expect.poll(() => sent).toEqual([pendingText]);
 
+    await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await handoff.click();
     const feedback = await drawer
       .getByRole("status")
@@ -5618,6 +5639,7 @@ it("does not carry a pending send into the next error handoff draft", async () =
     expect(sent).toEqual([pendingText]);
 
     await composer.fill(nextText);
+    await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await handoff.click();
     const nextDraft = await composer.inputValue();
     expect(nextDraft).toContain(nextText);
@@ -5675,8 +5697,10 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
       name: "Agent follow-up thread",
     });
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    await drawer.getByRole("button", { name: "Conversation", exact: true }).click();
     await composer.fill("My existing edit request.  ");
     await mode.selectOption("improvement");
+    await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await drawer.getByRole("button", { name: /Upload failed/u }).click();
     await handoff.click();
     await visible(thread.getByRole("status").filter({ hasText: /shortened/u }));
@@ -5690,6 +5714,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
 
     const full = "d".repeat(2_000);
     await composer.fill(full);
+    await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await handoff.click();
     await visible(
       thread.getByRole("status").filter({ hasText: /could not fit/u }),
@@ -5697,6 +5722,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     expect(await composer.inputValue()).toBe(full);
 
     await composer.fill("");
+    await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await drawer.getByRole("button", { name: /Withheld/u }).click();
     await handoff.click();
     const withheld = await composer.inputValue();
@@ -5735,6 +5761,31 @@ it("keeps error evidence read-only when follow-ups are disabled", async () => {
       await drawer.getByRole("button", { name: "Send to conversation" }).count(),
     ).toBe(0);
     autoErrors(errors);
+  } finally {
+    await page.close();
+  }
+});
+
+it("opens completed runs in Conversation and keeps activity one click away", async () => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  const { page } = await openPage({
+    path: "/admin/onboarding-invites?view=generations&attempt=attempt-0001",
+  });
+  try {
+    const drawer = page.locator("#attempt-inspector");
+    await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    const conversation = drawer.getByRole("button", { name: "Conversation", exact: true });
+    const activity = drawer.getByRole("button", { name: "Run activity", exact: true });
+    await visible(conversation);
+    expect(await conversation.getAttribute("aria-pressed")).toBe("true");
+    const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+    await composer.fill("Keep this draft.");
+    await activity.click();
+    expect(await composer.isVisible()).toBe(false);
+    await conversation.click();
+    await visible(composer);
+    expect(await composer.inputValue()).toBe("Keep this draft.");
   } finally {
     await page.close();
   }
@@ -5793,6 +5844,7 @@ it("renders a validated suggestion and starts one revision", async () => {
     );
     const drawer = page.locator("#attempt-inspector");
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    await drawer.getByRole("button", { name: "Conversation", exact: true }).click();
     const composer = drawer.getByPlaceholder(
       "Ask about this run, or describe what to improve",
     );
@@ -5807,6 +5859,81 @@ it("renders a validated suggestion and starts one revision", async () => {
     await visible(drawer.getByRole("button", { name: "Revision running" }));
     autoErrors(errors);
   } finally {
+    await page.close();
+  }
+});
+
+it.each([false, true])("shows partial reply text before completion (interrupted: %s)", async (interrupted) => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  const attemptId = "attempt-0001";
+  const release = Promise.withResolvers<void>();
+  const requestIds: string[] = [];
+  let replies = 0;
+  const question = "Was mobile checked?";
+  const partial = "Only desktop";
+  const answer = "Only desktop was recorded.";
+  streamFollowUpFixture = async (response) => {
+    replies++;
+    response.writeHead(200, { "Content-Type": "application/x-ndjson" });
+    response.write('{"type":"started"}\n{"type":"delta","text":"Only ');
+    response.write('desktop"}\n');
+    await release.promise;
+    if (interrupted && replies === 1) return void response.end();
+    response.end(`${JSON.stringify({
+      type: "complete",
+      result: {
+        ok: true,
+        thread: {
+          repository: `WrazyAI/${attemptId}`,
+          messages: [
+            { id: "admin-1", role: "admin", text: question, intent: "question", attemptId, createdAt: 1, suggestions: [] },
+            { id: "agent-1", role: "agent", text: answer, intent: "question", attemptId, createdAt: 2, suggestions: [] },
+          ],
+          nextCursor: null,
+          latestPreview: null,
+          latestEvidence: null,
+          activeRequestId: null,
+          writable: false,
+        },
+      },
+    })}\n`);
+  };
+  const { page, errors } = await openPage({
+    path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
+  });
+  try {
+    page.on("request", (request) => {
+      if (request.method() === "POST" && request.url().endsWith("/agent-follow-ups"))
+        requestIds.push(request.postDataJSON().requestId);
+    });
+    const drawer = page.locator("#attempt-inspector");
+    await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+    await composer.fill(question);
+    await drawer.getByRole("button", { name: "Send", exact: true }).click();
+    const transcript = drawer.locator(".admin-follow-ups__thread");
+    await visible(transcript.getByText(question, { exact: true }));
+    await visible(transcript.getByText(partial, { exact: true }));
+    expect(await transcript.getByText(answer, { exact: true }).count()).toBe(0);
+    await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+    await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    await visible(transcript.getByText(partial, { exact: true }));
+    release.resolve();
+    if (interrupted) {
+      await visible(transcript.getByText("Incomplete reply", { exact: true }));
+      expect(await composer.inputValue()).toBe(question);
+      await drawer.getByRole("button", { name: "Send", exact: true }).click();
+      await visible(transcript.getByText(answer, { exact: true }));
+      expect(requestIds).toEqual([requestIds[0], requestIds[0]]);
+    } else {
+      await visible(transcript.getByText(answer, { exact: true }));
+      expect(await transcript.getByText(question, { exact: true }).count()).toBe(1);
+      expect(await composer.inputValue()).toBe("");
+    }
+    autoErrors(errors);
+  } finally {
+    release.resolve();
     await page.close();
   }
 });
