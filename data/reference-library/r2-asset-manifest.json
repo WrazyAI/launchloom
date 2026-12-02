@@ -655,6 +655,20 @@
       "contentType": "image/png"
     },
     {
+      "path": "data/reference-library/dossiers/inspora-greptile/screenshots/desktop.png",
+      "sha256": "77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc",
+      "bytes": 6517796,
+      "key": "v1/sha256/77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-greptile/screenshots/mobile.png",
+      "sha256": "8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8",
+      "bytes": 5049527,
+      "key": "v1/sha256/8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8.png",
+      "contentType": "image/png"
+    },
+    {
       "path": "data/reference-library/dossiers/inspora-huge/screenshots/desktop.png",
       "sha256": "a5ee827801da28e712ae2dbd2e17cf6549ba5f3c337bc695874726bbd63e3470",
       "bytes": 2252876,

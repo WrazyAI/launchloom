@@ -19,10 +19,10 @@ The records deliberately contain only metadata that Inspora publishes about
 each site. They are a lead list for deciding which sites are worth studying,
 not evidence of visual quality and not approved model input.
 
-One record, `money-in-check`, was promoted on 2026-12-02 into an archive-only
-dossier at `inspora-money-in-check` after the owner extended the requester
-attestation and approved R2 capture publication. Its PNGs are published to the
-reference asset manifest. The dossier is still excluded from generation.
+Two records, `money-in-check` and `greptile`, were promoted on 2026-12-02 into
+archive-only dossiers after the owner extended the requester attestation and
+approved R2 capture publication. Their PNGs are published to the reference
+asset manifest. Both dossiers remain excluded from generation.
 
 ## Rights and use limits
 
