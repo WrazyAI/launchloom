@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-greptile",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Greptile developer proof sequence",
+  "familyId": "inspora-developer-proof",
+  "source": {
+    "name": "Greptile website",
+    "url": "https://www.greptile.com",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=greptile",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02, in response to the request to expand the reference library with Inspora showcase sites, that exact browser-captured desktop and mobile screenshots of this site and derived mechanics prompts may be retained internally and supplied to the pipeline model as visual reference. This is requester-attested clearance; no source-owner grant was attached or independently verified.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "software",
+    "developer-tools",
+    "technology"
+  ],
+  "tags": {
+    "business": [
+      "software",
+      "developer-tools",
+      "technology"
+    ],
+    "style": [
+      "developer-proof",
+      "dark-light-alternation",
+      "lime-signal",
+      "compact-grid"
+    ],
+    "composition": [
+      "announcement-bar",
+      "oversized-two-line-hero",
+      "logo-proof-strip",
+      "dark-example-grid",
+      "personalization-band"
+    ],
+    "conversion": [
+      "contact-sales",
+      "sign-up",
+      "see-more-examples"
+    ],
+    "motion": {
+      "primitive": "quiet rule-line reveal and restrained card settle",
+      "library": "CSS transforms and low-amplitude scroll reveals",
+      "reducedMotion": "all cards settle in place and the rule line stays static"
+    },
+    "imagery": [
+      "customer-wordmarks",
+      "code-review-cards",
+      "technical-illustrations"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 9344,
+      "width": 1440,
+      "height": 9344,
+      "sha256": "77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 12717,
+      "width": 390,
+      "height": 12717,
+      "sha256": "8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-02",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=greptile",
+    "desktopCapture": {
+      "url": "https://www.greptile.com",
+      "finalUrl": "https://www.greptile.com",
+      "httpStatus": 200,
+      "title": "Greptile",
+      "capturedAt": "2026-12-02T15:30:00.000Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 9344,
+        "format": "png"
+      },
+      "brokenImages": [],
+      "unresolvedImages": 2,
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://www.greptile.com",
+      "finalUrl": "https://www.greptile.com",
+      "httpStatus": 200,
+      "title": "Greptile",
+      "capturedAt": "2026-12-02T15:30:00.000Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 12717,
+        "format": "png"
+      },
+      "brokenImages": [],
+      "unresolvedImages": 10,
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc",
+    "mobileScreenshotSha256": "8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video, source HTML, CSS, and copy were not retained. A few small decorative illustrations did not resolve during capture; the retained captures still show the complete layout, type hierarchy, and page sequence. Exact capture times and resource diagnostics are in capture-record.json."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A thin green announcement bar sits above a compact white navigation with small uppercase links and two contrasting actions. The pale opening panel gives one side to a large two-line dark statement, a short explanatory paragraph, and a paired dark and lime action, with a dense customer wordmark strip directly beneath. A dark technical chapter then uses a mint heading, a fine ruled line with small labels, and three example cards showing code-review findings in compact monospace rows, closed by a lime button. A pale personalization band returns to a centered heading and two bordered cards with restrained illustrations. Mobile stacks the same sequence into narrow columns without hiding the actions.",
+    "heroGeometry": {
+      "mode": "pale full-width statement panel with a large two-line headline and paired actions",
+      "alignment": "thin announcement bar, compact navigation, left-anchored headline and paragraph, two buttons, wordmark strip at the lower edge",
+      "viewport": "product category, promise, both actions, and the first proof wordmarks are visible without scrolling"
+    },
+    "navigationGeometry": {
+      "mode": "compact product navigation with a dark secondary action and a lime primary action",
+      "placement": "thin white row beneath the announcement bar",
+      "mobile": "collapse the link list into a touch-safe menu while preserving both actions"
+    },
+    "typography": {
+      "display": "neutral heavy sans for oversized statements",
+      "body": "compact sans for explanation and monospace for technical rows",
+      "scale": "large two-line hero, medium centered chapter headings, very small operational labels"
+    },
+    "palette": {
+      "surfaces": [
+        "warm pale gray",
+        "white",
+        "dark slate"
+      ],
+      "ink": "near-black on pale surfaces and off-white on dark surfaces",
+      "accents": [
+        "lime green signal",
+        "mint text on dark"
+      ],
+      "contrastIntent": "each surface carries a complete foreground pair and the lime signal is reserved for primary actions and key results"
+    },
+    "imageTreatment": {
+      "mode": "customer wordmarks, compact code-review cards, and small technical illustrations",
+      "crop": "wide proof strip followed by a three-card dark grid and bordered pale cards",
+      "focalPoint": "the example card that demonstrates one concrete product result"
+    },
+    "sectionSequence": [
+      "green announcement bar",
+      "compact product navigation",
+      "pale oversized statement hero",
+      "customer wordmark strip",
+      "dark proof quote",
+      "dark example grid with lime action",
+      "pale personalization heading",
+      "bordered capability cards",
+      "closing action area",
+      "compact footer"
+    ],
+    "servicePresentation": {
+      "pattern": "capabilities are proven through named example cards and compact result rows rather than uniform feature cards",
+      "interaction": "example cards and wordmarks are readable without hover and lead to verified detail"
+    },
+    "ctaPlacement": {
+      "primary": "sign up in the navigation and the lime action in the hero and example band",
+      "secondary": "contact sales in the navigation and beside the hero action",
+      "early": "both actions visible in the opening navigation and again under the hero statement"
+    },
+    "motion": {
+      "primitive": "quiet rule-line reveal and restrained card settle",
+      "library": "native transforms and low-amplitude scroll reveals",
+      "reducedMotion": "show all cards in settled positions and keep the rule line static"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column product proof sequence with stacked example cards",
+      "rules": [
+        "keep the announcement and both actions reachable in the first screen",
+        "reduce the headline line count before reducing its scale",
+        "turn the wordmark strip into a touch-safe horizontal rail",
+        "stack example cards and keep technical rows legible",
+        "give the dark band its own readable foreground pair",
+        "avoid horizontal page overflow from long code labels"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying source branding, headline, customer names, reviews, code samples, or pricing",
+      "invented customer counts, performance numbers, or security claims",
+      "uniform bento card wall replacing the example-led proof",
+      "unreadable monospace rows on the dark band",
+      "hover-only disclosure of product detail",
+      "lime signal used decoratively so actions lose hierarchy"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "statement-and-proof-strip",
+        "selector": "[data-reference-signature=statement-and-proof-strip]",
+        "description": "an oversized opening statement immediately followed by a dense customer wordmark strip"
+      },
+      {
+        "id": "dark-example-grid",
+        "selector": "[data-reference-signature=dark-example-grid]",
+        "description": "a dark band with three compact result cards and one lime action"
+      },
+      {
+        "id": "paired-hero-actions",
+        "selector": "[data-reference-signature=paired-hero-actions]",
+        "description": "a secondary dark action beside one primary lime action in the opening view"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening states the product promise and shows both actions",
+      "each example card proves a concrete verified capability",
+      "dark and pale bands keep readable foreground pairs",
+      "mobile stacks the proof sequence without horizontal overflow"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-02",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}

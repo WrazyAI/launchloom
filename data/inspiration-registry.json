@@ -11454,6 +11454,65 @@
         "book-spread-gallery",
         "format-table-close"
       ]
+    },
+    {
+      "id": "inspora-greptile",
+      "name": "Greptile developer proof sequence",
+      "referenceName": "Greptile developer proof sequence",
+      "referenceFamilyId": "inspora-developer-proof",
+      "source": "Greptile",
+      "sourceUrl": "https://www.greptile.com",
+      "rights": "permission-cleared",
+      "industries": [
+        "software",
+        "developer-tools",
+        "technology"
+      ],
+      "moods": [
+        "technical",
+        "confident",
+        "compact"
+      ],
+      "navigation": "compact product navigation",
+      "heroGeometry": "statement-and-proof-strip",
+      "servicePresentation": "example-card-grid",
+      "sectionRhythm": "pale statement to dark proof to pale capability",
+      "typographyCategory": "heavy sans with mono labels",
+      "imageStrategy": "wordmarks and code-review cards",
+      "motionOpportunities": [
+        "rule reveal",
+        "card settle"
+      ],
+      "familyId": "inspora-developer-proof",
+      "dossierPath": "data/reference-library/dossiers/inspora-greptile",
+      "mobileBehavior": "single-column proof sequence",
+      "prohibitedPatterns": [
+        "copying source branding, headline, customer names, reviews, code samples, or pricing",
+        "invented customer counts, performance numbers, or security claims",
+        "uniform bento card wall replacing the example-led proof",
+        "unreadable monospace rows on the dark band",
+        "hover-only disclosure of product detail",
+        "lime signal used decoratively so actions lose hierarchy"
+      ],
+      "screenshotPath": "data/reference-library/dossiers/inspora-greptile/screenshots/desktop.png",
+      "mobileScreenshotPath": "data/reference-library/dossiers/inspora-greptile/screenshots/mobile.png",
+      "referenceNotes": "A developer product page that places an oversized statement and customer wordmarks before a dark example grid. Three concrete result cards and one bright action carry the proof.",
+      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots; not production-eligible.",
+      "evidenceKind": "requester-attested-screenshots",
+      "sourceStyles": [
+        "developer-proof",
+        "dark-light-alternation",
+        "lime-signal",
+        "compact-grid"
+      ],
+      "sourceFonts": [],
+      "referenceTags": [
+        "announcement-bar",
+        "oversized-two-line-hero",
+        "logo-proof-strip",
+        "dark-example-grid",
+        "personalization-band"
+      ]
     }
   ],
   "retiredRecords": [
