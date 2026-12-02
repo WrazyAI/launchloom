@@ -10,6 +10,7 @@ const IDS = [
   "inspora-huge",
   "inspora-caractere-bois",
   "inspora-floema",
+  "inspora-money-in-check",
 ];
 const HEADINGS = [
   "## visual hierarchy",
