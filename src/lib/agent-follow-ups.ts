@@ -134,7 +134,12 @@ export type AgentExchangeInput = {
   agentText: string;
   intent: AgentIntent;
   suggestions: AgentSuggestionInput[];
+  command?: { requestId: string; reservedAt: number; chooseMode?: boolean };
 };
+
+export type AgentCommandReservation =
+  | { duplicate: false; reservedAt: number }
+  | { duplicate: true; outcome: "answered" | "choose_mode" | "legacy" | null };
 
 export type AgentFollowUpSubmission = {
   requestId: string;
@@ -148,3 +153,11 @@ export type AgentFollowUpResponse = {
   thread?: AgentThreadPage;
   fallback?: "choose_mode";
 };
+
+export const AGENT_FOLLOW_UP_STREAM = "application/x-ndjson";
+
+export type AgentFollowUpEvent =
+  | { type: "started" }
+  | { type: "delta"; text: string }
+  | { type: "complete"; result: AgentFollowUpResponse }
+  | { type: "error" };

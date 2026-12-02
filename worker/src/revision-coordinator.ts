@@ -8,6 +8,7 @@ import {
   parseFeedbackStructure,
 } from "./feedback-structure";
 import type {
+  AgentCommandReservation,
   AgentExchangeInput,
   AgentMessage,
   AgentRunEvidence,
@@ -478,6 +479,7 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
           repo TEXT NOT NULL,
           request_id TEXT NOT NULL,
           created_at INTEGER NOT NULL,
+          outcome TEXT,
           PRIMARY KEY (repo, request_id)
         );
         CREATE TABLE IF NOT EXISTS ai_chat_limits (
@@ -553,6 +555,15 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
         // Existing Durable Objects already have the structure column.
       }
       this.publications.initialize();
+      const commandColumns = this.ctx.storage.sql
+        .exec<{ name: string }>("PRAGMA table_info(agent_commands)")
+        .toArray();
+      if (!commandColumns.some((column) => column.name === "outcome")) {
+        // Historical reservations do not say whether an exchange was saved.
+        this.ctx.storage.sql.exec(
+          "ALTER TABLE agent_commands ADD COLUMN outcome TEXT DEFAULT 'legacy'",
+        );
+      }
       for (const name of ["publication_id", "base_sha", "reviewed_sha"]) {
         const columns = this.ctx.storage.sql.exec<{name:string}>("PRAGMA table_info(revision_requests)").toArray();
         if (!columns.some(column=>column.name===name))this.ctx.storage.sql.exec(`ALTER TABLE revision_requests ADD COLUMN ${name} TEXT`);
@@ -1130,22 +1141,35 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
   async reserveAgentCommand(
     repo: string,
     requestId: string,
-  ): Promise<{ duplicate: boolean }> {
+  ): Promise<AgentCommandReservation> {
+    const reservedAt = Date.now();
+    const lease = this.ctx.storage.sql.exec(
+      `INSERT INTO agent_commands (repo, request_id, created_at, outcome) VALUES (?, ?, ?, NULL)
+       ON CONFLICT(repo, request_id) DO UPDATE SET created_at = excluded.created_at
+       WHERE agent_commands.outcome IS NULL AND agent_commands.created_at <= ?`,
+      repo,
+      requestId,
+      reservedAt,
+      reservedAt - 120_000,
+    );
+    if (lease.rowsWritten) return { duplicate: false, reservedAt };
     const existing = this.ctx.storage.sql
-      .exec<{ request_id: string }>(
-        "SELECT request_id FROM agent_commands WHERE repo = ? AND request_id = ?",
+      .exec<{ outcome: "answered" | "choose_mode" | "legacy" | null }>(
+        "SELECT outcome FROM agent_commands WHERE repo = ? AND request_id = ?",
         repo,
         requestId,
       )
-      .toArray()[0];
-    if (existing) return { duplicate: true };
+      .one();
+    return { duplicate: true, outcome: existing.outcome };
+  }
+
+  async releaseAgentCommand(repo: string, requestId: string, reservedAt: number) {
     this.ctx.storage.sql.exec(
-      "INSERT INTO agent_commands (repo, request_id, created_at) VALUES (?, ?, ?)",
+      "DELETE FROM agent_commands WHERE repo = ? AND request_id = ? AND created_at = ? AND outcome IS NULL",
       repo,
       requestId,
-      Date.now(),
+      reservedAt,
     );
-    return { duplicate: false };
   }
 
   async appendAgentExchange(
@@ -1156,6 +1180,19 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
     const agentId = crypto.randomUUID();
     let suggestions: AgentSuggestion[] = [];
     this.ctx.storage.transactionSync(() => {
+      if (input.command) {
+        const { requestId, reservedAt, chooseMode } = input.command;
+        const completion = this.ctx.storage.sql.exec(
+          `UPDATE agent_commands SET outcome = ?
+           WHERE repo = ? AND request_id = ? AND created_at = ? AND outcome IS NULL`,
+          chooseMode ? "choose_mode" : "answered",
+          input.repo,
+          requestId,
+          reservedAt,
+        );
+        if (completion.rowsWritten !== 1)
+          throw new Error("The follow-up command is no longer reserved.");
+      }
       this.ctx.storage.sql.exec(
         `INSERT INTO agent_threads (repo, created_at, updated_at) VALUES (?, ?, ?)
          ON CONFLICT(repo) DO UPDATE SET updated_at = excluded.updated_at`,

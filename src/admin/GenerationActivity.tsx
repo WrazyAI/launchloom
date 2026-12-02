@@ -1231,6 +1231,7 @@ export function GenerationActivity({
   identity,
   active,
   enabled,
+  visible: panelVisible = true,
   followUpsEnabled = false,
   threaded = false,
   topBanner,
@@ -1240,6 +1241,7 @@ export function GenerationActivity({
   identity: TraceIdentity;
   active: boolean;
   enabled: boolean;
+  visible?: boolean;
   followUpsEnabled?: boolean;
   threaded?: boolean;
   topBanner?: ReactNode;
@@ -1254,6 +1256,13 @@ export function GenerationActivity({
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [selectedError, setSelectedError] = useState<RecordedError | null>(null);
   const consumeError = useCallback(() => setSelectedError(null), []);
+  const [selectedView, setSelectedView] = useState<
+    "conversation" | "activity" | null
+  >(null);
+  const hasConversation = threaded && followUpsEnabled;
+  const showConversation =
+    hasConversation &&
+    (selectedView ?? (active ? "activity" : "conversation")) === "conversation";
   const [thinkingState, setThinkingState] = useState<Record<string, boolean>>(
     {},
   );
@@ -1276,7 +1285,7 @@ export function GenerationActivity({
     api,
     identity: activityIdentity,
     active,
-    enabled,
+    enabled: enabled && panelVisible,
   });
 
   useEffect(() => {
@@ -1360,16 +1369,16 @@ export function GenerationActivity({
   }
 
   useLayoutEffect(() => {
-    if (!threaded) return;
+    if (!threaded || !panelVisible || showConversation) return;
     const scroller = scrollRef.current;
     if (scroller && follow.current && !hasPausedPreview(scroller)) {
       scroller.scrollTop = scroller.scrollHeight;
     }
     syncPreviewScroll();
-  }, [threaded, events, visible.length, selectedKey]);
+  }, [threaded, panelVisible, showConversation, events, visible.length, selectedKey]);
 
   useEffect(() => {
-    if (!threaded) return;
+    if (!threaded || !panelVisible || showConversation) return;
     const scroller = scrollRef.current;
     if (!scroller) return;
     const update = () => {
@@ -1388,7 +1397,7 @@ export function GenerationActivity({
       window.cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [threaded, visible.length]);
+  }, [threaded, panelVisible, showConversation, visible.length]);
 
   function select(key: string) {
     setSelectedKey((current) => (threaded && current === key ? null : key));
@@ -1400,6 +1409,7 @@ export function GenerationActivity({
       event.context.attemptId === identity.attemptId &&
       event.context.namespace === identity.namespace
     ) {
+      setSelectedView("conversation");
       setSelectedError(event);
     }
   }
@@ -1809,19 +1819,64 @@ export function GenerationActivity({
   return (
     <section
       className={`admin-activity${threaded ? " admin-activity--thread" : ""}`}
-      aria-labelledby="generation-activity-title"
+      aria-label={showConversation ? "Agent runs" : undefined}
+      aria-labelledby={showConversation ? undefined : "generation-activity-title"}
       data-activity-connection={connection}
+      hidden={!panelVisible}
     >
       {threaded ? (
         <>
+          {hasConversation ? (
+            <div className="admin-chat__view-bar">
+              <div
+                className="admin-chat__view-picker"
+                role="group"
+                aria-label="Agent runs view"
+              >
+                <button
+                  type="button"
+                  aria-pressed={showConversation}
+                  onClick={() => setSelectedView("conversation")}
+                >
+                  Conversation
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={!showConversation}
+                  onClick={() => setSelectedView("activity")}
+                >
+                  Run activity
+                </button>
+              </div>
+              {dockFooter}
+            </div>
+          ) : null}
           <div
             ref={scrollRef}
             className="admin-chat__scroll"
+            hidden={showConversation}
             onScroll={syncThreadScroll}
           >
             {threadMainContent}
           </div>
-          <div className="admin-chat__dock">
+          {hasConversation ? (
+            <AgentFollowUpThread
+              key={`${identity.namespace}:${identity.attemptId}`}
+              api={api}
+              attemptId={identity.attemptId}
+              visible={panelVisible && showConversation}
+              active={active}
+              topBanner={topBanner}
+              selectedError={
+                selectedError?.context.attemptId === identity.attemptId &&
+                selectedError.context.namespace === identity.namespace
+                  ? selectedError
+                  : null
+              }
+              onErrorConsumed={consumeError}
+            />
+          ) : null}
+          <div className="admin-chat__dock" hidden={showConversation}>
             {showJumpToLatest && visible.length > 0 ? (
               <button
                 type="button"
@@ -1843,29 +1898,13 @@ export function GenerationActivity({
                 </svg>
               </button>
             ) : null}
-            {followUpsEnabled ? (
-              <AgentFollowUpThread
-                key={`${identity.namespace}:${identity.attemptId}`}
-                api={api}
-                attemptId={identity.attemptId}
-                enabled={followUpsEnabled}
-                selectedError={
-                  selectedError?.context.attemptId === identity.attemptId &&
-                  selectedError.context.namespace === identity.namespace
-                    ? selectedError
-                    : null
-                }
-                onErrorConsumed={consumeError}
-              />
-            ) : (
-              <LockedAgentComposer />
-            )}
+            {!hasConversation ? <LockedAgentComposer /> : null}
             <div className="admin-chat__dock-bar">
               <p className="admin-chat__dock-note">
                 Only recorded actions and visible output are shown. Private
                 reasoning is not recorded.
               </p>
-              {dockFooter}
+              {!hasConversation ? dockFooter : null}
             </div>
           </div>
         </>
