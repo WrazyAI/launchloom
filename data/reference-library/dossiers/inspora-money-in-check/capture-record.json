@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://moneyincheck.org",
+  "captures": {
+    "desktop": {
+      "url": "https://moneyincheck.org",
+      "finalUrl": "https://moneyincheck.org/",
+      "httpStatus": 200,
+      "title": "Money in Check — A novel by Óscar Pérez",
+      "capturedAt": "2026-12-02T15:23:29.100Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 7191,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 7191,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "https://moneyincheck.org/img/coin.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "https://moneyincheck.org/img/coin.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "https://moneyincheck.org/img/coin.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "https://moneyincheck.org/img/coin.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/book-cover-green-EN.webp",
+          "currentSrc": "https://moneyincheck.org/img/book-cover-green-EN.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/bill-2.webp",
+          "currentSrc": "https://moneyincheck.org/img/bill-2.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/subline.png",
+          "currentSrc": "https://moneyincheck.org/img/subline.png",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "",
+          "currentSrc": "",
+          "reasons": [
+            "empty-src",
+            "empty-current-src"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobile": {
+      "url": "https://moneyincheck.org",
+      "finalUrl": "https://moneyincheck.org/",
+      "httpStatus": 200,
+      "title": "Money in Check — A novel by Óscar Pérez",
+      "capturedAt": "2026-12-02T15:23:35.094Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 6572,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 6572,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "https://moneyincheck.org/img/coin.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Interior spread of the book with a chart",
+          "src": "/img/book-2-EN.png",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Open design magazines spread on a table",
+          "src": "/img/author-images-4.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Hot Right Now book cover",
+          "src": "/img/author-images-5.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Speaker on stage at an Awwwards conference",
+          "src": "/img/author-images-6.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/book-cover-green-EN.webp",
+          "currentSrc": "https://moneyincheck.org/img/book-cover-green-EN.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/bill-2.webp",
+          "currentSrc": "https://moneyincheck.org/img/bill-2.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/subline.png",
+          "currentSrc": "https://moneyincheck.org/img/subline.png",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "",
+          "currentSrc": "",
+          "reasons": [
+            "empty-src",
+            "empty-current-src"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    }
+  }
+}

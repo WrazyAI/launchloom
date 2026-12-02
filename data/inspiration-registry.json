@@ -11395,6 +11395,65 @@
         "product-catalogue",
         "lime-close"
       ]
+    },
+    {
+      "id": "inspora-money-in-check",
+      "name": "Money in Check editorial chessboard narrative",
+      "referenceName": "Money in Check editorial chessboard narrative",
+      "referenceFamilyId": "inspora-editorial-book-stage",
+      "source": "Money in Check",
+      "sourceUrl": "https://moneyincheck.org",
+      "rights": "permission-cleared",
+      "industries": [
+        "publishing",
+        "authors",
+        "education"
+      ],
+      "moods": [
+        "editorial",
+        "literary",
+        "restrained"
+      ],
+      "navigation": "thin editorial navigation",
+      "heroGeometry": "oversized-grid-title",
+      "servicePresentation": "format-table-index",
+      "sectionRhythm": "paper grid to book spread to format table",
+      "typographyCategory": "editorial serif display",
+      "imageStrategy": "symbolic object and book spreads",
+      "motionOpportunities": [
+        "letter fade",
+        "object drift"
+      ],
+      "familyId": "inspora-editorial-book-stage",
+      "dossierPath": "data/reference-library/dossiers/inspora-money-in-check",
+      "mobileBehavior": "single-column editorial narrative",
+      "prohibitedPatterns": [
+        "copying the book title, author identity, cover art, page spreads, prices, or source copy",
+        "using a chess object to imply financial returns or guarantees",
+        "faded title lines that never settle at a readable contrast",
+        "fake reviews, credentials, or numerical claims",
+        "generic service-card wall replacing the editorial narrative",
+        "hover-only disclosure of formats or purchase details"
+      ],
+      "screenshotPath": "data/reference-library/dossiers/inspora-money-in-check/screenshots/desktop.png",
+      "mobileScreenshotPath": "data/reference-library/dossiers/inspora-money-in-check/screenshots/mobile.png",
+      "referenceNotes": "An editorial product narrative built on a monumental serif title over a fine grid, one symbolic object, book-spread documentation, and a plain format table. It transfers hierarchy and pacing, not source identity, copy, or claims.",
+      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots; not production-eligible.",
+      "evidenceKind": "requester-attested-screenshots",
+      "sourceStyles": [
+        "editorial-book-stage",
+        "green-serif-display",
+        "paper-grid",
+        "chessboard-metaphor"
+      ],
+      "sourceFonts": [],
+      "referenceTags": [
+        "oversized-split-title",
+        "object-over-type",
+        "metadata-rule-row",
+        "book-spread-gallery",
+        "format-table-close"
+      ]
     }
   ],
   "retiredRecords": [

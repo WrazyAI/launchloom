@@ -669,6 +669,20 @@
       "contentType": "image/png"
     },
     {
+      "path": "data/reference-library/dossiers/inspora-money-in-check/screenshots/desktop.png",
+      "sha256": "095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8",
+      "bytes": 1704206,
+      "key": "v1/sha256/095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-money-in-check/screenshots/mobile.png",
+      "sha256": "342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79",
+      "bytes": 518147,
+      "key": "v1/sha256/342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79.png",
+      "contentType": "image/png"
+    },
+    {
       "path": "data/reference-library/dossiers/jewelry-panconesi-sculptural-luxury/screenshots/desktop.png",
       "sha256": "e6978437ffbd58581d576fd75faac2ca37b02ec037d87cb27561bb3e0f19bf70",
       "bytes": 6640243,

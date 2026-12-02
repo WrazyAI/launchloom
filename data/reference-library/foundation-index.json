@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "launchloom-foundations",
-  "updatedAt": "2026-12-01T16:17:54.833Z",
+  "updatedAt": "2026-12-02T15:27:46.508Z",
   "policy": "Source-derived foundations preserve composition and mechanics; sealed client content replaces all source copy, imagery, and demo facts.",
   "summary": {
-    "total": 153,
+    "total": 154,
     "renderable": 10,
     "needsAdaptation": 138,
-    "blocked": 5
+    "blocked": 6
   },
   "entries": [
     {
@@ -5339,6 +5339,23 @@
           "code": "unmapped-section-content",
           "message": "Section 'unknown' has no supported content role.",
           "selector": "section"
+        }
+      ]
+    },
+    {
+      "id": "inspora-money-in-check",
+      "dossierPath": "data/reference-library/dossiers/inspora-money-in-check",
+      "status": "pending",
+      "compatibility": "blocked",
+      "sourceDigest": null,
+      "sectionCount": 0,
+      "slotCount": 0,
+      "interactionCount": 0,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "template-pending",
+          "message": "No template extraction recorded yet."
         }
       ]
     }
