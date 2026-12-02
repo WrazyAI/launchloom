@@ -171,6 +171,14 @@ export function AgentFollowUpThread({
 
   useLayoutEffect(() => {
     if (!enabled || !selectedError) return;
+    onErrorConsumed();
+    composer.current?.focus();
+    if (busy) {
+      setNotice(
+        "The error was not added. Try again after the current send finishes.",
+      );
+      return;
+    }
     const empty = !draft.trim();
     const prefix = `${empty ? DIAGNOSIS_REQUEST : draft}\n\n`;
     const evidence = formatRecordedError(
@@ -186,9 +194,7 @@ export function AgentFollowUpThread({
     } else {
       setNotice("The recorded error could not fit. Your draft is unchanged.");
     }
-    onErrorConsumed();
-    composer.current?.focus();
-  }, [draft, enabled, selectedError, onErrorConsumed]);
+  }, [busy, draft, enabled, selectedError, onErrorConsumed]);
 
   useEffect(() => {
     if (!thread?.activeRequestId) return;

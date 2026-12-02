@@ -5572,6 +5572,73 @@ it("hands off only the selected error and waits for an explicit follow-up send",
   }
 });
 
+it("does not carry a pending send into the next error handoff draft", async () => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  const attemptId = "attempt-0005";
+  const { page, errors } = await openPage({
+    path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
+  });
+  const pendingText = "What happened during the first run?";
+  const nextText = "Check the rendering retry.";
+  const sent: string[] = [];
+  const responseGates = [
+    Promise.withResolvers<void>(),
+    Promise.withResolvers<void>(),
+  ];
+  try {
+    await page.route(`**/attempts/${attemptId}/agent-follow-ups`, async (route) => {
+      if (route.request().method() !== "POST") return route.fallback();
+      sent.push(route.request().postDataJSON().text);
+      await responseGates[sent.length - 1]?.promise;
+      return route.fulfill({ json: { ok: true } });
+    });
+    const drawer = page.locator("#attempt-inspector");
+    const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+    const send = drawer.getByRole("button", { name: "Send", exact: true });
+    const handoff = drawer.getByRole("button", { name: "Send to conversation" });
+    await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    await drawer.getByRole("button", { name: /candidate render retried/u }).click();
+    await composer.fill(pendingText);
+    await send.click();
+    await expect.poll(() => sent).toEqual([pendingText]);
+
+    await handoff.click();
+    const feedback = await drawer
+      .getByRole("status")
+      .filter({ hasText: /error was not added/u })
+      .count();
+    const duringSend = await composer.inputValue();
+    responseGates[0].resolve();
+    await visible(send);
+    // The first request succeeded. Its text must not survive as a new draft.
+    expect(await composer.inputValue()).toBe("");
+    expect(duringSend).toBe(pendingText);
+    expect(feedback).toBe(1);
+    expect(sent).toEqual([pendingText]);
+
+    await composer.fill(nextText);
+    await handoff.click();
+    const nextDraft = await composer.inputValue();
+    expect(nextDraft).toContain(nextText);
+    expect(nextDraft).toContain("render_error");
+    expect(nextDraft).not.toContain(pendingText);
+    expect(sent).toEqual([pendingText]);
+    await send.click();
+    await expect.poll(() => sent).toEqual([pendingText, nextDraft]);
+    const newDraft = "A separate question for later.";
+    await composer.fill(newDraft);
+    responseGates[1].resolve();
+    await visible(send);
+    expect(await composer.inputValue()).toBe(newDraft);
+    expect(sent).toEqual([pendingText, nextDraft]);
+    autoErrors(errors);
+  } finally {
+    for (const gate of responseGates) gate.resolve();
+    await page.close();
+  }
+}, 60_000);
+
 it("bounds error handoff evidence, preserves draft and mode, and isolates attempts", async () => {
   activityEnabled = true;
   agentFollowUpsEnabled = true;
