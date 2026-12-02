@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "launchloom-reference-templates",
-  "updatedAt": "2026-12-02T15:33:02.191Z",
+  "updatedAt": "2026-12-02T16:32:07.294Z",
   "policy": "internal-refinement-only; retained under owned, licensed, or permission-cleared rights",
   "summary": {
-    "extracted": 148,
-    "pending": 5,
+    "extracted": 150,
+    "pending": 3,
     "unavailable": 0,
     "failed": 2
   },
@@ -609,6 +609,19 @@
       "reason": "No template extraction recorded yet."
     },
     {
+      "id": "inspora-greptile",
+      "dossierPath": "data/reference-library/dossiers/inspora-greptile",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "41980303af6dfc22f82e824fe8968f1878037db7af25af9d91c8b6a4c32d61a6",
+      "entrypoint": "source/index.html",
+      "fileCount": 3,
+      "totalBytes": 446376,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-02T16:31:48.213Z",
+      "reason": null
+    },
+    {
       "id": "inspora-huge",
       "dossierPath": "data/reference-library/dossiers/inspora-huge",
       "status": "pending",
@@ -620,6 +633,19 @@
       "rights": "permission-cleared",
       "retrievedAt": null,
       "reason": "No template extraction recorded yet."
+    },
+    {
+      "id": "inspora-money-in-check",
+      "dossierPath": "data/reference-library/dossiers/inspora-money-in-check",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "5f0297b64a6434c9a3782c36e1594d3278e84f5ec14dac360c682cfda26715de",
+      "entrypoint": "source/index.html",
+      "fileCount": 2,
+      "totalBytes": 109247,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-02T16:31:59.750Z",
+      "reason": null
     },
     {
       "id": "jewelry-panconesi-sculptural-luxury",
@@ -1998,32 +2024,6 @@
       "rights": "permission-cleared",
       "retrievedAt": "2026-10-08T20:37:44.727Z",
       "reason": null
-    },
-    {
-      "id": "inspora-money-in-check",
-      "dossierPath": "data/reference-library/dossiers/inspora-money-in-check",
-      "status": "pending",
-      "method": null,
-      "digest": null,
-      "entrypoint": null,
-      "fileCount": 0,
-      "totalBytes": 0,
-      "rights": "permission-cleared",
-      "retrievedAt": null,
-      "reason": "No template extraction recorded yet."
-    },
-    {
-      "id": "inspora-greptile",
-      "dossierPath": "data/reference-library/dossiers/inspora-greptile",
-      "status": "pending",
-      "method": null,
-      "digest": null,
-      "entrypoint": null,
-      "fileCount": 0,
-      "totalBytes": 0,
-      "rights": "permission-cleared",
-      "retrievedAt": null,
-      "reason": "No template extraction recorded yet."
     }
   ]
 }

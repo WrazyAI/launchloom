@@ -11,7 +11,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=greptile",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02, in response to the request to expand the reference library with Inspora showcase sites, that exact browser-captured desktop and mobile screenshots of this site and derived mechanics prompts may be retained internally and supplied to the pipeline model as visual reference. This is requester-attested clearance; no source-owner grant was attached or independently verified.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -134,7 +134,7 @@
     },
     "desktopScreenshotSha256": "77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc",
     "mobileScreenshotSha256": "8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8",
-    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video, source HTML, CSS, and copy were not retained. A few small decorative illustrations did not resolve during capture; the retained captures still show the complete layout, type hierarchy, and page sequence. Exact capture times and resource diagnostics are in capture-record.json."
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS was extracted on 2026-12-02 under the separate owner approval and is stored under template/source with its own extraction and rights records."
   },
   "referenceDna": {
     "annotatedDescription": "A thin green announcement bar sits above a compact white navigation with small uppercase links and two contrasting actions. The pale opening panel gives one side to a large two-line dark statement, a short explanatory paragraph, and a paired dark and lime action, with a dense customer wordmark strip directly beneath. A dark technical chapter then uses a mint heading, a fine ruled line with small labels, and three example cards showing code-review findings in compact monospace rows, closed by a lime button. A pale personalization band returns to a centered heading and two bordered cards with restrained illustrations. Mobile stacks the same sequence into narrow columns without hiding the actions.",

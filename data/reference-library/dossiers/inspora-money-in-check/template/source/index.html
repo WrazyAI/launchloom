@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en" class="is-ready is-reduced" style="--g-px: 167px; --g-py: 167px; --g-ox: 137px; --g-oy: 84px; --g-line: 1px;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Money in Check — A novel by Óscar Pérez</title>
+  <meta name="description" content="Not a finance textbook. Not just a novel. A story that teaches you how money really works. Money in Check, a novel by Óscar Pérez.">
+  <meta name="theme-color" content="#e9e9e9">
+
+  <!-- Icons (client's chessboard grid mark, 10-jul) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Open Graph / Twitter — TODO: prefix og:image/og:url with the final
+       production domain before launch (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Money in Check — A novel by Óscar Pérez">
+  <meta property="og:description" content="Not a finance textbook. Not just a novel. A story that teaches you how money really works.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Money in Check — A novel by Óscar Pérez">
+  <meta name="twitter:description" content="Not a finance textbook. Not just a novel. A story that teaches you how money really works.">
+  <meta name="twitter:image" content="/og-image.png">
+
+  <!-- LCP image (hero horse) — sections are injected via JS, so without this
+       preload the browser only discovers the horse after main.js executes -->
+  
+
+  <!-- Loading-curtain handwriting (chess moves) — 14 KB, needed at t=0 -->
+  
+  
+  
+  
+
+  <!-- Privacy-friendly analytics -->
+  
+  
+  <link rel="stylesheet" href="styles/01.css">
+</head>
+<body>
+  <div id="app"><!-- decor: fixed stripe grid + page-absolute overlay (chess coords, bills, coins, compass, footer square) -->
+<section id="decor" class="section section--decor" aria-hidden="true" style="height: 7190.64px;">
+  <!-- fixed viewport grid, z:0 (behind everything) -->
+  <div class="grid-bg"></div>
+
+  <!-- N–S compass — CLIENT FEEDBACK: ONE FIXED element, vertically centered on
+       the RIGHT viewport edge, acting as a scroll-progress indicator. The green
+       fill is scaled top→down by src/js/anim/progress.js as you travel the page.
+       (Replaces the two in-page static compasses: the old decor compass #2 that
+       lived here, and the hero one — retired via override in decor.css.)
+       position:fixed escapes #decor's overflow:clip (no transformed ancestor,
+       same as .grid-bg above). -->
+  <div class="decor__compass" role="scrollbar" aria-orientation="vertical" aria-label="Page scroll" tabindex="0" style="pointer-events: auto; cursor: grab;">
+    <span class="decor__compass-letter decor__compass-letter--n">N</span>
+    <span class="decor__compass-line"><span class="decor__compass-fill" style="translate: none; rotate: none; scale: none; transform: scale(1, 0);"></span></span>
+    <span class="decor__compass-letter decor__compass-letter--s">S</span>
+  </div>
+  <!-- horizontal grid lines come from the fixed .grid-bg layer (orchestrator-owned).
+       NOTE: hi-res ref shows a 200px horizontal period below y≈4429.5 (211.5 above);
+       the fixed layer uses 211.5 everywhere — flagged in report, not duplicated here. -->
+
+  <!-- static coins, z:0 (above grid, UNDER section text — the ref shows body
+       copy printing over all four coins; deviates from the SPEC z-order line,
+       escalated in the build report; falling-coin anims stay on top in wave 2) -->
+  <div class="decor__under">
+    <img class="decor__coin decor__coin--1" src="/img/coin.webp" alt="" width="222" height="222" loading="lazy" decoding="async">
+    <img class="decor__coin decor__coin--2" src="/img/coin.webp" alt="" width="222" height="222" loading="lazy" decoding="async">
+    <img class="decor__coin decor__coin--3" src="/img/coin.webp" alt="" width="222" height="222" loading="lazy" decoding="async">
+    <img class="decor__coin decor__coin--4" src="/img/coin.webp" alt="" width="222" height="222" loading="lazy" decoding="async" style="margin-top: -261.859px;">
+  </div>
+
+  <!-- chess coordinates: positions are static; main.js supplies the approved
+       move order from src/js/data/coordinates.js without moving any marker. -->
+  <div id="coords" class="decor__coords">
+    <span class="coord" data-atf="" style="left:21rem;top:15rem">e4</span>
+    <span class="coord" data-atf="" style="left:39.1rem;top:22.8rem">e5</span>
+    <span class="coord" data-atf="" style="left:64.8rem;top:33.4rem">Nf3</span>
+    <span class="coord" data-atf="" style="left:102.2rem;top:28.9rem">Nc6</span>
+    <span class="coord" data-atf="" style="left:121.5rem;top:48.1rem">Bc4</span>
+    <span class="coord" data-atf="" style="left:148.4rem;top:44.1rem">Bc5</span>
+    <span class="coord" data-atf="" style="left:49.5rem;top:55.6rem">c3</span>
+    <span class="coord" data-atf="" style="left:63.9rem;top:71.5rem">Nf6</span>
+    <span class="coord" data-atf="" style="left:109.8rem;top:72.7rem">d3</span>
+    <span class="coord" data-atf="" style="left:47.8rem;top:89.1rem">d6</span>
+    <span class="coord" data-atf="" style="left:125.4rem;top:93.5rem">O-O</span>
+    <span class="coord" data-atf="" style="left:23.5rem;top:103rem">a6</span>
+    <span class="coord" data-atf="" style="left:66.7rem;top:109.1rem">a4</span>
+    <span class="coord" data-atf="" style="left:162.8rem;top:106.9rem">h6</span>
+    <span class="coord" style="left:98.9rem;top:123.1rem">Re1</span>
+    <span class="coord" style="left:60rem;top:143.9rem">O-O</span>
+    <span class="coord" style="left:100.1rem;top:168.6rem">h3</span>
+    <span class="coord" style="left:12.6rem;top:168.6rem">a5</span>
+    <span class="coord" style="left:28.3rem;top:186.1rem">Nbd2</span>
+    <span class="coord" style="left:99.2rem;top:195.7rem">Be6</span>
+    <span class="coord" style="left:73.2rem;top:208rem">Bb5</span>
+    <span class="coord" style="left:160.7rem;top:164.3rem">Na7</span>
+    <span class="coord" style="left:150.5rem;top:220.5rem">d4</span>
+    <span class="coord" style="left:49.5rem;top:215.1rem">ed4</span>
+    <span class="coord" style="left:80rem;top:234.9rem">cd4</span>
+    <span class="coord" style="left:109.4rem;top:219.2rem">Bb4</span>
+    <span class="coord" style="left:28rem;top:234.9rem">Bd3</span>
+    <span class="coord" style="left:110.5rem;top:259.9rem">d5</span>
+    <span class="coord" style="left:11.9rem;top:263.3rem">e5</span>
+    <span class="coord" style="left:80.2rem;top:273.9rem">Nd7</span>
+    <span class="coord" style="left:162.8rem;top:266.4rem">Re2</span>
+    <span class="coord" style="left:101.7rem;top:286.5rem">c5</span>
+    <span class="coord" style="left:62.8rem;top:300rem">Nf1</span>
+    <span class="coord" style="left:123.3rem;top:316.1rem">cd4</span>
+    <span class="coord" style="left:8.3rem;top:325.1rem">Bc2</span>
+    <span class="coord" style="left:28.3rem;top:336.1rem">Nc5</span>
+    <span class="coord" style="left:161rem;top:352.7rem">Nd4</span>
+    <span class="coord" style="left:102.2rem;top:334.3rem">Nc6</span>
+    <span class="coord" style="left:67.3rem;top:344.8rem">Ng3</span>
+    <span class="coord" style="left:111.2rem;top:354.3rem">Nd4</span>
+    <span class="coord" style="left:23.7rem;top:505.1rem">Qd4</span>
+    <span class="coord" style="left:125.8rem;top:517.4rem">f5</span>
+    <span class="coord" style="left:67.2rem;top:526.6rem">ef6</span>
+    <span class="coord" style="left:8.3rem;top:538.4rem">Qf6</span>
+    <span class="coord" style="left:28.3rem;top:549.4rem">Be3</span>
+    <span class="coord" style="left:101.7rem;top:547.6rem">Qd4</span>
+    <span class="coord" style="left:67.3rem;top:558.1rem">Bd4</span>
+    <span class="coord" style="left:161.2rem;top:558.9rem">Bd7</span>
+    <span class="coord" style="left:146.1rem;top:597.1rem">Rd1</span>
+    <span class="coord" style="left:37.6rem;top:685.2rem">Rae8</span>
+    <span class="coord" style="left:139.3rem;top:697.5rem">Re8</span>
+    <span class="coord" style="left:80.6rem;top:706.7rem">Be8</span>
+    <span class="coord" style="left:22.2rem;top:718.5rem">b3</span>
+    <span class="coord" style="left:121.5rem;top:725rem">b5</span>
+    <span class="coord" style="left: 145.2rem; top: 752.3rem; margin-top: -261.859px;">ab5</span>
+    <span class="coord" style="left: 6.4rem; top: 771.5rem; margin-top: -261.859px;">Bb5</span>
+    <span class="coord" style="left: 146.8rem; top: 806.7rem; margin-top: -261.859px;">Be3</span>
+    <span class="coord" style="left: 13rem; top: 810.4rem; margin-top: -261.859px;">Bc6</span>
+    <span class="coord" style="left: 140.3rem; top: 856.6rem; margin-top: -261.859px;">Nf5</span>
+    <span class="coord" style="left: 41rem; top: 861.1rem; margin-top: -261.859px;">Ne4</span>
+    <span class="coord" style="left: 93.2rem; top: 883.2rem; margin-top: -261.859px;">Nd4</span>
+  </div>
+
+  <!-- bills / coins, z:3 -->
+  <div class="decor__props">
+    <!-- hero S-fold bill (rotation baked into asset, bbox 22,939 562x522) -->
+    <img class="decor__bill decor__bill--hero" src="/img/bill-1.webp" alt="" width="1124" height="1044" loading="lazy" decoding="async">
+    <!-- wavy bill, intro (bbox 1164,2445 656x656) -->
+    <img class="decor__bill decor__bill--intro" src="/img/bill-2.webp" alt="" width="1128" height="1313" loading="lazy" decoding="async">
+    <!-- wavy bill at the intro/book boundary (Figma "large rect" zone 402,3473;
+         ref ink ~370,3390 460x355) -->
+    <img class="decor__bill decor__bill--boundary" src="/img/bill-2.webp" alt="" width="1128" height="1313" loading="lazy" decoding="async">
+    <!-- wavy bill, author (bbox 288,5538 677x677) -->
+    <img class="decor__bill decor__bill--author" src="/img/bill-2.webp" alt="" width="1128" height="1313" loading="lazy" decoding="async">
+    <!-- wavy bill, claim (bbox 1025,7609 756x744) -->
+    <img class="decor__bill decor__bill--claim" src="/img/bill-2.webp" alt="" width="1128" height="1313" loading="lazy" decoding="async" style="margin-top: -261.859px;">
+
+    <!-- NOTE: the looping doodle GIFs live INLINE in hero.html / intro.html
+         (they reveal with the text) — do not re-add them here. -->
+
+    <!-- big cropped bill at footer (rect 130,8690 588x588, clipped by page end)
+         — FINAL waypoint of the traveling bill's journey -->
+    <div class="decor__square" style="margin-top: -261.859px;">
+      <img class="decor__bill--footer" src="/img/bill-2.webp" alt="" width="1128" height="1313" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- header — fixed top bar (excluded from flow slices) -->
+<header id="header" class="section section--header">
+  <a class="header__logo" href="#hero">Money in Check</a>
+  <span class="header__edition">2026 Edition</span>
+
+  <div class="header__menu">
+    <nav class="header__nav" aria-label="Main">
+      <a class="header__link header__link--intro header__link--active" href="#intro">Intro</a>
+      <a class="header__link header__link--book" href="#book">The book</a>
+      <a class="header__link header__link--author" href="#author">About the Author</a>
+    </nav>
+
+    <button class="header__lang" type="button" aria-label="Language: English" aria-haspopup="dialog" aria-expanded="false">
+      <span class="header__lang-label">En</span>
+      <svg class="header__lang-caret" viewBox="0 0 8 7" aria-hidden="true" focusable="false">
+        <path d="M1 1.5 4 5.5 7 1.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="header__actions">
+    <a class="header__buy" href="https://www.amazon.com/dp/B0H9ZSPHP8/ref=tmm_pap_swatch_0?_encoding=UTF8&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.6lt49SVRIrSPNFTeMZ1wKv-dXqhmYL0tGJGo70ep1g2Yy0GZDrTDbDQOEDAVcK-XYd0PVU5jnWbPErcArdFXnAcWUKOyJJ11BMnacO_ZcfpRje7qreXy29pPBK35mChq_szwoGO7dM4UflCc3pFXxm-x1-W-Hs5FgVJ_YpWlzdwy-Hi3aHJsAwhx198abHo1IyUWUZbGfH9QeOOynV2I_tS5ueGmJw9a0x8REIzkvkU.r4d2SLNqyOuFKdpcZUaLZbg5fJGJYwCKBHwTN9h2mHI&amp;qid=1784786580&amp;sr=1-1" target="_blank" rel="noopener">Buy it now!</a>
+    <span class="header__price">$3.99</span>
+  </div>
+</header>
+
+<!-- hero — Figma slice y 0–1150 -->
+<section id="hero" class="section section--hero">
+  <p class="hero__kicker">The Invisible Rules of Wealth</p>
+
+  <h1 class="hero__title">
+    <span class="hero__title-line hero__title-line--1">Money</span>
+    <span class="hero__title-line hero__title-line--2">in Check</span>
+  </h1>
+
+  <!-- Horse: the still photo stays as the base layer (LCP + fallback); the
+       breathing loop fades in on top once it is really playing, clipped to
+       the photo's own alpha (horse-mask.png) — anim/hero.js -->
+  <div class="hero__horse">
+    <img class="hero__horse-img" src="/img/horse.webp" alt="Chess knight piece wrapped in a rolled dollar bill" fetchpriority="high" decoding="async">
+    
+  </div>
+
+  <video class="hero__smoker" src="/video/doodle-1.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video>
+
+  <p class="hero__byline">
+    <em class="hero__byline-lead">A novel by</em>
+    <span class="hero__byline-name">Óscar Pérez</span>
+  </p>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-word">
+      <span class="hero__scroll-letter">S</span>
+      <span class="hero__scroll-letter">C</span>
+      <span class="hero__scroll-letter">R</span>
+      <span class="hero__scroll-letter">O</span>
+      <span class="hero__scroll-letter">l</span>
+      <span class="hero__scroll-letter">l</span>
+    </span>
+    <!-- lottie-web (light) mounts the animated mouse doodle here — anim/hero.js -->
+    <div class="hero__scroll-mouse"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 192 192" width="192" height="192" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_2"><rect width="192" height="192" x="0" y="0"></rect></clipPath><clipPath id="__lottie_element_5"><path d="M0,0 L192,0 L192,192 L0,192z"></path></clipPath></defs><g clip-path="url(#__lottie_element_2)"><g clip-path="url(#__lottie_element_5)" transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block;"><g transform="matrix(1,0,0,1,44.10599899291992,110.71499633789062)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="2" d=" M-0.02199999988079071,23.513999938964844 C-0.014999999664723873,5.561999797821045 -0.03799999877810478,-17.486000061035156 -0.061000000685453415,-23.29400062561035"></path></g></g><g transform="matrix(1,0,0,1,43.90599822998047,71.2490005493164)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="2" d=" M0.019999999552965164,-7.577000141143799 C0.020999999716877937,-6.8979997634887695 0.013000000268220901,-0.7799999713897705 0.0010000000474974513,8.003999710083008"></path></g></g><g transform="matrix(0.9999948143959045,0,0,0.9999948143959045,96.1093978881836,95.64958953857422)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="3" d=" M0.289000004529953,-69.29000091552734 C25.843000411987305,-69.447998046875 40.426998138427734,-55.082000732421875 40.297000885009766,-37.474998474121094 C40.270999908447266,-34.029998779296875 40.71200180053711,-7.958000183105469 40.66999816894531,-2.8959999084472656 C40.597999572753906,5.9070000648498535 39.875999450683594,23.163000106811523 39.875999450683594,31.854000091552734 C39.875999450683594,40.36399841308594 40.26900100708008,69.83499908447266 0.20900000631809235,69.28299713134766 C-36.64699935913086,68.7760009765625 -40.13999938964844,42.88600158691406 -40.321998596191406,32.362998962402344 C-40.5620002746582,18.5 -40.71900177001953,4.304999828338623 -40.65999984741211,-3.321000099182129 C-40.599998474121094,-11.052000045776367 -39.85200119018555,-35.19599914550781 -39.849998474121094,-37.689998626708984 C-39.84199905395508,-53.50899887084961 -26.05699920654297,-68.91999816894531 -0.23399999737739563,-69.28399658203125 C-0.05999999865889549,-69.28600311279297 0.11400000005960464,-69.28900146484375 0.289000004529953,-69.29000091552734z"></path></g></g><g transform="matrix(0.9999948143959045,0,0,0.9999948143959045,96.5974349975586,80.44905090332031)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="3" d=" M40.09600067138672,-2.4670000076293945 C18.909000396728516,4.894000053405762 -20.374000549316406,5.429999828338623 -40.09600067138672,-3.1670000553131104"></path></g></g><g transform="matrix(0.9999948143959045,0,0,0.9999948143959045,96.36703491210938,58.80224609375)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="3" d=" M-0.04399999976158142,-14.345000267028809 C8.012999534606934,-14.428000450134277 5.456999778747559,13.913999557495117 5.366000175476074,14.213000297546387 C5.324999809265137,14.340999603271484 -5.539999961853027,14.505999565124512 -5.574999809265137,14.008000373840332 C-5.623000144958496,13.340999603271484 -7.511000156402588,-14.269000053405762 -0.04399999976158142,-14.345000267028809z"></path></g></g><g transform="matrix(0.9999948143959045,0,0,0.9999948143959045,96.16744232177734,54.98726272583008)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="3" d=" M0.008999999612569809,28.382999420166016 C0.008999999612569809,25.836000442504883 0.00800000037997961,22.735000610351562 0.006000000052154064,19.299999237060547"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="3" d=" M-0.008999999612569809,-10.78600025177002 C-0.010999999940395355,-18.420000076293945 -0.00800000037997961,-24.958999633789062 0.003000000026077032,-28.382999420166016"></path></g></g><g transform="matrix(0.9999948143959045,0,0,0.9999948143959045,110.12178039550781,144.5406494140625)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="2" d=" M13.960000038146973,-9.696999549865723 C13.878000259399414,-3.7909998893737793 12.795000076293945,2.509000062942505 5.577000141143799,6.447999954223633 C1.430999994277954,8.711000442504883 -4.789999961853027,9.612000465393066 -14.376999855041504,9.885000228881836"></path></g></g><g transform="matrix(0.9999948143959045,0,0,0.9999948143959045,124.17254638671875,120.93321990966797)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="2" d=" M0.03500000014901161,-7.519000053405762 C0.03500000014901161,-3.7200000286102295 0.10999999940395355,1.8799999952316284 -0.17599999904632568,7.572999954223633"></path></g></g><g transform="matrix(0.9999948143959045,0,0,-0.9999948143959045,96.09644317626953,177.80078125)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="3.003" d=" M7.7870001792907715,5.986999988555908 C6.638000011444092,2.8239998817443848 1.437000036239624,-6.014999866485596 -0.04100000113248825,-5.986999988555908 C-1.6430000066757202,-5.955999851226807 -7.264999866485596,4.5879998207092285 -7.7870001792907715,5.868000030517578"></path></g></g><g transform="matrix(0.9999948143959045,0,0,0.9999948143959045,96.12189483642578,12.648933410644531)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(22,22,28)" stroke-opacity="1" stroke-width="3" d=" M7.7870001792907715,6.017000198364258 C6.638000011444092,2.8380000591278076 1.437000036239624,-6.045000076293945 -0.04100000113248825,-6.017000198364258 C-1.6430000066757202,-5.986000061035156 -7.264999866485596,4.611000061035156 -7.7870001792907715,5.896999835968018"></path></g></g></g></g></svg></div>
+  </div>
+
+  <div class="hero__compass" aria-hidden="true">
+    <span class="hero__compass-letter hero__compass-letter--n">N</span>
+    <span class="hero__compass-line"></span>
+    <span class="hero__compass-letter hero__compass-letter--s">S</span>
+  </div>
+</section>
+
+<!-- intro — magazine meta line + manifesto. Figma slice y1150–3593 (offset 1150, height 244.3rem) -->
+<section id="intro" class="section section--intro">
+  <p class="intro__meta">
+    <span class="intro__meta-item intro__meta-item--brand">Money in Check.</span>
+    <span class="intro__meta-item intro__meta-item--theme">The Principles of Wealth.</span>
+    <time class="intro__meta-item intro__meta-item--date" datetime="2026-02-10T23:31">December 2, 2026, 4:31 PM</time>
+    <span class="intro__meta-item intro__meta-item--place">Boston, MA</span>
+  </p>
+
+  <!-- Manifesto copy + inline structure live in the locale files as the
+       intro.manifesto1 / .manifesto2 token strings (groups, .word wrapping,
+       {gif:N} doodles, the wide-after word). See src/js/i18n.js for the syntax.
+       The reveal scrub still targets .word / img.intro__doodle in DOM order. -->
+  <div class="intro__manifesto">
+    <p class="intro__paragraph"><span class="intro__group"><span class="word" style="color: rgb(0, 0, 0);">Most</span> <span class="word" style="color: rgb(0, 0, 0);">people</span> <span class="word" style="color: rgb(0, 0, 0);">enter</span> <video class="intro__doodle intro__doodle--walk" src="/video/doodle-2.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="color: rgb(0, 0, 0);"></video> <span class="word" style="color: rgb(0, 0, 0);">adulthood</span> <span class="word" style="color: rgb(0, 0, 0);">as</span> <span class="word" style="color: rgb(0, 0, 0);">if</span> <span class="word" style="color: rgb(0, 0, 0);">they</span> <span class="word" style="color: rgb(0, 0, 0);">were</span> <span class="word" style="color: rgb(0, 0, 0);">sitting</span> <span class="word" style="color: rgb(0, 0, 0);">down</span> <span class="word" style="color: rgb(0, 0, 0);">at</span> <span class="word" style="color: rgb(0, 0, 0);">a</span> <span class="word" style="color: rgb(0, 0, 0);">chessboard</span> <span class="word" style="color: rgb(0, 0, 0);">for</span> <span class="word" style="color: rgb(0, 0, 0);">the</span> <span class="word" style="color: rgb(0, 0, 0);">first</span> <span class="word" style="color: rgb(0, 0, 0);">time,</span> <span class="word" style="color: rgb(0, 0, 0);">without</span> <span class="word" style="color: rgb(0, 0, 0);">knowing</span> <video class="intro__doodle intro__doodle--mountain" src="/video/doodle-3.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="color: rgb(0, 0, 0);"></video> <span class="word" style="color: rgb(0, 0, 0);">the</span> <span class="word" style="color: rgb(0, 0, 0);">rules,</span> <span class="word" style="color: rgb(0, 0, 0);">without</span> <span class="word" style="color: rgb(0, 0, 0);">recognizing</span> <span class="word" style="color: rgb(0, 0, 0);">which</span> <span class="word" style="color: rgb(0, 0, 0);">pieces</span> <span class="word" style="color: rgb(0, 0, 0);">truly</span> <span class="word" style="color: rgb(0, 0, 0);">matter,</span> <span class="word" style="color: rgb(0, 0, 0);">and</span> <span class="word" style="color: rgb(0, 0, 0);">believing</span> <span class="word" style="color: rgb(0, 0, 0);">that</span> <span class="word" style="color: rgb(0, 0, 0);">hard</span> <span class="word" style="color: rgb(0, 0, 0);">work</span> <span class="word" style="color: rgb(0, 0, 0);">alone</span> <span class="word" style="color: rgb(0, 0, 0);">will</span> <span class="word" style="color: rgb(0, 0, 0);">be</span> <span class="word" style="color: rgb(0, 0, 0);">enough</span> <span class="word" style="color: rgb(0, 0, 0);">to</span> <span class="word" style="color: rgb(0, 0, 0);">stay</span> <video class="intro__doodle intro__doodle--boat" src="/video/doodle-4.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="color: rgb(0, 0, 0);"></video> <span class="word" style="color: rgb(0, 0, 0);">in</span> <span class="word" style="color: rgb(0, 0, 0);">the</span> <span class="word" style="color: rgb(0, 0, 0);">game.</span></span></p>
+
+    <p class="intro__paragraph"><span class="intro__group"><span class="word" style="color: rgb(0, 0, 0);">But</span> <span class="word" style="color: rgb(0, 0, 0);">money</span> <span class="word" style="color: rgb(0, 0, 0);">has</span> <span class="word" style="color: rgb(0, 0, 0);">its</span> <span class="word" style="color: rgb(0, 0, 0);">own</span> <span class="word" style="color: rgb(0, 0, 0);">logic,</span> <span class="word" style="color: rgb(0, 0, 0);">its</span> <span class="word" style="color: rgb(0, 0, 0);">own</span> <video class="intro__doodle intro__doodle--hat" src="/video/doodle-5.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="color: rgb(0, 0, 0);"></video> <span class="word" style="color: rgb(0, 0, 0);">traps,</span> <span class="word" style="color: rgb(0, 0, 0);">its</span> <span class="word" style="color: rgb(0, 0, 0);">punishments,</span> <span class="word" style="color: rgb(0, 0, 0);">and</span> <span class="word" style="color: rgb(0, 0, 0);">its</span> <span class="word" style="color: rgb(0, 0, 0);">rewards.</span> <span class="word" style="color: rgb(0, 0, 0);">Money</span> <span class="word" style="color: rgb(0, 0, 0);">in</span> <span class="word" style="color: rgb(0, 0, 0);">Check</span> <span class="word" style="color: rgb(0, 0, 0);">is</span> <span class="word" style="color: rgb(0, 0, 0);">the</span> <span class="word" style="color: rgb(0, 0, 0);">story</span> <span class="word" style="color: rgb(0, 0, 0);">of</span> <span class="word" style="color: rgb(0, 0, 0);">a</span> <span class="word" style="color: rgb(0, 0, 0);">game</span> <span class="word" style="color: rgb(0, 0, 0);">learned</span> <span class="word" style="color: rgb(0, 0, 0);">the</span> <span class="word" style="color: rgb(0, 0, 0);">hard</span> <span class="word" style="color: rgb(0, 0, 0);">way,</span> <span class="word" style="color: rgb(0, 0, 0);">and</span> <span class="word" style="color: rgb(0, 0, 0);">an</span> <span class="word" style="color: rgb(0, 0, 0);">invitation</span> <span class="word" style="color: rgb(0, 0, 0);">to</span> <span class="word" style="color: rgb(0, 0, 0);">discover</span> <span class="word" style="color: rgb(0, 0, 0);">that</span> <span class="word" style="color: rgb(0, 0, 0);">true</span> <span class="word" style="color: rgb(0, 0, 0);">financial</span> <video class="intro__doodle intro__doodle--bike" src="/video/doodle-6.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="color: rgb(0, 0, 0);"></video> <span class="word" style="color: rgb(0, 0, 0);">freedom</span> <span class="word" style="color: rgb(0, 0, 0);">is</span> <span class="word" style="color: rgb(0, 0, 0);">not</span> <span class="word" style="color: rgb(0, 0, 0);">about</span> <span class="word" style="color: rgb(0, 0, 0);">having</span> <span class="word" style="color: rgb(0, 0, 0);">more,</span> <span class="word" style="color: rgb(0, 0, 0);">but</span> <span class="word" style="color: rgb(0, 0, 0);">about</span> <span class="word" style="color: rgb(0, 0, 0);">living</span> <span class="word" style="color: rgb(0, 0, 0);">with</span> <span class="word" style="color: rgb(0, 0, 0);">margin</span> <span class="word" style="color: rgb(0, 0, 0);">and</span> <span class="word" style="color: rgb(0, 0, 0);">dignity,</span> <span class="word" style="color: rgb(0, 0, 0);">and</span> <span class="word" style="color: rgb(0, 0, 0);">being</span> <span class="word" style="color: rgb(0, 0, 0);">able</span> <span class="word" style="color: rgb(0, 0, 0);">to</span> <span class="word" style="color: rgb(0, 0, 0);">choose</span> <span class="word" style="color: rgb(0, 0, 0);">the</span> <span class="word" style="color: rgb(0, 0, 0);">life</span> <span class="word" style="color: rgb(0, 0, 0);">you</span> <span class="word" style="color: rgb(0, 0, 0);">truly</span> <span class="word" style="color: rgb(0, 0, 0);">want</span> <span class="word" style="color: rgb(0, 0, 0);">without</span> <span class="word" style="color: rgb(0, 0, 0);">fear.</span></span></p>
+  </div>
+</section>
+
+<!-- book — cover, interior slider, pricing, claim, synopsis, email form -->
+<section id="book" class="section section--book">
+  <p class="book__meta">
+    <span class="book__meta-title">The Book</span>
+    <span class="book__meta-subline">5 Languages. 3 Formats. One Story.</span>
+  </p>
+
+  <!-- slider: ALL images are slides, cover included (client, 8 jul). At rest
+       the track reproduces the design's static geometry — cover at its Figma
+       spot, interior-1 in full, interior-3 peeking 9.8rem — and the arrows
+       move the whole row so every slide can be brought fully into view.
+       The wrapper clips overflow so the track never creates horizontal scroll. -->
+  <div class="book__slider">
+    <div class="book__track" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <img class="book__slide book__slide--cover" src="/img/book-cover-green-EN.webp" alt="Money in Check book cover held in hand" loading="lazy" decoding="async">
+      <img class="book__slide book__slide--1" src="/img/book-1-EN.png" alt="Interior spread of the book, first chapter" loading="lazy" decoding="async">
+      <img class="book__slide book__slide--2" src="/img/book-2-EN.png" alt="Interior spread of the book with a chart" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="book__arrows">
+    <button class="book__arrow book__arrow--prev is-disabled" type="button" aria-label="Previous spread" disabled="">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <button class="book__arrow book__arrow--next" type="button" aria-label="Next spread">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="book__pricing">
+    <span class="book__pricing-header book__pricing-header--label">Formats</span>
+    <span class="book__pricing-header book__pricing-header--price">Price (USD)</span>
+
+    <div class="book__row book__row--1">
+      <span class="book__row-label">Paperback</span>
+      <span class="book__row-price">$15.99</span>
+    </div>
+    <div class="book__row book__row--2">
+      <span class="book__row-label">Hardcover</span>
+      <span class="book__row-price">$22.99</span>
+    </div>
+    <div class="book__row book__row--3">
+      <span class="book__row-label">Kindle Edition</span>
+      <span class="book__row-price">$9.99</span>
+    </div>
+    <div class="book__row book__row--4">
+      <span class="book__row-label">Audiobook</span>
+      <span class="book__row-price">Soon</span>
+    </div>
+
+    <span class="book__sep book__sep--1" aria-hidden="true"></span>
+    <span class="book__sep book__sep--2" aria-hidden="true"></span>
+    <span class="book__sep book__sep--3" aria-hidden="true"></span>
+
+    <button class="book__buy" type="button">
+      <span class="book__buy-label">Buy on Amazon</span>
+    </button>
+  </div>
+
+  <!-- Kindle note lives OUTSIDE the pricing box (client 14 jul: "va fuera de la
+       caja, como en el diseño original"); the box's bottom margin is trimmed. -->
+  <p class="book__kindle-note">(*) Free with a Kindle Unlimited membership</p>
+
+  <!-- This right-hand editorial column must stay in normal flow: translated
+       claims can gain lines, and every following block needs to move with it. -->
+  <div class="book__content">
+    <!-- claim: line breaks are <br> tokens inside book.claim (locale files) -->
+    <h2 class="book__claim">Not a finance textbook.<br>Not just a novel.<br>A story that teaches you how<br>money really works.</h2>
+
+    <!-- synopsis: fixed <p> slots; emphasis ({em.book__em…}) travels with the text -->
+    <div class="book__synopsis">
+      <p><em class="book__em book__em--name">Oliver Harper</em> arrives at Harvard on a scholarship, with an oversized suitcase and the feeling that he is entering a world that was not designed for him. He comes from a family where money was always tight, financial mistakes came at a high price, and hope weighed as heavily as the bills.</p>
+      <p>Having learned to see the world through the logic of a chessboard, <em class="book__em">Oliver soon discovers that money, like chess, has invisible rules: the winner is not the one who appears wealthiest or moves fastest, but the one who understands the position before making the next move.</em></p>
+      <p>Money in Check is a story about wealth, ambition, family, and freedom. It is not a manual, but a game played over the course of a lifetime: the story of a young man who learns, move by move, to stop merely surviving and start building a life of his own.</p>
+    </div>
+
+    <!-- resolved vs hi-res ref: CTA is Regular (400) upright @2.3rem, underlined — no per-word italics
+         (measured: ref text width 325px = Figma box, glyph band 25px; matches 400@23px exactly) -->
+    <h3 class="book__cta">Read and listen to Chapter 1 for free</h3>
+
+    <form class="book__form" action="/api/newsletter.php" method="post">
+      <input type="hidden" name="source" value="Money in Check newsletter">
+      <input class="book__honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <label class="book__form-label" for="book-email">Your email</label>
+      <input class="book__input" id="book-email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-describedby="book-consent book-form-status" required="">
+      <span class="book__progress" aria-hidden="true"></span>
+      <span class="book__email-copy book__email-copy--base" aria-hidden="true"></span>
+      <span class="book__email-copy book__email-copy--filled" aria-hidden="true"></span>
+      <button class="book__send" type="submit" data-sending="Sending…" data-thanks="You’ll hear from us soon. Thanks!" data-error="Try again">
+        <span class="book__send-label">Send</span>
+      </button>
+      <span class="book__spinner book__spinner--base" aria-hidden="true"></span>
+      <span class="book__spinner-reveal" aria-hidden="true">
+        <span class="book__spinner book__spinner--filled"></span>
+      </span>
+      <span class="book__status" id="book-form-status" role="status" aria-live="polite"></span>
+    </form>
+    <p class="book__consent" id="book-consent">(*) By subscribing, you agree to receive occasional updates about the book.</p>
+  </div>
+</section>
+
+<!-- author — About the Author section (Figma slice 5497–7255) -->
+<section id="author" class="section section--author" aria-labelledby="author-heading" style="height: 1203.14px;">
+  <img class="author__photo" src="/img/Oscar-photo.webp" alt="Portrait of Óscar Pérez" loading="lazy" decoding="async">
+  <h2 id="author-heading" class="author__heading">The Author</h2>
+  <p class="author__origin">VLC, SPAIN. 1973</p>
+
+  <!-- Bio copy lives in the locale files (author.bio). Emphasis is <em>…</em>
+       and the Figma line wraps are <br> tokens — both travel with the text
+       (the EN draft keeps the exact reference wraps; ES reflows naturally).
+
+       Bio + signature cluster share ONE flow column (the Figma text box:
+       X 343, W 1044, top 5726) so the signature hangs off the END of the
+       bio instead of a fixed Y. The Figma draft ran 17 lines; every shipped
+       locale is shorter (EN/ES 12, FR/DE 14, HI 10), and with a pinned Y
+       those missing lines opened a hole above the signature. -->
+  <div class="author__col">
+    <p class="author__bio"><em>Óscar Pérez</em> has spent years moving between boardrooms, stages, and airports around the world as an <em>entrepreneur and technology CEO</em>. He has organized international conferences in cities including New York, Los Angeles, San Francisco, Tokyo, Toronto, Amsterdam, London, Berlin, and Paris, and worked with companies such as <em>Google, Microsoft, and Adobe</em>.<br><br>Along the way, he gained something far more valuable than prestige or connections: <em>a firsthand understanding of how those who truly grasp the rules of money, success, and personal freedom think and make decisions</em>, and of what separates lasting wealth from its mere appearance.</p>
+
+    <img class="author__signature" src="/img/signature.webp" alt="Óscar Pérez's signature" loading="lazy" decoding="async">
+    <p class="author__name">ÓSCAR PÉREZ</p>
+    <p class="author__role">Founder &amp; Former CEO of Awwwards</p>
+  </div>
+
+  <!-- Polaroids: ghosted (grayscale + low opacity) per reference, except the
+       marquee photo which is full color in the ref. Rotations are subtle.
+       WAVE 3: wrapped in .author__polaroids (display:contents on desktop —
+       layout-neutral; becomes a scroll-snap strip ≤1080px). tabindex makes
+       each figure focusable so the wave-2 :focus-within color swap doubles
+       as the touch/tap + keyboard equivalent of the hover. -->
+  <div class="author__polaroids">
+  <figure class="author__polaroid author__polaroid--1" tabindex="0">
+    <img src="/img/author-images-1.webp" alt="Awwwards trophy" loading="lazy" decoding="async">
+    <figcaption class="author__caption">Awwwards Founder<span class="author__caption-date">2006-2025</span></figcaption>
+  </figure>
+
+  <figure class="author__polaroid author__polaroid--2" tabindex="0">
+    <img src="/img/author-images-2.webp" alt="United Artists theatre marquee announcing the Awwwards Digital Thinkers Conference in Los Angeles" loading="lazy" decoding="async">
+    <figcaption class="author__caption">Digital Thinkers Conference.<span class="author__caption-date">2006-2025</span></figcaption>
+  </figure>
+
+  <figure class="author__polaroid author__polaroid--3" tabindex="0">
+    <img src="/img/author-images-3.webp" alt="Case Studies book editions on a table" loading="lazy" decoding="async">
+    <figcaption class="author__caption">Case Studies / Digital Design<span class="author__caption-date">2013</span></figcaption>
+  </figure>
+
+  <figure class="author__polaroid author__polaroid--4" tabindex="0">
+    <img src="/img/author-images-4.webp" alt="Open design magazines spread on a table" loading="lazy" decoding="async">
+    <figcaption class="author__caption">Brain Food Book<span class="author__caption-date">2015</span></figcaption>
+  </figure>
+
+  <figure class="author__polaroid author__polaroid--5" tabindex="0">
+    <img src="/img/author-images-5.webp" alt="Hot Right Now book cover" loading="lazy" decoding="async">
+    <figcaption class="author__caption">Hot Right Now, Coauthor.<span class="author__caption-date">2017-2020</span></figcaption>
+  </figure>
+
+  <figure class="author__polaroid author__polaroid--6" tabindex="0">
+    <img src="/img/author-images-6.webp" alt="Speaker on stage at an Awwwards conference" loading="lazy" decoding="async">
+    <figcaption class="author__caption">Awwwards Conference.<span class="author__caption-date">2006-2025</span></figcaption>
+  </figure>
+  </div>
+</section>
+
+<!-- claim: two giant serif statement lines (Figma 7255–8210) -->
+<section id="claim" class="section section--claim" aria-labelledby="claim-title" style="height: 95.5rem;">
+  <h2 id="claim-title" class="claim__line claim__line--a is-reveal"><span class="word" style="color: rgb(0, 0, 0);">Chess,</span> <span class="word" style="color: rgb(0, 0, 0);">life,</span> <span class="word" style="color: rgb(0, 0, 0);">and</span> <span class="word" style="color: rgb(0, 0, 0);">finance</span> <span class="word" style="color: rgb(0, 0, 0);">share</span> <span class="word" style="color: rgb(0, 0, 0);">one</span> <span class="word" style="color: rgb(0, 0, 0);">truth:</span></h2>
+  <!-- Line B: outlined glyphs in the ref (scroll reveal fills them later).
+       claim.lineB is a <span class="word">…</span> block → each word wrapped in .word
+       for the animation wave. -->
+  <p class="claim__line claim__line--b is-reveal" style="top: 36.9rem;"><span class="word" style="color: rgb(0, 0, 0);">everything</span> <span class="word" style="color: rgb(0, 0, 0);">changes</span> <span class="word" style="color: rgb(0, 0, 0);">when</span> <span class="word" style="color: rgb(0, 0, 0);">you</span> <span class="word" style="color: rgb(0, 0, 0);">understand</span> <span class="word" style="color: rgb(0, 0, 0);">the</span> <span class="word" style="color: rgb(0, 0, 0);">rules.</span></p>
+</section>
+
+<!-- strip: video band of hand-drawn queue, blends into page bg -->
+<section id="strip" class="section section--strip" aria-hidden="true">
+  <video class="strip__video" src="/video/footer.mp4" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-hidden="true"></video>
+</section>
+
+<!-- footer: nav column, copyright, credit, follow us (Figma 8630–8943) -->
+<section id="footer" class="section section--footer" role="contentinfo" aria-label="Site footer">
+  <p class="footer__brand">Money in Check.</p>
+
+  <nav class="footer__nav" aria-label="Footer">
+    <ul class="footer__nav-list">
+      <li><a class="footer__link" href="#book">The Book</a></li>
+      <li><a class="footer__link" href="#author">About the Author</a></li>
+      <li><a class="footer__link" href="#book">Buy Now</a></li>
+      <!-- "say hello" is hand-lettered script in the design — inline SVG tracing.
+           TODO: client asset (hand-lettering artwork) -->
+      <li>
+        <a class="footer__hello" href="mailto:hi@moneyincheck.org" aria-label="Say Hello">
+          <svg class="footer__hello-script" viewBox="0 0 78 36" fill="none" aria-hidden="true">
+            <!-- say -->
+            <path d="M7 14.4C5.2 12.6 2.2 13.4 2 15.6C1.9 17.4 4.4 18 5.6 19.6C6.7 21.1 5.3 23.3 3 22.8C2.1 22.6 1.5 22 1.2 21.3M15.2 15.4C12.6 13.6 9.6 15.2 9.3 18.4C9 21.4 11.6 23.4 13.7 21.6C15 20.4 15.4 17.8 15.4 15.2C15.3 18.3 15.5 21.5 16.7 23.1C17.4 24 18.4 23.8 19 23M20.2 15.4C19.5 18 19.3 20.6 20.1 22.4C20.8 23.9 22.7 23.7 23.7 22C24.6 20.5 25.1 17.6 25.3 15.2C25.1 19 24.9 24.4 23.9 28.6C23.3 31.4 21.5 33.6 19.7 32.6C18.1 31.7 18.9 28.8 21.1 26.8C23.1 25 25.7 23.8 27.7 23.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- hello -->
+            <path d="M39.6 4.6C38.2 9.8 37 17 36.2 23.6C36.9 19.8 38.1 16.4 39.9 15.4C41.5 14.6 42.5 15.8 42.3 18C42.1 20 41.7 22 41.6 23.7M44.7 20.4C46.5 19.8 48.5 18.6 48.5 17C48.5 15.5 46.5 15.2 45.5 16.6C44.4 18.2 44.1 20.8 45 22.4C45.9 23.9 47.9 23.7 49.3 22.6M52.5 22.9C53.3 16.4 54.5 8.8 55.9 4.6C56.5 2.9 57.5 3.4 57.3 5C56.9 9.4 55.5 17 54.5 23.3C54.3 24.6 55.5 24.4 56.3 23.6M58.3 22.9C59.1 16.4 60.3 8.8 61.7 4.6C62.3 2.9 63.3 3.4 63.1 5C62.7 9.4 61.3 17 60.3 23.3C60.1 24.6 61.3 24.4 62.1 23.6M66.9 15.6C64.7 15.4 63.5 17.6 63.9 19.9C64.3 22.3 66.5 23.7 68.3 22.5C70.1 21.3 70.3 18.3 68.9 16.5C68.3 15.7 67.5 15.4 66.9 15.6C68.5 15.9 70.3 16.4 71.6 16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Waving-hand doodle right after "say hello" — Figma 124,8802 33×28 -->
+  <!-- TODO: client asset (hand-drawn doodle) — inline SVG approximation of the ref -->
+  <svg class="footer__mark" viewBox="0 0 33 28" fill="none" aria-hidden="true">
+    <!-- fingers + palm outline -->
+    <path d="M11.5 26C9.5 23.5 7 20 5.2 15.8C4.3 13.6 3.6 10.8 4.4 9.6C5.2 8.4 6.8 8.9 7.4 10.6C8.1 12.7 8.5 14.8 9.2 16.6C9.1 13.4 9.2 9.2 10.2 6C10.7 4.3 12.6 4.2 13.1 6C13.8 8.6 13.7 12 13.9 15C14.6 12 15.6 8.2 17.2 5.6C18.2 4 20 4.4 20 6.2C20 9 19 12.4 18.4 15.4C19.8 13.2 21.6 10.8 23.6 9.4C25.2 8.3 26.6 9.5 25.8 11.3C24.4 14.5 22.2 17.4 21.2 20.4C20.4 22.9 18.5 25.4 15.5 25.9C14 26.1 12.6 26.3 11.5 26Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+    <!-- inner palm dashes -->
+    <path d="M10.5 20.5C10.9 22 10.7 23.4 10 24.6M14 21C14.2 22.3 14 23.5 13.5 24.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+    <!-- wave motion strokes -->
+    <path d="M27.5 7C29 5.6 29.8 3.8 29.8 2M30.4 9.2C32 7.6 32.7 5.4 32.7 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+  </svg>
+
+  <p class="footer__copyright">© 2026 Óscar Pérez. All rights reserved.</p>
+
+  <p class="footer__credit">
+    <span class="footer__credit-pre">Site developed by</span>
+    <a class="footer__credit-name" href="https://cloudstudio.es" target="_blank" rel="noopener">
+      cloudstudio
+      <!-- hand-drawn subline — real client asset (320×30) -->
+      <img class="footer__squiggle" src="/img/subline.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </a>
+  </p>
+
+  <div class="footer__follow">
+    <p class="footer__follow-title">Follow the author</p>
+    <ul class="footer__social">
+      <li><a class="footer__link" href="https://www.linkedin.com/in/oscartv/" target="_blank" rel="noopener">Linkedin</a></li>
+      <li><a class="footer__link" href="https://www.instagram.com/oscartv/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a class="footer__link" href="https://x.com/oscartv/" target="_blank" rel="noopener">Twitter</a></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+
+<!-- lightbox — purchase modal (client mockup, 30 oct 2026).
+     Language tabs on top; below, the selected edition's cover, title and
+     synopsis, and three options: physical (Amazon), ebook (Payhip) and
+     audiobook + ebook (coming soon). Tabs and edition content are filled by
+     anim/lightbox.js from js/data/editions.js; the UI copy below follows the
+     page locale. -->
+<div id="lightbox" class="lightbox" hidden="">
+  <div class="lightbox__backdrop"></div>
+  <div class="lightbox__card" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button class="lightbox__close" type="button" aria-label="Close">
+      <img src="/img/lightbox/close-x.svg" width="21" height="21" alt="">
+    </button>
+
+    <div class="lightbox__scroll" data-lenis-prevent="">
+      <!-- handwritten chess moves on the card's graph paper, like the page
+           background (Ruy López opening, as in data/coordinates.js) -->
+      <span class="lightbox__coord lightbox__coord--1" aria-hidden="true">e4</span>
+      <span class="lightbox__coord lightbox__coord--2" aria-hidden="true">e5</span>
+      <span class="lightbox__coord lightbox__coord--3" aria-hidden="true">Nf3</span>
+      <span class="lightbox__coord lightbox__coord--4" aria-hidden="true">Nc6</span>
+
+      <p class="lightbox__eyebrow" id="lightbox-langs">Select your language</p>
+      <div class="lightbox__tabs" role="tablist" aria-labelledby="lightbox-langs"><button type="button" class="lightbox__tab is-active" id="lightbox-tab-en" lang="en" data-edition="en" role="tab" aria-controls="lightbox-edition" aria-selected="true" tabindex="0"><img class="lightbox__flag" src="/img/lightbox/flag-us.svg" width="28" height="20" alt=""><span class="lightbox__tab-label">English</span></button><button type="button" class="lightbox__tab" id="lightbox-tab-es" lang="es" data-edition="es" role="tab" aria-controls="lightbox-edition" aria-selected="false" tabindex="-1"><img class="lightbox__flag" src="/img/lightbox/flag-es.svg" width="28" height="20" alt=""><span class="lightbox__tab-label">Español</span></button><button type="button" class="lightbox__tab" id="lightbox-tab-de" lang="de" data-edition="de" role="tab" aria-controls="lightbox-edition" aria-selected="false" tabindex="-1"><img class="lightbox__flag" src="/img/lightbox/flag-de.svg" width="28" height="20" alt=""><span class="lightbox__tab-label">Deutsch</span></button><button type="button" class="lightbox__tab" id="lightbox-tab-fr" lang="fr" data-edition="fr" role="tab" aria-controls="lightbox-edition" aria-selected="false" tabindex="-1"><img class="lightbox__flag" src="/img/lightbox/flag-fr.svg" width="28" height="20" alt=""><span class="lightbox__tab-label">Français</span></button><button type="button" class="lightbox__tab" id="lightbox-tab-it" lang="it" data-edition="it" role="tab" aria-controls="lightbox-edition" aria-selected="false" tabindex="-1"><img class="lightbox__flag" src="/img/lightbox/flag-it.svg" width="28" height="20" alt=""><span class="lightbox__tab-label">Italiano</span></button><button type="button" class="lightbox__tab" id="lightbox-tab-pt" lang="pt" data-edition="pt" role="tab" aria-controls="lightbox-edition" aria-selected="false" tabindex="-1"><img class="lightbox__flag" src="/img/lightbox/flag-pt.svg" width="28" height="20" alt=""><span class="lightbox__tab-label">Português</span></button><button type="button" class="lightbox__tab" id="lightbox-tab-hi" lang="hi" data-edition="hi" role="tab" aria-controls="lightbox-edition" aria-selected="false" tabindex="-1"><img class="lightbox__flag" src="/img/lightbox/flag-in.svg" width="28" height="20" alt=""><span class="lightbox__tab-label">हिंदी</span></button></div>
+
+      <div class="lightbox__edition" id="lightbox-edition" role="tabpanel" aria-labelledby="lightbox-tab-en">
+        <div class="lightbox__cover">
+          <img class="lightbox__cover-img" width="1218" height="1218" alt="" loading="lazy" decoding="async" src="/img/book-cover-green-EN.webp">
+        </div>
+
+        <!-- bottom-left corner: the hero's smoker doodle + two more moves.
+             No autoplay: main.js's video gate plays it while the modal is
+             open and pauses it when hidden. -->
+        <div class="lightbox__corner" aria-hidden="true">
+          <video class="lightbox__smoker" src="/video/doodle-1.mp4" width="130" height="182" muted="" loop="" playsinline="" preload="auto"></video>
+          <span class="lightbox__coord lightbox__coord--5">Bb5</span>
+          <span class="lightbox__coord lightbox__coord--6">Nf6</span>
+        </div>
+
+        <div class="lightbox__info">
+          <h2 class="lightbox__title" id="lightbox-title" lang="en">
+            <span class="lightbox__title-main">Money in Check</span>
+            <span class="lightbox__title-sub">The Invisible Rules of Wealth</span>
+          </h2>
+          <div class="lightbox__synopsis" lang="en"><p><em class="book__em book__em--name">Oliver Harper</em> arrives at Harvard on a scholarship, with an oversized suitcase and the feeling that he is entering a world that was not designed for him. He comes from a family where money was always tight, financial mistakes came at a high price, and hope weighed as heavily as the bills.</p><p>Having learned to see the world through the logic of a chessboard, <em class="book__em">Oliver soon discovers that money, like chess, has invisible rules: the winner is not the one who appears wealthiest or moves fastest, but the one who understands the position before making the next move.</em></p><p>Money in Check is a story about wealth, ambition, family, and freedom. It is not a manual, but a game played over the course of a lifetime: the story of a young man who learns, move by move, to stop merely surviving and start building a life of his own.</p></div>
+
+          <ul class="lightbox__options">
+            <li>
+              <a class="lightbox__option lightbox__option--print" href="https://www.amazon.com/dp/B0H9ZSPHP8" target="_blank" rel="noopener" hreflang="en">
+                <span class="lightbox__option-name">Physical Edition</span>
+                <span class="lightbox__option-price">$15.99</span>
+                <span class="lightbox__option-note">Available on Amazon. Worldwide Shipping.</span>
+              </a>
+            </li>
+            <li>
+              <a class="lightbox__option lightbox__option--ebook" href="https://payhip.com/b/8qGC7" target="_blank" rel="noopener" hreflang="en">
+                <span class="lightbox__option-name">Ebook (PDF + EPUB)</span>
+                <span class="lightbox__option-price">$3.99</span>
+                <span class="lightbox__option-bar">Instant download.</span>
+              </a>
+            </li>
+            <li>
+              <div class="lightbox__option lightbox__option--audio is-soon" aria-disabled="true">
+                <span class="lightbox__option-name">Audiobook +<br>Ebook (PDF + EPUB)</span>
+                <span class="lightbox__option-price">$15</span>
+                <span class="lightbox__option-bar">Coming soon.</span>
+              </div>
+            </li>
+          </ul>
+
+          <p class="lightbox__distrib">
+            Interested in distributing the book?
+            <a class="lightbox__contact" href="mailto:hi@moneyincheck.org">Get in touch with us here.</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- language — full-screen language overlay (opens from the header "En ▾" pill) -->
+<div id="language" class="language" data-lenis-prevent="" hidden="" role="dialog" aria-modal="true" aria-labelledby="language-kicker">
+  <div class="language__canvas">
+    <!-- decorative rotated bill, left of the list -->
+    <img class="language__bill" src="/img/bill-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+    <p id="language-kicker" class="language__kicker">Select your language</p>
+
+    <!-- All five published language paths are functional locale links. -->
+    <ul class="language__list">
+      <li class="language__row">
+        <a class="language__item language__item--active" href="/" lang="en" data-lang="en">English</a>
+      </li>
+      <li class="language__row">
+        <a class="language__item language__item--ghost" href="/es/" lang="es" data-lang="es">Spanish</a>
+      </li>
+      <li class="language__row">
+        <a class="language__item language__item--ghost" href="/fr/" lang="fr" data-lang="fr">France</a>
+      </li>
+      <li class="language__row">
+        <a class="language__item language__item--ghost" href="/de/" lang="de" data-lang="de">Deutsch</a>
+      </li>
+      <li class="language__row">
+        <a class="language__item language__item--ghost" href="/hi/" lang="hi" data-lang="hi">हिन्दी</a>
+      </li>
+    </ul>
+
+    <p class="language__credit">
+      <span class="language__credit-pre">Site developed by</span>
+      <a class="language__credit-name" href="https://cloudstudio.es" target="_blank" rel="noopener">
+        cloudstudio
+        <!-- hand-drawn subline — real client asset (320×30) -->
+        <img class="language__squiggle" src="/img/subline.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </a>
+    </p>
+  </div>
+</div>
+<div class="book-zoom" hidden="" role="dialog" aria-modal="true" aria-label="Enlarged book page"><img class="book-zoom__img" alt=""></div><div class="doodle-grid" aria-hidden="true" style="clip-path: path(&quot;M 325.8 547.5 h 89.3 v 125 h -89.3 Z&quot;);"></div></body></html>

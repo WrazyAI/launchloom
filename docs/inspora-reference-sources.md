@@ -22,7 +22,11 @@ not evidence of visual quality and not approved model input.
 Two records, `money-in-check` and `greptile`, were promoted on 2026-12-02 into
 archive-only dossiers after the owner extended the requester attestation and
 approved R2 capture publication. Their PNGs are published to the reference
-asset manifest. Both dossiers remain excluded from generation.
+asset manifest. The owner separately approved source extraction for these two
+sites, so both now retain scrubbed source HTML/CSS under `template/source`,
+with extraction and rights records alongside their attestation. Neither source
+nor captures may be transferred into client sites, and both dossiers remain
+excluded from generation.
 
 ## Rights and use limits
 
