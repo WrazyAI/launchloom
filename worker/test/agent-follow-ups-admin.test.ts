@@ -1,3 +1,4 @@
+import { env as bindings } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { agentFollowUpsAdmin } from "../src/agent-follow-ups/http";
 
@@ -129,9 +130,12 @@ function modelEnv() {
           readAgentThread: async () => thread,
           agentRunEvidence: async () => thread.latestEvidence,
           reserveAgentCommand: async (_repo: string, id: string) => {
-            if (commands.has(id)) return { duplicate: true };
+            if (commands.has(id)) return { duplicate: true, outcome: "answered" };
             commands.add(id);
-            return { duplicate: false };
+            return { duplicate: false, reservedAt: 1 };
+          },
+          releaseAgentCommand: async (_repo: string, id: string) => {
+            commands.delete(id);
           },
           appendAgentExchange: async (input: {
             adminText: string;
@@ -156,6 +160,168 @@ function modelEnv() {
 }
 
 describe("agent follow-up POST", () => {
+  it("streams only answer text before saving the completed exchange", async () => {
+    const { env: modelTestEnv, thread } = modelEnv();
+    const encoder = new TextEncoder();
+    const body = new TransformStream<Uint8Array, Uint8Array>();
+    const writer = body.writable.getWriter();
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      const input = await request.json() as { stream?: boolean };
+      if (!input.stream) return HttpResponse.json({ status: "failed" });
+      return new HttpResponse(body.readable, {
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    }));
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        headers: { Accept: "application/x-ndjson" },
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000003",
+          text: "Was mobile checked?",
+          mode: "question",
+        }),
+      }),
+      modelTestEnv,
+      { role: "admin" },
+      path,
+    );
+    expect(response?.headers.get("content-type")).toContain("application/x-ndjson");
+    const reader = response!.body!.getReader();
+    const decoder = new TextDecoder();
+    const send = (event: object) => writer.write(
+      encoder.encode(`data: ${JSON.stringify(event)}\r\n\r\n`),
+    );
+    const initial = await reader.read();
+    expect(decoder.decode(initial.value)).toContain('"type":"started"');
+    await send({ type: "response.reasoning_text.delta", delta: "PRIVATE" });
+    await send({ type: "response.output_text.delta", delta: '{"suggestions":[{"answer":"NESTED"}],"answer":"Desktop only.\\u26' });
+    expect(decoder.decode((await reader.read()).value)).toContain('"text":"Desktop only."');
+    expect(thread.messages).toHaveLength(0);
+    await send({ type: "response.output_text.delta", delta: '03"}' });
+    const remaining = decoder.decode((await reader.read()).value);
+    expect(remaining).toContain("☃");
+    expect(remaining).not.toContain("suggestions");
+    const encoded = JSON.stringify({ answer: "Desktop only.☃", suggestions: [] });
+    await send({
+      type: "response.completed",
+      response: {
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: encoded }] }],
+      },
+    });
+    await writer.close();
+    const final = await reader.read();
+    expect(decoder.decode(final.value)).toContain('"type":"complete"');
+    expect(thread.messages.at(-1)?.text).toBe("Desktop only.☃");
+  });
+
+  it("does not save a partial answer when the provider stream stops", async () => {
+    const { env: modelTestEnv, thread } = modelEnv();
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      new HttpResponse(
+        `data: ${JSON.stringify({ type: "response.output_text.delta", delta: '{"answer":"Unfinished' })}\n\n`,
+        { headers: { "Content-Type": "text/event-stream" } },
+      ),
+    ));
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        headers: { Accept: "application/x-ndjson" },
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000004",
+          text: "What happened?",
+          mode: "question",
+        }),
+      }),
+      modelTestEnv,
+      { role: "admin" },
+      path,
+    );
+    const text = new TextDecoder().decode(await response!.arrayBuffer());
+    const events = text.trim().split("\n").map((line) => JSON.parse(line));
+    expect(events).toEqual([
+      { type: "started" },
+      { type: "delta", text: "Unfinished" },
+      { type: "error" },
+    ]);
+    expect(thread.messages).toEqual([]);
+  });
+
+  it("keeps an already saved command reserved after losing the completion response", async () => {
+    const coordinator = bindings.REVISION_COORDINATOR.getByName("wrazyai/retry-agent");
+    const repo = "WrazyAI/retry-agent";
+    const requestId = "00000000-0000-4000-8000-000000000005";
+    const reservation = await coordinator.reserveAgentCommand(repo, requestId);
+    if (reservation.duplicate) throw new Error("Expected a new reservation.");
+    await coordinator.appendAgentExchange({
+      repo,
+      attemptId: "attempt-a",
+      adminText: "What happened?",
+      agentText: "Only desktop was recorded.",
+      intent: "question",
+      suggestions: [],
+      command: { requestId, reservedAt: reservation.reservedAt },
+    });
+    await coordinator.releaseAgentCommand(repo, requestId, reservation.reservedAt);
+    expect(await coordinator.reserveAgentCommand(repo, requestId)).toMatchObject({
+      duplicate: true,
+      outcome: "answered",
+    });
+    expect((await coordinator.readAgentThread(repo)).messages).toHaveLength(2);
+  }, 15_000);
+
+  it("releases a cancelled stream so the same command can be retried", async () => {
+    const { env: modelTestEnv, thread } = modelEnv();
+    const provider = new TransformStream<Uint8Array, Uint8Array>();
+    const writer = provider.writable.getWriter();
+    const jobs: Promise<unknown>[] = [];
+    let calls = 0;
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () => {
+      if (++calls === 1)
+        return new HttpResponse(provider.readable, {
+          headers: { "Content-Type": "text/event-stream" },
+        });
+      return HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{
+          type: "output_text",
+          text: JSON.stringify({ answer: "Only desktop was recorded.", suggestions: [] }),
+        }] }],
+      });
+    }));
+    const post = () => agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        headers: { Accept: "application/x-ndjson" },
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000006",
+          text: "Was mobile checked?",
+          mode: "question",
+        }),
+      }),
+      modelTestEnv,
+      { role: "admin" },
+      path,
+      { waitUntil: (job) => { jobs.push(job); } },
+    );
+    const response = await post();
+    const reader = response!.body!.getReader();
+    await reader.read();
+    const delta = JSON.stringify({ type: "response.output_text.delta", delta: '{"answer":"Only' });
+    await writer.write(new TextEncoder().encode(`data: ${delta}\n\n`));
+    await reader.read();
+    await reader.cancel();
+    await writer.close().catch(() => {});
+    expect(jobs).toHaveLength(1);
+    await jobs[0];
+    expect(thread.messages).toHaveLength(0);
+    const retry = await post();
+    expect(retry?.status).toBe(200);
+    await retry!.arrayBuffer();
+    expect(thread.messages.at(-1)?.text).toBe("Only desktop was recorded.");
+  }, 15_000);
+
   it("stores validated cards once and returns a fallback on classifier failure", async () => {
     const { env: modelTestEnv, thread } = modelEnv();
     network.use(

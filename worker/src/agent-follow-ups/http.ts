@@ -1,9 +1,13 @@
-import type {
-  AgentRunEvidence,
-  AgentSuggestion,
-  AgentSuggestionInput,
-  AgentThreadPage,
-  PreviewDelivery,
+import {
+  AGENT_FOLLOW_UP_STREAM,
+  type AgentCommandReservation,
+  type AgentExchangeInput,
+  type AgentFollowUpEvent,
+  type AgentFollowUpResponse,
+  type AgentRunEvidence,
+  type AgentSuggestion,
+  type AgentThreadPage,
+  type PreviewDelivery,
 } from "../../../src/lib/agent-follow-ups";
 import { buildRevisionBrief } from "./brief";
 import { classifyFollowUp } from "./classify";
@@ -34,6 +38,48 @@ function json(value: unknown, status = 200): Response {
   return new Response(JSON.stringify(value), {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+function streamFollowUp(
+  run: (
+    onText: (text: string) => void,
+    signal: AbortSignal,
+  ) => Promise<AgentFollowUpResponse>,
+  requestSignal: AbortSignal,
+  context?: Pick<ExecutionContext, "waitUntil">,
+) {
+  const abort = new AbortController();
+  const signal = AbortSignal.any([requestSignal, abort.signal]);
+  const encoder = new TextEncoder();
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      const send = (event: AgentFollowUpEvent) => {
+        if (!signal.aborted)
+          controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
+      };
+      send({ type: "started" });
+      const work = run((text) => send({ type: "delta", text }), signal)
+        .then(
+          (result) => send({ type: "complete", result }),
+          () => send({ type: "error" }),
+        )
+        .finally(() => {
+          if (!abort.signal.aborted) controller.close();
+        });
+      // Preserve reservation cleanup if the client disconnects mid-answer.
+      context?.waitUntil(work);
+      return work;
+    },
+    cancel() {
+      abort.abort();
+    },
+  });
+  return new Response(body, {
+    headers: {
+      "Content-Type": `${AGENT_FOLLOW_UP_STREAM}; charset=utf-8`,
+      "Cache-Control": "no-store, no-transform",
+    },
   });
 }
 
@@ -280,15 +326,15 @@ type AdminFollowUpEnv = {
       reserveAgentCommand(
         repo: string,
         requestId: string,
-      ): Promise<{ duplicate: boolean }>;
-      appendAgentExchange(input: {
-        repo: string;
-        attemptId: string;
-        adminText: string;
-        agentText: string;
-        intent: "question" | "improvement" | "mixed" | "unsupported";
-        suggestions: AgentSuggestionInput[];
-      }): Promise<{ message: { id: string } }>;
+      ): Promise<AgentCommandReservation>;
+      releaseAgentCommand(
+        repo: string,
+        requestId: string,
+        reservedAt: number,
+      ): Promise<void>;
+      appendAgentExchange(
+        input: AgentExchangeInput,
+      ): Promise<{ message: { id: string } }>;
       enqueueAgentFollowUp(input: {
         requestId: string;
         repo: string;
@@ -473,6 +519,7 @@ export async function agentFollowUpsAdmin(
   env: AdminFollowUpEnv,
   principal: { role?: string } | null | undefined,
   pathname: string,
+  context?: Pick<ExecutionContext, "waitUntil">,
 ): Promise<Response | null> {
   const suffix = pathname.startsWith(ADMIN_PREFIX)
     ? pathname.slice(ADMIN_PREFIX.length)
@@ -543,7 +590,8 @@ export async function agentFollowUpsAdmin(
       ),
     });
   }
-  if (!env.OPENCODE_GO_API_KEY)
+  const apiKey = env.OPENCODE_GO_API_KEY;
+  if (!apiKey)
     return json(
       { error: { code: "unavailable", message: "The follow-up agent is unavailable." } },
       503,
@@ -557,6 +605,7 @@ export async function agentFollowUpsAdmin(
   const requestId = String(body.requestId || "");
   const text = String(body.text || "").trim().slice(0, 2_000);
   const mode = String(body.mode || "auto");
+  const wantsStream = request.headers.get("Accept") === AGENT_FOLLOW_UP_STREAM;
   if (
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u.test(requestId) ||
     !text ||
@@ -570,28 +619,53 @@ export async function agentFollowUpsAdmin(
     siteRepository,
     requestId,
   );
+  const readThread = async () =>
+    projectAgentThread(
+      await coordinator.readAgentThread(siteRepository),
+      attempt,
+      coordinator,
+      siteRepository,
+    );
   if (reservation.duplicate) {
-    const thread = await coordinator.readAgentThread(siteRepository);
-    return json({
-      thread: await projectAgentThread(
-        thread,
-        attempt,
-        coordinator,
-        siteRepository,
-      ),
-    });
+    if (!reservation.outcome) {
+      return json(
+        {
+          error: {
+            code: "reply_pending",
+            message: "The original reply is still finishing. Try again shortly.",
+          },
+        },
+        409,
+      );
+    }
+    if (reservation.outcome === "choose_mode")
+      return json({ ok: true, fallback: "choose_mode" });
+    if (reservation.outcome === "legacy" && wantsStream)
+      return json({
+        error: { code: "historical_reply", message: "Check the conversation for the original reply before sending again." },
+      }, 409);
+    return json({ ok: true, thread: await readThread() });
   }
-  const current = await coordinator.readAgentThread(siteRepository);
-  const selectedEvidence = await coordinator.agentRunEvidence(
-    siteRepository,
-    attemptId,
-  );
-  current.latestEvidence = selectedEvidence;
+  const command = { requestId, reservedAt: reservation.reservedAt };
+  const release = () =>
+    coordinator.releaseAgentCommand(siteRepository, requestId, command.reservedAt);
+  let current: AgentThreadPage;
+  let selectedEvidence: AgentRunEvidence | null;
+  try {
+    [current, selectedEvidence] = await Promise.all([
+      coordinator.readAgentThread(siteRepository),
+      coordinator.agentRunEvidence(siteRepository, attemptId),
+    ]);
+  } catch (error) {
+    await release();
+    throw error;
+  }
   if (
     mode === "improvement" &&
     String(body.baseDeploymentId || "") !==
       String(current.latestPreview?.deploymentId || "")
-  )
+  ) {
+    await release();
     return json(
       {
         error: {
@@ -601,77 +675,94 @@ export async function agentFollowUpsAdmin(
       },
       409,
     );
+  }
   const history = current.messages
     .slice(-12)
     .map((message) => `${message.role}: ${message.text}`)
     .join("\n");
-  let intent: "question" | "improvement" | "mixed" | "unsupported" =
-    mode === "improvement" ? "improvement" : "question";
-  if (mode === "auto") {
-    try {
-      const classified = await classifyFollowUp({
-        apiKey: env.OPENCODE_GO_API_KEY,
-        text,
-        evidence: current.latestEvidence,
-        signal: AbortSignal.timeout(20_000),
-      });
-      intent = classified.intent;
-    } catch {
-      await coordinator.appendAgentExchange({
-        repo: siteRepository,
-        attemptId,
-        adminText: text,
-        agentText: "Please choose Ask about this run or Request an improvement.",
-        intent: "unsupported",
-        suggestions: [],
-      });
-      return json({ ok: true, fallback: "choose_mode" });
+  const run = async (
+    onText?: (text: string) => void,
+    signal?: AbortSignal,
+  ): Promise<AgentFollowUpResponse> => {
+    const timeout = (ms: number) => {
+      const deadline = AbortSignal.timeout(ms);
+      return signal ? AbortSignal.any([signal, deadline]) : deadline;
+    };
+    let intent: "question" | "improvement" | "mixed" | "unsupported" =
+      mode === "improvement" ? "improvement" : "question";
+    if (mode === "auto") {
+      try {
+        const classified = await classifyFollowUp({
+          apiKey,
+          text,
+          evidence: selectedEvidence,
+          signal: timeout(20_000),
+        });
+        intent = classified.intent;
+      } catch {
+        signal?.throwIfAborted();
+        await coordinator.appendAgentExchange({
+          repo: siteRepository,
+          attemptId,
+          adminText: text,
+          agentText: "Please choose Ask about this run or Request an improvement.",
+          intent: "unsupported",
+          suggestions: [],
+          command: { ...command, chooseMode: true },
+        });
+        return { ok: true, fallback: "choose_mode" };
+      }
     }
-  }
-  let answer: string;
-  let rawSuggestions: Awaited<ReturnType<typeof answerFollowUp>>["suggestions"];
-  try {
-    const result = await answerFollowUp({
-      apiKey: env.OPENCODE_GO_API_KEY,
-      text,
-      intent,
-      evidence: current.latestEvidence,
-      history,
-      signal: AbortSignal.timeout(45_000),
-    });
-    answer = result.answer;
-    rawSuggestions = result.suggestions;
-  } catch {
-    answer = "The agent could not answer this request. Retry in a moment.";
-    rawSuggestions = [];
-  }
-  const preview = current.latestPreview;
-  const suggestions = rawSuggestions.map((suggestion) => ({
-    ...suggestion,
-    baseDeploymentId: preview?.deploymentId || null,
-    baseSha: preview?.sha || null,
-    brief: buildRevisionBrief({
-      suggestion,
+    let answer: string;
+    let rawSuggestions: Awaited<ReturnType<typeof answerFollowUp>>["suggestions"];
+    try {
+      const result = await answerFollowUp({
+        apiKey,
+        text,
+        intent,
+        evidence: selectedEvidence,
+        history,
+        signal: timeout(45_000),
+        onText,
+      });
+      answer = result.answer;
+      rawSuggestions = result.suggestions;
+    } catch (error) {
+      if (onText) throw error;
+      answer = "The agent could not answer this request. Retry in a moment.";
+      rawSuggestions = [];
+    }
+    const preview = current.latestPreview;
+    const suggestions = rawSuggestions.map((suggestion) => ({
+      ...suggestion,
+      baseDeploymentId: preview?.deploymentId || null,
+      baseSha: preview?.sha || null,
+      brief: buildRevisionBrief({ suggestion, adminText: text, preview }),
+    }));
+    signal?.throwIfAborted();
+    await coordinator.appendAgentExchange({
+      repo: siteRepository,
+      attemptId,
       adminText: text,
-      preview,
-    }),
-  }));
-  await coordinator.appendAgentExchange({
-    repo: siteRepository,
-    attemptId,
-    adminText: text,
-    agentText: answer,
-    intent,
-    suggestions,
-  });
-  const thread = await coordinator.readAgentThread(siteRepository);
-  return json({
-    ok: true,
-    thread: await projectAgentThread(
-      thread,
-      attempt,
-      coordinator,
-      siteRepository,
-    ),
-  });
+      agentText: answer,
+      intent,
+      suggestions,
+      command,
+    });
+    return { ok: true, thread: await readThread() };
+  };
+  const runReserved = async (
+    onText?: (text: string) => void,
+    signal?: AbortSignal,
+  ) => {
+    try {
+      return await run(onText, signal);
+    } catch (error) {
+      await release();
+      throw error;
+    }
+  };
+  return wantsStream
+    ? streamFollowUp(runReserved, request.signal, context)
+    : json(await runReserved());
 }

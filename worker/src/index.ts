@@ -425,6 +425,7 @@ async function authenticatedWorkspace(
         env,
         guard.principal,
         new URL(request.url).pathname,
+        ctx,
       );
       if (followUps) return followUps;
       return /^\/(?:legacy\/attempts|operations\/records)\/[^/]+\/activity$/u.test(suffix)

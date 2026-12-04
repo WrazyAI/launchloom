@@ -281,6 +281,7 @@ export function AttemptInspector({
     attemptId: string;
     view: InspectorView;
   }>();
+  const [visitedAgentRun, setVisitedAgentRun] = useState<string | null>(null);
   const [workflowError, setWorkflowError] = useState<{
     attemptId: string;
     error: FollowUpError;
@@ -292,6 +293,10 @@ export function AttemptInspector({
     (selection.view !== "activity" || activityEnabled)
       ? selection.view
       : openActivity && activityEnabled ? "activity" : "overview";
+  useEffect(() => {
+    if (view === "activity" && followUpsEnabled)
+      setVisitedAgentRun(attempt?.attemptId ?? null);
+  }, [view, attempt?.attemptId, followUpsEnabled]);
   useEffect(() => {
     onWorkflowPollingChange?.(
       view === "workflow" ? (attempt?.attemptId ?? null) : null,
@@ -491,7 +496,9 @@ export function AttemptInspector({
           />
         ) : null}
 
-        {attempt && view === "activity" ? (
+        {attempt &&
+        (isActivityView ||
+          (activityEnabled && followUpsEnabled && visitedAgentRun === attempt.attemptId)) ? (
           <>
             <GenerationActivity
               key={attempt.attemptId}
@@ -502,6 +509,7 @@ export function AttemptInspector({
                 attempt.executionStatus === "queued"
               }
               enabled={activityEnabled}
+              visible={isActivityView}
               followUpsEnabled={followUpsEnabled}
               workflowError={
                 workflowError?.attemptId === attempt.attemptId
