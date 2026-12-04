@@ -1272,6 +1272,10 @@ export function GenerationActivity({
   const showConversation =
     hasConversation &&
     (selectedView ?? (active ? "activity" : "conversation")) === "conversation";
+  useEffect(() => {
+    // A Workflow handoff must land where the draft is prepared and focused.
+    if (workflowError) setSelectedView("conversation");
+  }, [workflowError]);
   const [thinkingState, setThinkingState] = useState<Record<string, boolean>>(
     {},
   );
