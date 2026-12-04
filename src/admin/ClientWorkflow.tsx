@@ -537,9 +537,16 @@ export function WorkflowRunPanel({
                       .map((detail) => detail?.trim())
                       .filter(Boolean);
                     const message = [...new Set(evidence)].join("\n\n");
+                    const rawCode =
+                      diagnostic?.errorCode ?? selectedFailure?.code ?? null;
+                    const code = rawCode
+                      ? projectTraceText(rawCode, workflowFailurePrivacy, {
+                          mode: "error",
+                        })
+                      : null;
                     onFailureHandoff({
                       stage: selectedStage.stage,
-                      code: diagnostic?.errorCode ?? selectedFailure?.code ?? null,
+                      code: code?.kind === "text" ? code.text : null,
                       scope: "stage",
                       message: message
                         ? projectTraceText(message, workflowFailurePrivacy, {
