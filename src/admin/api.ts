@@ -21,11 +21,14 @@ import type {
   GenerationActivityPage,
   TraceIdentity,
 } from "../lib/generation-activity";
-import type {
-  AgentFollowUpResponse,
-  AgentFollowUpSubmission,
-  AgentThreadPage,
+import {
+  AGENT_FOLLOW_UP_STREAM,
+  type AgentFollowUpEvent,
+  type AgentFollowUpResponse,
+  type AgentFollowUpSubmission,
+  type AgentThreadPage,
 } from "../lib/agent-follow-ups";
+import { streamLines } from "../lib/stream-lines";
 
 const ADMIN_API_PREFIX = "/api/admin/";
 const WORKSPACE_PREFIX = "/api/admin/onboarding-invites/workspace";
@@ -52,6 +55,8 @@ export type AdminRequestInit<T> = RequestInit & {
   expectNoContent?: boolean;
   /** Optional runtime shape guard for the parsed JSON body. */
   validate?: (value: unknown) => value is T;
+  /** Reads the successful streamed representation when the endpoint offers it. */
+  readStream?: (body: ReadableStream<Uint8Array>) => Promise<T>;
 };
 
 export class ApiRequestError extends Error {
@@ -118,7 +123,7 @@ export async function fetchAdmin<T>(
   )
     throw new ApiRequestError(0, "invalid_path", "Invalid admin request path.");
 
-  const { expectNoContent = false, validate, ...requestInit } = init;
+  const { expectNoContent = false, validate, readStream, ...requestInit } = init;
   const headers = new Headers(requestInit.headers);
   if (!headers.has("Accept")) headers.set("Accept", "application/json");
   let response: Response;
@@ -134,6 +139,22 @@ export async function fetchAdmin<T>(
       0,
       "network_unavailable",
       "The admin workspace is unavailable.",
+    );
+  }
+
+  if (
+    response.ok && readStream &&
+    response.headers.get("Content-Type")?.split(";")[0] === AGENT_FOLLOW_UP_STREAM
+  ) {
+    try {
+      if (response.body) return await readStream(response.body);
+    } catch {
+      // Replace transport and parser details with a user-facing message.
+    }
+    throw new ApiRequestError(
+      response.status,
+      "incomplete_reply",
+      "The reply was interrupted. You can send your message again.",
     );
   }
 
@@ -199,6 +220,20 @@ export async function fetchAdmin<T>(
 export type AdminRequestOptions = {
   signal?: AbortSignal;
 };
+
+async function readAgentFollowUp(
+  body: ReadableStream<Uint8Array>,
+  onText: (text: string) => void,
+): Promise<AgentFollowUpResponse> {
+  for await (const line of streamLines(body)) {
+    if (!line.trim()) continue;
+    const event = JSON.parse(line) as AgentFollowUpEvent;
+    if (event.type === "delta" && typeof event.text === "string") onText(event.text);
+    if (event.type === "complete" && event.result?.ok === true) return event.result;
+    if (event.type === "error") break;
+  }
+  throw new Error("Follow-up stream ended without a result.");
+}
 
 export type ClientPage = Page<ClientRecord> & { health: Health };
 
@@ -374,7 +409,7 @@ export type AdminApi = {
   submitAgentFollowUp(
     attemptId: string,
     input: AgentFollowUpSubmission,
-    options?: AdminRequestOptions,
+    options?: AdminRequestOptions & { onText?: (text: string) => void },
   ): Promise<AgentFollowUpResponse>;
   applyAgentSuggestion(
     attemptId: string,
@@ -1228,13 +1263,18 @@ export function createAdminApi(
       return payload.thread;
     },
     submitAgentFollowUp(attemptId, input, options) {
+      const onText = options?.onText;
       return fetcher<AgentFollowUpResponse>(
         `${WORKSPACE_PREFIX}/attempts/${encodeURIComponent(attemptId)}/agent-follow-ups`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(onText ? { Accept: AGENT_FOLLOW_UP_STREAM } : {}),
+          },
           body: JSON.stringify(input),
           signal: options?.signal,
+          readStream: onText ? (body) => readAgentFollowUp(body, onText) : undefined,
         },
       );
     },
