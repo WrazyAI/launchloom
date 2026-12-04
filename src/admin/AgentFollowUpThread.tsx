@@ -164,6 +164,7 @@ export function AgentFollowUpThread({
   const submission = useRef<AbortController | null>(null);
   const retry = useRef<AgentFollowUpSubmission | null>(null);
   const threadVersion = useRef(0);
+  const pendingRef = useRef<{ question: string; reply: string } | null>(null);
   const transcript = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
   const composer = useRef<HTMLTextAreaElement>(null);
@@ -173,8 +174,24 @@ export function AgentFollowUpThread({
     const version = ++threadVersion.current;
     try {
       const next = await api.getAgentThread(attemptId, { signal });
-      if (mounted.current && !signal?.aborted && version === threadVersion.current)
-        setThread(next);
+      if (!mounted.current || signal?.aborted || version !== threadVersion.current)
+        return;
+      const interrupted = pendingRef.current;
+      if (
+        interrupted &&
+        next.messages.some(
+          (message) =>
+            message.role === "admin" && message.text === interrupted.question,
+        )
+      ) {
+        // The exchange was saved even though its completion frame was lost.
+        pendingRef.current = null;
+        setPending(null);
+        setDraft((draft) =>
+          draft.trim() === interrupted.question ? "" : draft,
+        );
+      }
+      setThread(next);
     } catch (cause) {
       if (mounted.current && !signal?.aborted && version === threadVersion.current)
         setError(requestErrorMessage(cause));
@@ -198,6 +215,10 @@ export function AgentFollowUpThread({
     });
     return () => request.abort();
   }, [visible, active, refresh]);
+
+  useEffect(() => {
+    pendingRef.current = pending;
+  }, [pending]);
 
   useLayoutEffect(() => {
     const element = transcript.current;

@@ -5528,6 +5528,105 @@ it.each([390, 1440])(
   },
 );
 
+it("reconciles a recovered saved exchange with an interrupted reply", async () => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  const attemptId = "attempt-0001";
+  const question = "Did the mobile check run?";
+  const answer = "The recorded run did not verify a mobile viewport.";
+  let saved = false;
+  let first = true;
+  const { page, errors } = await openPage({
+    path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
+  });
+  try {
+    await page.route(
+      `**/attempts/${attemptId}/agent-follow-ups`,
+      async (route) => {
+        if (route.request().method() === "GET")
+          return route.fulfill({
+            json: {
+              thread: {
+                repository: `WrazyAI/${attemptId}`,
+                messages: saved
+                  ? [
+                      { id: "admin-2", role: "admin", text: question, intent: "question", attemptId, createdAt: 3, suggestions: [] },
+                      { id: "agent-2", role: "agent", text: answer, intent: "question", attemptId, createdAt: 4, suggestions: [] },
+                    ]
+                  : [],
+                nextCursor: null,
+                latestPreview: null,
+                latestEvidence: null,
+                activeRequestId: null,
+                writable: false,
+              },
+            },
+          });
+        if (!first) return route.fulfill({ json: { ok: true } });
+        first = false;
+        saved = true;
+        return route.fulfill({
+          status: 200,
+          headers: { "Content-Type": "application/x-ndjson" },
+          body: '{"type":"started"}\n{"type":"delta","text":"The recorded"}\n',
+        });
+      },
+    );
+    const drawer = page.locator("#attempt-inspector");
+    await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+    await composer.fill(question);
+    await drawer.getByRole("button", { name: "Send", exact: true }).click();
+    const transcript = drawer.locator(".admin-follow-ups__thread");
+    await visible(transcript.getByText("The recorded", { exact: true }));
+    await visible(transcript.getByText("Incomplete reply", { exact: true }));
+
+    await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+    await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    await visible(transcript.getByText(answer, { exact: true }));
+    expect(await transcript.getByText(question, { exact: true }).count()).toBe(1);
+    expect(
+      await transcript.getByText("Incomplete reply", { exact: true }).count(),
+    ).toBe(0);
+    expect(await composer.inputValue()).toBe("");
+    autoErrors(errors);
+  } finally {
+    await page.close();
+  }
+});
+
+it("opens Conversation when a Workflow handoff arrives from Run activity", async () => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  workflowOverride = progressiveWorkflow("preview_deploy", "failed");
+  const { page, errors } = await openPage({
+    path: "/admin/onboarding-invites?view=generations&attempt=attempt-0000",
+  });
+  try {
+    const drawer = page.locator("#attempt-inspector");
+    await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
+    await drawer
+      .getByRole("button", { name: "Run activity", exact: true })
+      .click();
+    await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+    await drawer.getByRole("button", { name: "Send to Agent runs" }).click();
+    const conversation = drawer.getByRole("button", {
+      name: "Conversation",
+      exact: true,
+    });
+    await visible(conversation);
+    await expect
+      .poll(() => conversation.getAttribute("aria-pressed"))
+      .toBe("true");
+    const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+    await visible(composer);
+    expect(await composer.inputValue()).toContain("Stage: preview_deploy");
+    autoErrors(errors);
+  } finally {
+    await page.close();
+  }
+});
+
 it("scrubs the Workflow failure code before drafting", async () => {
   activityEnabled = true;
   agentFollowUpsEnabled = true;
