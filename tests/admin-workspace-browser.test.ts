@@ -5461,6 +5461,119 @@ it.each([1512, 390])(
   },
 );
 
+it.each([390, 1440])(
+  "sends Workflow failure evidence to an editable draft at %ipx",
+  async (width) => {
+    activityEnabled = true;
+    agentFollowUpsEnabled = true;
+    const attemptId = "attempt-0000";
+    workflowOverride = progressiveWorkflow("preview_deploy", "failed", attemptId);
+    workflowOverride.failure.code = "LL_PREVIEW_UPLOAD_FAILED";
+    workflowOverride.failure.detail =
+      "Upload returned 503. Diagnostic URL: https://private.example.test/details?token=fixture";
+    const { page, errors } = await openPage({
+      viewport: { width, height: 850 },
+      path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
+    });
+    const writes: Array<{ pathname: string; body: unknown }> = [];
+    try {
+      await page.route(`${origin}/**`, async (route) => {
+        const request = route.request();
+        if (request.method() !== "POST") return route.fallback();
+        writes.push({
+          pathname: new URL(request.url()).pathname,
+          body: request.postDataJSON(),
+        });
+        return route.fulfill({ json: { ok: true } });
+      });
+      const drawer = page.locator("#attempt-inspector");
+      await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+      const handoff = drawer.getByRole("button", { name: "Send to Agent runs" });
+      await visible(handoff);
+      await drawer.locator('button[data-stage="creative_render"]').click();
+      expect(await handoff.count()).toBe(0);
+      await drawer.locator('button[data-stage="preview_deploy"]').click();
+      await handoff.click();
+
+      const activity = drawer.getByRole("button", { name: "Agent runs", exact: true });
+      expect(await activity.getAttribute("aria-pressed")).toBe("true");
+      const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+      await visible(composer);
+      expect(await composer.evaluate((el) => el === document.activeElement)).toBe(true);
+      const draft = await composer.inputValue();
+      expect(draft).toContain("LL_PREVIEW_UPLOAD_FAILED");
+      expect(draft).toContain("Stage: preview_deploy");
+      expect(draft).toContain("Upload returned 503.");
+      expect(draft).toContain("quoted diagnostic data");
+      expect(draft).not.toContain("private.example.test");
+      expect(draft).not.toContain("Evidence for creative_render.");
+      expect(writes).toEqual([]);
+
+      const edited = `${draft}\nWhat should I verify before retrying?`;
+      await composer.fill(edited);
+      await drawer.getByRole("button", { name: "Send", exact: true }).click();
+      await expect.poll(() => writes).toEqual([{
+        pathname: `/api/admin/onboarding-invites/workspace/attempts/${attemptId}/agent-follow-ups`,
+        body: { requestId: expect.any(String), text: edited, mode: "question" },
+      }]);
+      await expect.poll(() => composer.inputValue()).toBe("");
+      await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+      await activity.click();
+      await visible(composer);
+      expect(await composer.inputValue()).toBe("");
+      autoErrors(errors);
+    } finally {
+      await page.close();
+    }
+  },
+);
+
+it("scrubs the Workflow failure code before drafting", async () => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  workflowOverride = progressiveWorkflow("preview_deploy", "failed");
+  workflowOverride.failure.code =
+    "LL_PREVIEW_UPLOAD_FAILED owner@example.test https://private.example.test/run";
+  const { page, errors } = await openPage({
+    path: "/admin/onboarding-invites?view=generations&attempt=attempt-0000",
+  });
+  try {
+    const drawer = page.locator("#attempt-inspector");
+    await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+    await drawer.getByRole("button", { name: "Send to Agent runs" }).click();
+    const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+    await visible(composer);
+    const draft = await composer.inputValue();
+    expect(draft).toContain("LL_PREVIEW_UPLOAD_FAILED");
+    expect(draft).not.toContain("owner@example.test");
+    expect(draft).not.toContain("private.example.test");
+    autoErrors(errors);
+  } finally {
+    await page.close();
+  }
+});
+
+it.each(["activity", "follow-ups"])(
+  "does not offer the Workflow handoff when %s is disabled",
+  async (disabled) => {
+    activityEnabled = disabled !== "activity";
+    agentFollowUpsEnabled = disabled !== "follow-ups";
+    workflowOverride = progressiveWorkflow("preview_deploy", "failed");
+    const { page, errors } = await openPage({
+      path: "/admin/onboarding-invites?view=generations&attempt=attempt-0000",
+    });
+    try {
+      const drawer = page.locator("#attempt-inspector");
+      await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+      await visible(drawer.locator(".flow-focus[data-tone='failure']"));
+      expect(await drawer.getByRole("button", { name: "Send to Agent runs" }).count()).toBe(0);
+      autoErrors(errors);
+    } finally {
+      await page.close();
+    }
+  },
+);
+
 it("shows the follow-up composer when agent follow-ups are enabled", async () => {
   activityEnabled = true;
   agentFollowUpsEnabled = true;

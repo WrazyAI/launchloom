@@ -42,7 +42,7 @@ import {
 } from "./generation-activity-format";
 import { formatRelativeTime } from "./format";
 import { useGenerationActivity } from "./useGenerationActivity";
-import { AgentFollowUpThread, type RecordedError } from "./AgentFollowUpThread";
+import { AgentFollowUpThread, type FollowUpError } from "./AgentFollowUpThread";
 
 type ErrorHandoff = (error: RecordedError) => void;
 
@@ -1226,6 +1226,8 @@ export function AttemptRunCodeChanges({
   return page || error ? <RunCodeChanges result={runChanges} /> : null;
 }
 
+type RecordedError = Extract<StoredTraceEvent, { kind: "error" }>;
+
 export function GenerationActivity({
   api,
   identity,
@@ -1233,6 +1235,8 @@ export function GenerationActivity({
   enabled,
   visible: panelVisible = true,
   followUpsEnabled = false,
+  workflowError,
+  onWorkflowErrorConsumed,
   threaded = false,
   topBanner,
   dockFooter,
@@ -1243,6 +1247,8 @@ export function GenerationActivity({
   enabled: boolean;
   visible?: boolean;
   followUpsEnabled?: boolean;
+  workflowError?: FollowUpError | null;
+  onWorkflowErrorConsumed?: () => void;
   threaded?: boolean;
   topBanner?: ReactNode;
   dockFooter?: ReactNode;
@@ -1255,7 +1261,10 @@ export function GenerationActivity({
   const [stageFilter, setStageFilter] = useState<string | null>(null);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [selectedError, setSelectedError] = useState<RecordedError | null>(null);
-  const consumeError = useCallback(() => setSelectedError(null), []);
+  const consumeError = useCallback(() => {
+    setSelectedError(null);
+    if (workflowError) onWorkflowErrorConsumed?.();
+  }, [workflowError, onWorkflowErrorConsumed]);
   const [selectedView, setSelectedView] = useState<
     "conversation" | "activity" | null
   >(null);
@@ -1870,8 +1879,11 @@ export function GenerationActivity({
               selectedError={
                 selectedError?.context.attemptId === identity.attemptId &&
                 selectedError.context.namespace === identity.namespace
-                  ? selectedError
-                  : null
+                  ? {
+                      ...selectedError.payload,
+                      stage: selectedError.context.stage,
+                    }
+                  : (workflowError ?? null)
               }
               onErrorConsumed={consumeError}
             />

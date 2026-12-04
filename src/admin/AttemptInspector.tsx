@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type {
   AttemptDetail,
   AttemptEventRecord,
   ClientRecord,
 } from "../lib/admin-contracts";
 import { ActorLabel } from "./ActorLabel";
+import type { FollowUpError } from "./AgentFollowUpThread";
 import { AdminIcon, type AdminIconName } from "./AdminIcon";
 import { isSiteGeneration } from "./site-groups";
 import { AttemptSitePreview } from "./AttemptSitePreview";
@@ -281,6 +282,11 @@ export function AttemptInspector({
     view: InspectorView;
   }>();
   const [visitedAgentRun, setVisitedAgentRun] = useState<string | null>(null);
+  const [workflowError, setWorkflowError] = useState<{
+    attemptId: string;
+    error: FollowUpError;
+  } | null>(null);
+  const consumeWorkflowError = useCallback(() => setWorkflowError(null), []);
   const view =
     selection &&
     selection.attemptId === attempt?.attemptId &&
@@ -302,6 +308,15 @@ export function AttemptInspector({
     Boolean(attempt?.attemptId) &&
     timelineState.attemptId === attempt?.attemptId &&
     timelineState.open;
+
+  function selectView(next: InspectorView) {
+    if (!attempt || next === view) return;
+    setTimelineState((current) =>
+      current.open ? { ...current, open: false } : current,
+    );
+    setSelection({ attemptId: attempt.attemptId, view: next });
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }
 
   function openTimeline() {
     if (!attempt) return;
@@ -431,14 +446,7 @@ export function AttemptInspector({
               type="button"
               aria-pressed={view === option.id}
               aria-controls="attempt-inspector-content"
-              onClick={() => {
-                if (view === option.id) return;
-                setTimelineState((current) =>
-                  current.open ? { ...current, open: false } : current,
-                );
-                setSelection({ attemptId: attempt.attemptId, view: option.id });
-                if (scrollRef.current) scrollRef.current.scrollTop = 0;
-              }}
+              onClick={() => selectView(option.id)}
             >
               <AdminIcon name={option.icon} />
               <span>{option.label}</span>
@@ -477,6 +485,14 @@ export function AttemptInspector({
             initialStage={attempt.failure.stage}
             data={attempt}
             heading="Workflow run"
+            onFailureHandoff={
+              activityEnabled && followUpsEnabled
+                ? (error) => {
+                    setWorkflowError({ attemptId: attempt.attemptId, error });
+                    selectView("activity");
+                  }
+                : undefined
+            }
           />
         ) : null}
 
@@ -495,6 +511,12 @@ export function AttemptInspector({
               enabled={activityEnabled}
               visible={isActivityView}
               followUpsEnabled={followUpsEnabled}
+              workflowError={
+                workflowError?.attemptId === attempt.attemptId
+                  ? workflowError.error
+                  : null
+              }
+              onWorkflowErrorConsumed={consumeWorkflowError}
               threaded
               topBanner={statusNotices}
               dockFooter={
