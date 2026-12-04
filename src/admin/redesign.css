@@ -2197,6 +2197,10 @@
   border-left-color: #3e78ad;
 }
 
+.flow-focus__handoff {
+  justify-self: start;
+}
+
 .flow-focus__head {
   display: flex;
   gap: 10px;
