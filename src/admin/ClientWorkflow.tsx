@@ -6,6 +6,11 @@ import type {
   Failure,
   WorkflowStage,
 } from "../lib/admin-contracts";
+import {
+  createPrivacyPolicy,
+  projectTraceText,
+} from "../lib/generation-activity-contract.mjs";
+import type { FollowUpError } from "./AgentFollowUpThread";
 import type { AdminApi } from "./api";
 import { DetailValue } from "./DetailValue";
 import { DeliveryStatusBadge, ExecutionStatusBadge } from "./StatusBadge";
@@ -26,6 +31,8 @@ import {
   requestErrorMessage,
   safeEvidenceUrl,
 } from "./format";
+
+const workflowFailurePrivacy = createPrivacyPolicy();
 
 /**
  * One plain-language line in the directory. The full graph lives in the
@@ -195,6 +202,7 @@ export function WorkflowRunPanel({
   initialStage,
   data,
   heading = "Workflow",
+  onFailureHandoff,
 }: {
   api: AdminApi;
   attemptId: string;
@@ -202,6 +210,7 @@ export function WorkflowRunPanel({
   /** Already-loaded detail seeds the panel before its first live refresh. */
   data?: AttemptDetail;
   heading?: string;
+  onFailureHandoff?: (error: FollowUpError) => void;
 }) {
   const {
     attempt,
@@ -335,6 +344,7 @@ export function WorkflowRunPanel({
   const shownEvent =
     matchingEvidence.findLast((event) => structuredFailure(event)) ??
     matchingEvidence.at(-1);
+  const selectedFailure = selected === attributed ? attempt?.failure : undefined;
 
   return (
     <section className="workflow-panel" aria-label={heading} data-workflow-view>
@@ -496,7 +506,7 @@ export function WorkflowRunPanel({
                 <StageEvidence event={shownEvent} />
               ) : null}
               {selected === attributed ? (
-                <FailureDetails failure={attempt.failure} event={shownEvent} />
+                <FailureDetails failure={selectedFailure} event={shownEvent} />
               ) : null}
               {selected === "preview_ready" &&
               !["preview_ready", "published"].includes(
@@ -512,6 +522,42 @@ export function WorkflowRunPanel({
                 <p className="flow-muted">
                   No additional detail was recorded for this stage.
                 </p>
+              ) : null}
+              {selectedStage.status === "failed" && onFailureHandoff ? (
+                <button
+                  type="button"
+                  className="admin-button admin-button--quiet flow-focus__handoff"
+                  onClick={() => {
+                    const diagnostic = structuredFailure(shownEvent);
+                    const evidence = [
+                      diagnostic?.diagnosticExcerpt ?? shownEvent?.detail,
+                      selectedFailure?.detail,
+                      selectedFailure?.summary,
+                    ]
+                      .map((detail) => detail?.trim())
+                      .filter(Boolean);
+                    const message = [...new Set(evidence)].join("\n\n");
+                    const rawCode =
+                      diagnostic?.errorCode ?? selectedFailure?.code ?? null;
+                    const code = rawCode
+                      ? projectTraceText(rawCode, workflowFailurePrivacy, {
+                          mode: "error",
+                        })
+                      : null;
+                    onFailureHandoff({
+                      stage: selectedStage.stage,
+                      code: code?.kind === "text" ? code.text : null,
+                      scope: "stage",
+                      message: message
+                        ? projectTraceText(message, workflowFailurePrivacy, {
+                            mode: "error",
+                          })
+                        : null,
+                    });
+                  }}
+                >
+                  Send to Agent runs
+                </button>
               ) : null}
             </article>
           ) : null}
