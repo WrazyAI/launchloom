@@ -5522,6 +5522,31 @@ it.each([390, 1440])(
   },
 );
 
+it("scrubs the Workflow failure code before drafting", async () => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  workflowOverride = progressiveWorkflow("preview_deploy", "failed");
+  workflowOverride.failure.code =
+    "LL_PREVIEW_UPLOAD_FAILED owner@example.test https://private.example.test/run";
+  const { page, errors } = await openPage({
+    path: "/admin/onboarding-invites?view=generations&attempt=attempt-0000",
+  });
+  try {
+    const drawer = page.locator("#attempt-inspector");
+    await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+    await drawer.getByRole("button", { name: "Send to Agent runs" }).click();
+    const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+    await visible(composer);
+    const draft = await composer.inputValue();
+    expect(draft).toContain("LL_PREVIEW_UPLOAD_FAILED");
+    expect(draft).not.toContain("owner@example.test");
+    expect(draft).not.toContain("private.example.test");
+    autoErrors(errors);
+  } finally {
+    await page.close();
+  }
+});
+
 it.each(["activity", "follow-ups"])(
   "does not offer the Workflow handoff when %s is disabled",
   async (disabled) => {
