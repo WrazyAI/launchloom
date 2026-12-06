@@ -84,6 +84,18 @@ verify the deployment workflow and deployed commit before claiming it is live.
 Remove the task worktree only after confirming its work is integrated and it
 contains no dirty or unique work; retain it while follow-up is active.
 
+### Daily commit and push checkpoints (mandatory)
+
+Never leave substantive changes uncommitted across sessions or UTC days. At the
+end of each milestone—and at least once per UTC day on any active task
+worktree—commit working changes (or an explicit `wip(<scope>): <status>`
+checkpoint commit documenting what works, what remains, and any blocker) to
+your dedicated `codex/*` task branch and push it to `origin` (opening a Draft
+PR if none exists yet) so remote history reflects daily progress. Before
+pausing or handing off a worktree, verify `git status --short` has no
+untracked or unstaged work left behind. Never push directly to `main` for WIP
+checkpoints.
+
 ### Worktree cleanup is part of the task
 
 Cleanup is mandatory, not optional follow-up. Every agent must remove its own
