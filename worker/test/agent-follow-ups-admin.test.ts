@@ -70,6 +70,109 @@ describe("agent follow-up admin API", () => {
 import { http, HttpResponse } from "msw";
 import { network } from "./network";
 
+describe("Workflow AI summary", () => {
+  const summaryPath = path.replace("agent-follow-ups", "workflow-failures/preview_deploy/summary");
+  const attempt = {
+    executionStatus: "failed",
+    failure: {
+      stage: "preview_deploy",
+      detail: "Upload returned 503. https://private.example.test/?token=secret",
+      code: "LL_PREVIEW_UPLOAD_FAILED",
+    },
+    events: [{ stage: "build", status: "completed", detail: "Unrelated build evidence" }],
+  };
+  function summaryEnv(value: unknown) {
+    return {
+      AGENT_FOLLOW_UPS_ENABLED: "true",
+      OPENCODE_GO_API_KEY: "test-key",
+      GENERATION_LEDGER: { getByName: () => ({ getAttempt: async () => value }) },
+    } as never;
+  }
+
+  async function request(role = "admin", target = summaryPath, value: unknown = attempt) {
+    return agentFollowUpsAdmin(
+      new Request(`https://api.test${target}`, { method: "POST" }),
+      summaryEnv(value),
+      { role },
+      target,
+    );
+  }
+
+  it("explains only scrubbed evidence from the selected failure", async () => {
+    let prompt = "";
+    const summary = "The preview upload returned 503. The cause was not recorded. Check the upload service before retrying.";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      prompt = JSON.stringify(await request.json());
+      return HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: summary }] }],
+      });
+    }));
+    const response = await request();
+    expect(response?.status).toBe(200);
+    await expect(response?.json()).resolves.toEqual({ summary });
+    expect(prompt).toContain("Upload returned 503.");
+    expect(prompt).toContain("LL_PREVIEW_UPLOAD_FAILED");
+    expect(prompt).not.toContain("private.example.test");
+    expect(prompt).not.toContain("Unrelated build evidence");
+  });
+
+  it("rejects unauthorized requests and completed stages", async () => {
+    expect((await request("client"))?.status).toBe(403);
+    expect((await request("admin", summaryPath.replace("preview_deploy", "build")))?.status).toBe(404);
+  });
+
+  it("reports provider failure without leaking the provider error", async () => {
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      HttpResponse.json({ error: "private provider diagnostic" }, { status: 503 }),
+    ));
+    const response = await request();
+    expect(response?.status).toBe(503);
+    expect(await response?.text()).not.toContain("private provider diagnostic");
+  });
+
+  it.each([
+    ["structured", JSON.stringify({
+      errorCode: "LL_STAGE_PREVIEW_DEPLOY_FAILED",
+      diagnosticExcerpt: "Deployment gateway returned 503.",
+    })],
+    ["legacy plain text", "Deployment gateway returned 503."],
+  ])("uses %s evidence from a verified stage outside the attempt failure attribution", async (_, detail) => {
+    const gateway = {
+      stage: "preview_deploy", eventKey: "github-step:preview_deploy",
+      source: "github-reconcile", status: "failed", detail,
+    };
+    const ledger = {
+      ...attempt,
+      failure: { stage: "build", detail: "Different failure from another stage" },
+      workflowEvents: [gateway],
+    };
+    let evidence = "";
+    let calls = 0;
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      calls += 1;
+      const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+      evidence = body.input[1].content[0].text;
+      return HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "The deployment gateway returned 503." }] }],
+      });
+    }));
+    expect((await request("admin", summaryPath, ledger))?.status).toBe(200);
+    expect(JSON.parse(evidence)).toEqual({
+      stage: "preview_deploy",
+      code: detail.startsWith("{") ? "LL_STAGE_PREVIEW_DEPLOY_FAILED" : null,
+      excerpts: ["Deployment gateway returned 503."],
+    });
+
+    expect((await request("admin", summaryPath, {
+      ...attempt,
+      workflowEvents: [{ ...gateway, status: "completed" }],
+    }))?.status).toBe(404);
+    expect(calls).toBe(1);
+  });
+});
+
 function modelThread() {
   return {
     repository: "WrazyAI/site-a",
