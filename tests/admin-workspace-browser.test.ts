@@ -6027,7 +6027,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
     await drawer.getByRole("button", { name: "Conversation", exact: true }).click();
     await composer.fill("My existing edit request.  ");
-    await mode.selectOption("improvement");
+    await mode.selectOption("question");
     await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await drawer.getByRole("button", { name: /Upload failed/u }).click();
     await handoff.click();
@@ -6038,7 +6038,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     expect(bounded).toContain("long_recorded_error");
     expect(bounded).toMatch(/excerpt/iu);
     expect(bounded).not.toContain("never copied");
-    expect(await mode.inputValue()).toBe("improvement");
+    expect(await mode.inputValue()).toBe("question");
 
     const full = "d".repeat(2_000);
     await composer.fill(full);
