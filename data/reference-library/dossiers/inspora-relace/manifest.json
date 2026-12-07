@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-relace",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Relace cream editorial inference story",
+  "familyId": "inspora-cream-editorial-inference",
+  "source": {
+    "name": "Relace website",
+    "url": "https://relace.ai/old",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=relace",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "ai-infrastructure",
+    "developer-tools",
+    "technology"
+  ],
+  "tags": {
+    "business": [
+      "ai-infrastructure",
+      "developer-tools",
+      "technology"
+    ],
+    "style": [
+      "cream-editorial",
+      "orange-accent",
+      "landscape-photo",
+      "diagram-led"
+    ],
+    "composition": [
+      "orange-top-bar",
+      "statement-and-action",
+      "landscape-image-panel",
+      "technical-diagram",
+      "testimonial-and-accordion"
+    ],
+    "conversion": [
+      "start-building",
+      "contact-sales",
+      "pricing-link"
+    ],
+    "motion": {
+      "primitive": "quiet panel reveal and restrained diagram settle",
+      "library": "CSS transitions with low-amplitude scroll reveals",
+      "reducedMotion": "all panels settle in place"
+    },
+    "imagery": [
+      "warm-landscape-photo",
+      "model-diagram",
+      "testimonial-cards"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 7136,
+      "width": 1440,
+      "height": 7136,
+      "sha256": "4fd62fde7c7207d654c7c7dd1e4e2dc3c84a4c4d5102271df95d6c8ffb326b1d"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 6743,
+      "width": 390,
+      "height": 6743,
+      "sha256": "fbc246ea7d35be34d9c410dd3dfae315e1e4161323e7e3398186ddf696a8ef55"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-07",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=relace",
+    "desktopCapture": {
+      "url": "https://relace.ai/old",
+      "finalUrl": "https://relace.ai/old",
+      "httpStatus": 200,
+      "title": "Relace (previous site)",
+      "capturedAt": "2026-12-07T15:57:43.702Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 7136,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 7136,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://relace.ai/old",
+      "finalUrl": "https://relace.ai/old",
+      "httpStatus": 200,
+      "title": "Relace (previous site)",
+      "capturedAt": "2026-12-07T15:57:52.230Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 6743,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 6743,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "4fd62fde7c7207d654c7c7dd1e4e2dc3c84a4c4d5102271df95d6c8ffb326b1d",
+    "mobileScreenshotSha256": "fbc246ea7d35be34d9c410dd3dfae315e1e4161323e7e3398186ddf696a8ef55",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS will be extracted under the separate owner approval and retained under template/source."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A thin orange bar sits above a cream editorial page where a short statement and two actions lead into a warm landscape image panel. Sparse headings, a technical diagram, testimonial rows and an accordion organize the product story. The palette stays warm and quiet, using orange only for emphasis rather than decoration.",
+    "heroGeometry": {
+      "mode": "cream editorial statement with a warm landscape panel",
+      "alignment": "thin orange bar, compact navigation, left statement with actions, landscape image to the side",
+      "viewport": "category, promise, actions, and landscape proof are visible together"
+    },
+    "navigationGeometry": {
+      "mode": "quiet product navigation beneath an orange announcement bar",
+      "placement": "two thin rows at the top",
+      "mobile": "compact identity and action with links in a menu"
+    },
+    "typography": {
+      "display": "neutral sans headings",
+      "body": "compact sans for explanation",
+      "scale": "medium statement with small labels"
+    },
+    "palette": {
+      "surfaces": [
+        "cream",
+        "warm landscape",
+        "orange announcement"
+      ],
+      "ink": "near-black",
+      "accents": [
+        "orange emphasis"
+      ],
+      "contrastIntent": "orange bar carries dark text and cream sections keep near-black body copy"
+    },
+    "imageTreatment": {
+      "mode": "warm landscape photography and compact technical diagrams",
+      "crop": "wide landscape panel then diagram-led sections",
+      "focalPoint": "the diagram or image proving one product claim"
+    },
+    "sectionSequence": [
+      "orange announcement bar",
+      "product navigation",
+      "statement with actions",
+      "landscape panel",
+      "technical diagram",
+      "testimonial rows",
+      "accordion detail",
+      "closing action",
+      "footer"
+    ],
+    "servicePresentation": {
+      "pattern": "a single product is explained through evidence panels, diagrams, and plain detail rows",
+      "interaction": "accordion content is keyboard accessible and never the only path to facts"
+    },
+    "ctaPlacement": {
+      "primary": "start action in the opening and close",
+      "secondary": "contact sales and pricing",
+      "early": "paired actions under the statement"
+    },
+    "motion": {
+      "primitive": "quiet panel reveal and restrained diagram settle",
+      "library": "CSS transitions with low-amplitude scroll reveals",
+      "reducedMotion": "all panels settle in place"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column editorial proof",
+      "rules": [
+        "keep statement and actions first",
+        "stack landscape and diagram panels",
+        "make accordion rows touch safe",
+        "keep orange emphasis legible",
+        "avoid horizontal overflow"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying source branding, statement, landscape, diagrams, testimonials, or pricing",
+      "invented customer quotes or inference performance",
+      "decorative orange that dilutes actions",
+      "hover-only detail",
+      "generic card wall replacing evidence"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "cream-orange-editorial",
+        "selector": "[data-reference-signature=cream-orange-editorial]",
+        "description": "a cream editorial surface punctuated by a thin orange bar"
+      },
+      {
+        "id": "landscape-proof-panel",
+        "selector": "[data-reference-signature=landscape-proof-panel]",
+        "description": "a warm landscape image carries the opening proof"
+      },
+      {
+        "id": "technical-diagram-close",
+        "selector": "[data-reference-signature=technical-diagram-close]",
+        "description": "a compact diagram explains one product capability"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening shows statement, actions, and landscape proof",
+      "testimonials and metrics are verified",
+      "dark text stays readable on cream",
+      "mobile keeps accordion detail accessible"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-07",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}

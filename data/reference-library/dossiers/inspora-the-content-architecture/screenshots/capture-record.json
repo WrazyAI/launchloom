@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.contentarchitecture.dev",
+  "captures": {
+    "desktop": {
+      "url": "https://www.contentarchitecture.dev",
+      "finalUrl": "https://www.contentarchitecture.dev/",
+      "httpStatus": 200,
+      "title": "Agent-Ready Sanity Kit for Next.js & Astro | The Content Architecture",
+      "capturedAt": "2026-12-07T15:56:23.769Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 21314,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 21314,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/szlvuc1t/production/d8178d0c978dc78b2848cb4684cd92812a4cd6a6-800x800.jpg?w=800&h=800&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobile": {
+      "url": "https://www.contentarchitecture.dev",
+      "finalUrl": "https://www.contentarchitecture.dev/",
+      "httpStatus": 200,
+      "title": "Agent-Ready Sanity Kit for Next.js & Astro | The Content Architecture",
+      "capturedAt": "2026-12-07T15:56:53.040Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 16697,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 16697,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/szlvuc1t/production/21e750fd3ee0a6217523a980b741bb38ce2a3336-512x512.png?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/szlvuc1t/production/d8178d0c978dc78b2848cb4684cd92812a4cd6a6-800x800.jpg?w=800&h=800&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    }
+  }
+}

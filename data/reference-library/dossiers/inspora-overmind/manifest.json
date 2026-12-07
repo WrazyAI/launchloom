@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-overmind",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Overmind retro terminal stage",
+  "familyId": "inspora-retro-terminal-stage",
+  "source": {
+    "name": "Overmind website",
+    "url": "https://www.overmindlab.ai",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=overmind",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "ai-platform",
+    "software",
+    "technology"
+  ],
+  "tags": {
+    "business": [
+      "ai-platform",
+      "software",
+      "technology"
+    ],
+    "style": [
+      "dark-retro-terminal",
+      "pixel-art-scenery",
+      "serif-statement",
+      "orange-action"
+    ],
+    "composition": [
+      "terminal-hero-with-crt",
+      "statement-over-device",
+      "pixel-scenery-band",
+      "framed-interface-previews",
+      "orange-action-close"
+    ],
+    "conversion": [
+      "create-agent",
+      "contact-sales",
+      "documentation-entry"
+    ],
+    "motion": {
+      "primitive": "quiet pixel drift and restrained device glow",
+      "library": "CSS transforms with low-amplitude reveals",
+      "reducedMotion": "pixel scene settles and glow stays static"
+    },
+    "imagery": [
+      "crt-monitor",
+      "monochrome-pixel-landscape",
+      "interface-frames"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 7768,
+      "width": 1440,
+      "height": 7768,
+      "sha256": "1ed73cbb1b4f7c81e61e2caba73909712aeeafebe8733b4a5e4a95aa0e31eecf"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 6940,
+      "width": 390,
+      "height": 6940,
+      "sha256": "96aed60be81997f7e2b269eb74d7916893709a70ccd8e45b772d57334d988d13"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-07",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=overmind",
+    "desktopCapture": {
+      "url": "https://www.overmindlab.ai",
+      "finalUrl": "https://www.overmindlab.ai/",
+      "httpStatus": 200,
+      "title": "Your autonomous AI engineer | Overmind",
+      "capturedAt": "2026-12-07T15:57:14.671Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 7768,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 7768,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "Overmind eye",
+          "src": "/icons/favicon/eye-1.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+          "currentSrc": "https://www.overmindlab.ai/icons/favicon/eye-1.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://www.overmindlab.ai",
+      "finalUrl": "https://www.overmindlab.ai/",
+      "httpStatus": 200,
+      "title": "Your autonomous AI engineer | Overmind",
+      "capturedAt": "2026-12-07T15:57:31.602Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 6940,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 6940,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "1ed73cbb1b4f7c81e61e2caba73909712aeeafebe8733b4a5e4a95aa0e31eecf",
+    "mobileScreenshotSha256": "96aed60be81997f7e2b269eb74d7916893709a70ccd8e45b772d57334d988d13",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS will be extracted under the separate owner approval and retained under template/source."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A near-black stage carries a sparse top navigation, a white serif statement, and a large CRT monitor showing a terminal interface in the opening view. Orange buttons provide the only bright accent. Monochrome pixel-art scenery and framed interface previews follow, giving an AI training platform a deliberately retro game-like character.",
+    "heroGeometry": {
+      "mode": "near-black statement above a large CRT device",
+      "alignment": "sparse navigation, centered white serif statement, short support line, paired actions, device below",
+      "viewport": "identity, statement, actions, and device are visible immediately"
+    },
+    "navigationGeometry": {
+      "mode": "sparse dark navigation with one orange action",
+      "placement": "thin row at the top of the black stage",
+      "mobile": "compact identity and action with links in a menu"
+    },
+    "typography": {
+      "display": "elegant serif on dark",
+      "body": "compact sans and terminal mono",
+      "scale": "medium serif statement with very small operational labels"
+    },
+    "palette": {
+      "surfaces": [
+        "near black",
+        "dark brown"
+      ],
+      "ink": "off-white",
+      "accents": [
+        "orange buttons and small marks"
+      ],
+      "contrastIntent": "orange stays reserved for actions and small signals while body copy remains off-white"
+    },
+    "imageTreatment": {
+      "mode": "CRT device, monochrome pixel scenery, and framed interface previews",
+      "crop": "one central device in the hero then wide pixel bands",
+      "focalPoint": "the terminal or interface state being demonstrated"
+    },
+    "sectionSequence": [
+      "sparse navigation",
+      "serif statement with CRT",
+      "paired orange actions",
+      "pixel scenery band",
+      "framed interface previews",
+      "capability rows",
+      "contact close",
+      "compact footer"
+    ],
+    "servicePresentation": {
+      "pattern": "capabilities are shown through terminal and interface states rather than uniform cards",
+      "interaction": "interface frames remain readable without hover"
+    },
+    "ctaPlacement": {
+      "primary": "create action in the opening and close",
+      "secondary": "contact sales and documentation",
+      "early": "paired buttons below the statement"
+    },
+    "motion": {
+      "primitive": "quiet pixel drift and restrained device glow",
+      "library": "CSS transforms with low-amplitude reveals",
+      "reducedMotion": "pixel scene settles and glow stays static"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column terminal story",
+      "rules": [
+        "keep statement and actions first",
+        "scale the device without shrinking its interface text",
+        "stack pixel scenery",
+        "keep orange actions legible",
+        "avoid overflow from framed previews"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying source branding, statement, CRT art, pixel scenery, or interface copy",
+      "invented model performance or training claims",
+      "orange used decoratively so actions lose hierarchy",
+      "unreadable interface previews on mobile",
+      "hover-only capability disclosure"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "crt-terminal-hero",
+        "selector": "[data-reference-signature=crt-terminal-hero]",
+        "description": "a large CRT device staging a terminal interface beneath the opening statement"
+      },
+      {
+        "id": "pixel-scenery-band",
+        "selector": "[data-reference-signature=pixel-scenery-band]",
+        "description": "monochrome pixel scenery changes the pace between capability chapters"
+      },
+      {
+        "id": "orange-action",
+        "selector": "[data-reference-signature=orange-action]",
+        "description": "a restrained orange action stands out against the dark stage"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening shows statement, actions, and device",
+      "interface previews prove real capabilities",
+      "dark surfaces keep readable foregrounds",
+      "mobile keeps actions and previews legible"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-07",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}

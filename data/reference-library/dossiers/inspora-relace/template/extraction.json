@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-relace",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://relace.ai/old",
+    "finalUrl": "https://relace.ai/old",
+    "httpStatus": 200,
+    "pageTitle": "Relace (previous site)",
+    "retrievedAt": "2026-12-07T16:08:34.537Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 337764,
+      "sha256": "b9f8326b9c20e5e0f2a4e04aab8acebadd1bc5bb86956cb7217204003c034cec"
+    },
+    {
+      "path": "source/styles/01.css",
+      "bytes": 23196,
+      "sha256": "505d5f829022bb7b4f24dfee0aa1141cd7bba67afe411d1240335f820960b5c3"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://framerusercontent.com/images/IpHIdqVoOMzhY8zkGb0SKdPFg0.webp?width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/IpHIdqVoOMzhY8zkGb0SKdPFg0.webp?scale-down-to=512&width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/IpHIdqVoOMzhY8zkGb0SKdPFg0.webp?scale-down-to=1024&width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/NdOBYD2jhpW5VmMwQGZpgXFqXw.svg?width=532&height=494",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/NdOBYD2jhpW5VmMwQGZpgXFqXw.svg?scale-down-to=512&width=532&height=494",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/CBYsFC0H5g0uprMiCJ7gFeJLoNY.svg?width=532&height=494",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/CBYsFC0H5g0uprMiCJ7gFeJLoNY.svg?scale-down-to=512&width=532&height=494",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/759CqpnbHLpGTZQYja2sDmOIsdM.svg?width=532&height=494",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/759CqpnbHLpGTZQYja2sDmOIsdM.svg?scale-down-to=512&width=532&height=494",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/zrSbXqC7vlV7qMXli6g1lo7kbk.svg?width=1018&height=32",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/zrSbXqC7vlV7qMXli6g1lo7kbk.svg?scale-down-to=512&width=1018&height=32",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/TB2DGULOnFPG9zuBavFwyqWZ2hw.svg?width=1024&height=32",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/TB2DGULOnFPG9zuBavFwyqWZ2hw.svg?scale-down-to=512&width=1024&height=32",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/mWLbIwwLqHeiCLK0erqv1TEvdY.webp?width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/mWLbIwwLqHeiCLK0erqv1TEvdY.webp?scale-down-to=512&width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/mWLbIwwLqHeiCLK0erqv1TEvdY.webp?scale-down-to=1024&width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Bj6BdvVC7GNAWhZbDFhJ2X9rTFI.webp?width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Bj6BdvVC7GNAWhZbDFhJ2X9rTFI.webp?scale-down-to=512&width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Bj6BdvVC7GNAWhZbDFhJ2X9rTFI.webp?scale-down-to=1024&width=1596&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/K7SPlhJqoaWF6f54wsEJzpesBo.svg?width=155&height=24",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Mw2cnIpdnUoEW60Ce79wqgu414.png?width=192&height=192",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/3ExnUwdijE217iE33wOFOzPZyp0.svg?width=127&height=29",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/0QooaWnldML3OowpdLQ9ZHkeKhE.png?width=192&height=192",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/CxcNTpe5oLKUDB43wY2Icj87s.png?width=1596&height=522",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/CxcNTpe5oLKUDB43wY2Icj87s.png?scale-down-to=512&width=1596&height=522",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/CxcNTpe5oLKUDB43wY2Icj87s.png?scale-down-to=1024&width=1596&height=522",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framer.com/edit?framerSiteId=50724cea016f2f9617a605b2dc1d8f096950db0a27b643c7700d3b1d638178f7&source=relace.ai&features=%7B%22editorBarDisableFrameAncestorsSecurity%22%3Afalse%2C%22onPageRichTextBlockSelection%22%3Atrue%7D&loadStart=1796659708470",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 1 of 1 stylesheets retained.",
+  "digest": "7f1ad577051dc6b035ca6c2cc2d26bccf3c216bdb609ed1a0033b8f3ab3bc517"
+}

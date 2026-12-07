@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://animejs.com",
+  "captures": {
+    "desktop": {
+      "url": "https://animejs.com",
+      "finalUrl": "https://animejs.com/",
+      "httpStatus": 200,
+      "title": "Anime.js | JavaScript Animation Engine",
+      "capturedAt": "2026-12-07T15:53:38.912Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 20558,
+        "format": "png"
+      },
+      "rawImageWidth": 1441,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 20558,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/638973ba12-1796143673/demo-utilities-stagger-values-staggering.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/683c5ad2a7-1796143672/demo-draggable-draggable-settings-containerpadding.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a34b8d47d-1796143672/demo-animation-tween-parameters-composition.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/e85fedcdc8-1796143672/demo-animation-tween-value-types-relative-value.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/e85fedcdc8-1796143672/demo-animation-tween-value-types-relative-value.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/b84df841d4-1796143673/demo-timeline-timeline-methods-label.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/b84df841d4-1796143673/demo-timeline-timeline-methods-label.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/638973ba12-1796143673/demo-utilities-stagger-values-staggering.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/683c5ad2a7-1796143672/demo-draggable-draggable-settings-containerpadding.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a34b8d47d-1796143672/demo-animation-tween-parameters-composition.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobile": {
+      "url": "https://animejs.com",
+      "finalUrl": "https://animejs.com/",
+      "httpStatus": 200,
+      "title": "Anime.js | JavaScript Animation Engine",
+      "capturedAt": "2026-12-07T15:54:19.240Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 19716,
+        "format": "png"
+      },
+      "rawImageWidth": 706,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 19716,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/638973ba12-1796143673/demo-utilities-stagger-values-staggering.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/683c5ad2a7-1796143672/demo-draggable-draggable-settings-containerpadding.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a34b8d47d-1796143672/demo-animation-tween-parameters-composition.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/e85fedcdc8-1796143672/demo-animation-tween-value-types-relative-value.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/e85fedcdc8-1796143672/demo-animation-tween-value-types-relative-value.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/b84df841d4-1796143673/demo-timeline-timeline-methods-label.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/b84df841d4-1796143673/demo-timeline-timeline-methods-label.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/638973ba12-1796143673/demo-utilities-stagger-values-staggering.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/683c5ad2a7-1796143672/demo-draggable-draggable-settings-containerpadding.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a34b8d47d-1796143672/demo-animation-tween-parameters-composition.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "currentSrc": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    }
+  }
+}

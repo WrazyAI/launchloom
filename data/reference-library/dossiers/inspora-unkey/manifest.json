@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-unkey",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Unkey dark API console proof",
+  "familyId": "inspora-dark-api-console",
+  "source": {
+    "name": "Unkey website",
+    "url": "https://www.unkey.com/",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=unkey",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "developer-tools",
+    "api-security",
+    "technology"
+  ],
+  "tags": {
+    "business": [
+      "developer-tools",
+      "api-security",
+      "technology"
+    ],
+    "style": [
+      "dark-console",
+      "wireframe-network",
+      "white-nav-strip",
+      "lime-yellow-signal"
+    ],
+    "composition": [
+      "white-nav-strip",
+      "network-graphic-hero",
+      "statement-over-dark",
+      "feature-lane",
+      "proof-index"
+    ],
+    "conversion": [
+      "sign-up",
+      "view-docs",
+      "pricing-link"
+    ],
+    "motion": {
+      "primitive": "quiet node pulse restrained to the background field",
+      "library": "CSS transforms with low-amplitude reveals",
+      "reducedMotion": "nodes settle and no continuous pulse remains"
+    },
+    "imagery": [
+      "network-node-graphic",
+      "interface-previews",
+      "feature-glyphs"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 12126,
+      "width": 1440,
+      "height": 12126,
+      "sha256": "eca5e1a119be916badfa8979a44d211a0b26a3046859195b8c94b1f18eb791ff"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 14758,
+      "width": 390,
+      "height": 14758,
+      "sha256": "be4e727eb940e053769ffa6556bf6aade809125531432f13ef3b8b596b4b0850"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-07",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=unkey",
+    "desktopCapture": {
+      "url": "https://www.unkey.com/",
+      "finalUrl": "https://www.unkey.com/",
+      "httpStatus": 200,
+      "title": "Unkey | The Developer Platform for Modern APIs",
+      "capturedAt": "2026-12-07T15:58:26.005Z",
+      "captureMethod": "playwright-scrolled-viewport-stitch-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 12126,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "#page-scroll",
+      "customScrollRoot": true,
+      "scrollRootTop": 0,
+      "scrollHeight": 12126,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Fireworks AI logo",
+          "src": "/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Cal.com logo",
+          "src": "/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Mintlify logo",
+          "src": "/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Symbolica logo",
+          "src": "/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "BlindPay logo",
+          "src": "/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Magic Patterns logo",
+          "src": "/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=3840&q=95",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 16
+    },
+    "mobileCapture": {
+      "url": "https://www.unkey.com/",
+      "finalUrl": "https://www.unkey.com/",
+      "httpStatus": 200,
+      "title": "Unkey | The Developer Platform for Modern APIs",
+      "capturedAt": "2026-12-07T15:58:47.469Z",
+      "captureMethod": "playwright-scrolled-viewport-stitch-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 14758,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "#page-scroll",
+      "customScrollRoot": true,
+      "scrollRootTop": 0,
+      "scrollHeight": 14758,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "BlindPay logo",
+          "src": "/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Magic Patterns logo",
+          "src": "/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Fireworks AI logo",
+          "src": "/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Cal.com logo",
+          "src": "/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Mintlify logo",
+          "src": "/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Symbolica logo",
+          "src": "/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "BlindPay logo",
+          "src": "/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Magic Patterns logo",
+          "src": "/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 21
+    },
+    "desktopScreenshotSha256": "eca5e1a119be916badfa8979a44d211a0b26a3046859195b8c94b1f18eb791ff",
+    "mobileScreenshotSha256": "be4e727eb940e053769ffa6556bf6aade809125531432f13ef3b8b596b4b0850",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS will be extracted under the separate owner approval and retained under template/source."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A white navigation strip sits above a black finely lined stage where a wireframe network of nodes and green highlights frames a short product statement. Small feature labels and interface previews follow in compact lanes. Blue and yellow accents are used sparingly against the dark console surface.",
+    "heroGeometry": {
+      "mode": "dark console statement framed by a wireframe network graphic",
+      "alignment": "white navigation strip, centered short statement, one action, network field behind",
+      "viewport": "identity, statement, action, and network field read immediately"
+    },
+    "navigationGeometry": {
+      "mode": "white strip above a dark console stage",
+      "placement": "single high-contrast row at the top",
+      "mobile": "compact identity and action with links in a menu"
+    },
+    "typography": {
+      "display": "neutral sans",
+      "body": "compact sans and mono labels",
+      "scale": "medium statement with small technical labels"
+    },
+    "palette": {
+      "surfaces": [
+        "black",
+        "charcoal",
+        "white navigation strip"
+      ],
+      "ink": "off-white on dark and near-black on the strip",
+      "accents": [
+        "lime green signal",
+        "small blue and yellow highlights"
+      ],
+      "contrastIntent": "the network field stays behind text and the white strip keeps navigation legible"
+    },
+    "imageTreatment": {
+      "mode": "wireframe network graphics and dark interface previews",
+      "crop": "wide hero field then compact feature lanes",
+      "focalPoint": "the node or interface state proving one capability"
+    },
+    "sectionSequence": [
+      "white navigation strip",
+      "network graphic hero",
+      "statement and action",
+      "feature labels",
+      "interface preview lanes",
+      "proof index",
+      "closing action",
+      "footer"
+    ],
+    "servicePresentation": {
+      "pattern": "capabilities are shown as a technical index with interface evidence",
+      "interaction": "feature lanes remain readable without hover"
+    },
+    "ctaPlacement": {
+      "primary": "sign-up in navigation and after the hero",
+      "secondary": "view docs and pricing",
+      "early": "navigation action above the dark stage"
+    },
+    "motion": {
+      "primitive": "quiet node pulse restrained to the background field",
+      "library": "CSS transforms with low-amplitude reveals",
+      "reducedMotion": "nodes settle and no continuous pulse remains"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column console narrative",
+      "rules": [
+        "keep the white strip and action",
+        "scale the network field without covering copy",
+        "stack feature lanes",
+        "keep technical labels legible",
+        "avoid overflow from wide interface previews"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying source branding, statement, network art, interface, or docs copy",
+      "invented security claims or customer counts",
+      "network field that reduces text contrast",
+      "hover-only feature detail",
+      "decorative signals that dilute the primary action"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "white-nav-dark-stage",
+        "selector": "[data-reference-signature=white-nav-dark-stage]",
+        "description": "a white navigation strip above a dark console stage"
+      },
+      {
+        "id": "network-graphic-hero",
+        "selector": "[data-reference-signature=network-graphic-hero]",
+        "description": "a wireframe network field frames the opening statement"
+      },
+      {
+        "id": "feature-lane-index",
+        "selector": "[data-reference-signature=feature-lane-index]",
+        "description": "capabilities appear as compact technical lanes"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening shows statement, action, and network field",
+      "feature lanes prove verified capabilities",
+      "text stays readable over the field",
+      "mobile keeps lanes and labels legible"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-07",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}

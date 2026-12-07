@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-the-content-architecture",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Content Architecture code-editor contrast",
+  "familyId": "inspora-code-editor-contrast",
+  "source": {
+    "name": "The Content Architecture website",
+    "url": "https://www.contentarchitecture.dev",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=the-content-architecture",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "developer-tools",
+    "software",
+    "technology"
+  ],
+  "tags": {
+    "business": [
+      "developer-tools",
+      "software",
+      "technology"
+    ],
+    "style": [
+      "split-code-editor",
+      "pale-editorial-panel",
+      "dotted-detail",
+      "retro-computing"
+    ],
+    "composition": [
+      "pale-statement-panel",
+      "dark-code-editor-panel",
+      "oversized-numeral",
+      "floating-toolbar",
+      "pricing-panel"
+    ],
+    "conversion": [
+      "starter-kit-selection",
+      "pricing-link",
+      "documentation-entry"
+    ],
+    "motion": {
+      "primitive": "quiet toolbar reveal and restrained editor transition",
+      "library": "CSS transitions with low-amplitude scroll reveals",
+      "reducedMotion": "all panels settle in place and the toolbar stays static"
+    },
+    "imagery": [
+      "code-editor-view",
+      "dotted-diagrams",
+      "numbered-specimens"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 21314,
+      "width": 1440,
+      "height": 21314,
+      "sha256": "7bddb5f816f5ac60c02d3789d948a5038c850265182f87b994467d59d1a393cd"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 16697,
+      "width": 390,
+      "height": 16697,
+      "sha256": "e44a4b8ed3c4f82c6e365101e4a76a98dc283705f6d1fe7d07fc760112a262b1"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-07",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=the-content-architecture",
+    "desktopCapture": {
+      "url": "https://www.contentarchitecture.dev",
+      "finalUrl": "https://www.contentarchitecture.dev/",
+      "httpStatus": 200,
+      "title": "Agent-Ready Sanity Kit for Next.js & Astro | The Content Architecture",
+      "capturedAt": "2026-12-07T15:56:23.769Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 21314,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 21314,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/szlvuc1t/production/d8178d0c978dc78b2848cb4684cd92812a4cd6a6-800x800.jpg?w=800&h=800&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://www.contentarchitecture.dev",
+      "finalUrl": "https://www.contentarchitecture.dev/",
+      "httpStatus": 200,
+      "title": "Agent-Ready Sanity Kit for Next.js & Astro | The Content Architecture",
+      "capturedAt": "2026-12-07T15:56:53.040Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 16697,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 16697,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/szlvuc1t/production/21e750fd3ee0a6217523a980b741bb38ce2a3336-512x512.png?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/szlvuc1t/production/d8178d0c978dc78b2848cb4684cd92812a4cd6a6-800x800.jpg?w=800&h=800&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "7bddb5f816f5ac60c02d3789d948a5038c850265182f87b994467d59d1a393cd",
+    "mobileScreenshotSha256": "e44a4b8ed3c4f82c6e365101e4a76a98dc283705f6d1fe7d07fc760112a262b1",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS will be extracted under the separate owner approval and retained under template/source."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A pale spacious panel carries a short statement and a small call to action while a dark code-editor view occupies the other half of the opening composition. Oversized numerals, fine dotted details and a compact floating toolbar give a developer toolkit a restrained retro-computing character. Later sections explain features with code views and end in a pricing panel.",
+    "heroGeometry": {
+      "mode": "split pale statement panel and dark code-editor panel",
+      "alignment": "small top navigation, short statement and action on pale, editor view anchoring the right side",
+      "viewport": "product category, statement, action, and editor evidence read together"
+    },
+    "navigationGeometry": {
+      "mode": "compact developer navigation with one primary action",
+      "placement": "thin row above the split stage",
+      "mobile": "keep identity and action, move secondary links into a menu"
+    },
+    "typography": {
+      "display": "neutral sans with monospace accents",
+      "body": "compact sans for explanation and mono for code",
+      "scale": "short statement with oversized numerals as contrast"
+    },
+    "palette": {
+      "surfaces": [
+        "warm pale gray",
+        "near-black editor"
+      ],
+      "ink": "near-black on pale and light gray on dark",
+      "accents": [
+        "small green terminal accent"
+      ],
+      "contrastIntent": "each half carries a complete foreground pair and code stays readable"
+    },
+    "imageTreatment": {
+      "mode": "code editor views, numbered specimens, and dotted diagrams",
+      "crop": "wide split hero then focused editor panels",
+      "focalPoint": "the editor state proving one kit capability"
+    },
+    "sectionSequence": [
+      "navigation",
+      "pale statement panel",
+      "dark code-editor panel",
+      "numbered capability rows",
+      "dotted diagram band",
+      "second editor view",
+      "pricing panel",
+      "compact footer"
+    ],
+    "servicePresentation": {
+      "pattern": "capabilities are proven with editor states and numbered specifications",
+      "interaction": "toolbar and numbered rows remain visible without hover"
+    },
+    "ctaPlacement": {
+      "primary": "starter-kit action in the opening and pricing panel",
+      "secondary": "documentation link in navigation",
+      "early": "action beneath the pale statement"
+    },
+    "motion": {
+      "primitive": "quiet toolbar reveal and restrained editor transition",
+      "library": "CSS transitions with low-amplitude scroll reveals",
+      "reducedMotion": "all panels settle in place and the toolbar stays static"
+    },
+    "mobileRecomposition": {
+      "strategy": "stacked pale statement above dark editor panel",
+      "rules": [
+        "keep statement and action first",
+        "stack the two hero panels",
+        "keep code text legible",
+        "turn numbered rows into readable lists",
+        "avoid overflow from editor width"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying source branding, headline, code views, pricing, or documentation copy",
+      "unreadable code on dark surfaces",
+      "hover-only toolbar disclosure",
+      "invented kit claims or compatibility",
+      "generic card wall replacing editor proof"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "pale-dark-split",
+        "selector": "[data-reference-signature=pale-dark-split]",
+        "description": "a pale statement panel beside a dark code-editor panel"
+      },
+      {
+        "id": "code-editor-proof",
+        "selector": "[data-reference-signature=code-editor-proof]",
+        "description": "editor states demonstrate real product capabilities"
+      },
+      {
+        "id": "oversized-numeral",
+        "selector": "[data-reference-signature=oversized-numeral]",
+        "description": "large numerals punctuate the specification rhythm"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening shows statement, action, and editor evidence",
+      "editor states prove verified capabilities",
+      "code remains readable on mobile",
+      "pricing and claims come from verified facts"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-07",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}
