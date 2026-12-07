@@ -316,6 +316,18 @@ function explicitlyRequested(record, request) {
   );
 }
 
+export function assertPinnedRoutesAuthorCompatible(routes) {
+  try {
+    return assertIndependentRoutes(routes, 3, {
+      allowSharedLayoutVocabulary: true,
+    });
+  } catch (error) {
+    throw new Error(
+      `Pinned reference dossier selection is not author-compatible: ${error.message}`,
+    );
+  }
+}
+
 function normalizedPinnedReferenceIds(request) {
   const source = request?.referenceDossierIds;
   if (source === undefined || source === null || source === "") return [];
@@ -1247,6 +1259,9 @@ export function buildInspirationPack(
         businessMatchedRecords.length,
         eligibleRecords.length,
       );
+    // Explicit pins opt into creative even when the business-matched pool is
+    // below the normal six-reference floor, as long as three distinct eligible
+    // dossiers can be assembled.
     if (pinnedIds.length) {
       const pinnedOutsideBusinessCount = pinnedEligibleRecords.filter(
         (record) => !businessMatchedRecords.includes(record),
@@ -1511,17 +1526,9 @@ export function buildInspirationPack(
     };
   });
 
-  if (pinnedIds.length) {
-    try {
-      assertIndependentRoutes(routes, 3, {
-        allowSharedLayoutVocabulary: true,
-      });
-    } catch (error) {
-      throw new Error(
-        `Pinned reference dossier selection is not author-compatible: ${error.message}`,
-      );
-    }
-  }
+  // Fail before paid reference analysis if the chosen filler collides on every
+  // fingerprint field. Pinned selection does not retry a different filler.
+  if (pinnedIds.length) assertPinnedRoutesAuthorCompatible(routes);
 
   const requestSummary = {
     seed,

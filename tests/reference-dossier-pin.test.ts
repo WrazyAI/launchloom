@@ -1,8 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildInspirationPack } from "../scripts/inspiration-registry.mjs";
+import {
+  assertPinnedRoutesAuthorCompatible,
+  buildInspirationPack,
+} from "../scripts/inspiration-registry.mjs";
 import { assertIndependentRoutes } from "../scripts/creative-compiler.mjs";
+import { assertInspirationPack } from "../scripts/production-experience-author.mjs";
 
 const registry = JSON.parse(
   fs.readFileSync(path.resolve("data/inspiration-registry.json"), "utf8"),
@@ -28,6 +32,38 @@ function selectedIds(pack: any) {
     .map((route: any) => route.referenceDossier?.id)
     .filter(Boolean)
     .sort();
+}
+
+function duplicateFingerprintRoutes() {
+  const baseRoute = {
+    id: "route-01",
+    label: "Pinned route",
+    navigation: "inline top navigation",
+    heroGeometry: "shared hero geometry",
+    servicePresentation: "shared service presentation",
+    sectionRhythm: "shared section rhythm",
+    typographyCategory: "shared typography",
+    imageStrategy: "shared image strategy",
+    motionOpportunity: "shared motion",
+    mobileBehavior: "shared mobile behavior",
+    referenceDossier: { id: "dossier-a" },
+    referenceIds: ["dossier-a"],
+  };
+  return [
+    baseRoute,
+    {
+      ...baseRoute,
+      id: "route-02",
+      referenceDossier: { id: "dossier-b" },
+      referenceIds: ["dossier-b"],
+    },
+    {
+      ...baseRoute,
+      id: "route-03",
+      referenceDossier: { id: "dossier-c" },
+      referenceIds: ["dossier-c"],
+    },
+  ];
 }
 
 describe("pinned reference dossiers", () => {
@@ -67,6 +103,14 @@ describe("pinned reference dossiers", () => {
     expect(pack.request.selectionHistory.pinnedTrio).toBe(false);
   });
 
+  it("still rejects duplicate fingerprints when shared layout vocabulary is allowed", () => {
+    expect(() =>
+      assertIndependentRoutes(duplicateFingerprintRoutes(), 3, {
+        allowSharedLayoutVocabulary: true,
+      }),
+    ).toThrow(/duplicate structural fingerprints/u);
+  });
+
   it("allows pinned routes to share layout vocabulary without hiding duplicate fingerprints", () => {
     const pinned = [
       "startbootstrap-clean-blog",
@@ -89,6 +133,7 @@ describe("pinned reference dossiers", () => {
         allowSharedLayoutVocabulary: true,
       }),
     ).not.toThrow();
+    expect(() => assertInspirationPack(pack)).not.toThrow();
   });
 
   it("keeps a people-led pin through plumbing focus narrowing", () => {
@@ -122,6 +167,12 @@ describe("pinned reference dossiers", () => {
     expect(pack.routes).toHaveLength(3);
     expect(selectedIds(pack)).toContain(pinned);
     expect(pack.request.selectionHistory.pinnedCount).toBe(1);
+  });
+
+  it("wraps incompatible pinned fingerprints before returning a pack", () => {
+    expect(() =>
+      assertPinnedRoutesAuthorCompatible(duplicateFingerprintRoutes()),
+    ).toThrow(/not author-compatible.*duplicate structural fingerprints/u);
   });
 
   it("pins two dossiers and fills the third route", () => {

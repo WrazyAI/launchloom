@@ -277,6 +277,10 @@ export function repairDuplicateFooterLabels(source) {
   );
 }
 
+/**
+ * Pinned runs may deliberately reuse layout vocabulary across dossiers.
+ * Source identities and structural fingerprints must still be unique.
+ */
 export function assertIndependentRoutes(
   routes,
   expected = 3,
