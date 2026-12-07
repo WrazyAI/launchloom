@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "launchloom-reference-templates",
-  "updatedAt": "2026-12-02T16:32:07.294Z",
+  "updatedAt": "2026-12-07T16:09:38.289Z",
   "policy": "internal-refinement-only; retained under owned, licensed, or permission-cleared rights",
   "summary": {
-    "extracted": 150,
+    "extracted": 156,
     "pending": 3,
     "unavailable": 0,
     "failed": 2
@@ -583,6 +583,19 @@
       "reason": null
     },
     {
+      "id": "inspora-anime-js",
+      "dossierPath": "data/reference-library/dossiers/inspora-anime-js",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "adc58441df3d2443b03ec4c946e3904e160ca0b71bacdd45b401a603f49a4207",
+      "entrypoint": "source/index.html",
+      "fileCount": 3,
+      "totalBytes": 348656,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-07T16:07:58.138Z",
+      "reason": null
+    },
+    {
       "id": "inspora-caractere-bois",
       "dossierPath": "data/reference-library/dossiers/inspora-caractere-bois",
       "status": "pending",
@@ -645,6 +658,71 @@
       "totalBytes": 109247,
       "rights": "permission-cleared",
       "retrievedAt": "2026-12-02T16:31:59.750Z",
+      "reason": null
+    },
+    {
+      "id": "inspora-overmind",
+      "dossierPath": "data/reference-library/dossiers/inspora-overmind",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "52ee0dd8c1f92392fdc105deac41cdfcb6feae6257f4711ef2c298b2bcc376aa",
+      "entrypoint": "source/index.html",
+      "fileCount": 4,
+      "totalBytes": 539083,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-07T16:08:23.050Z",
+      "reason": null
+    },
+    {
+      "id": "inspora-relace",
+      "dossierPath": "data/reference-library/dossiers/inspora-relace",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "7f1ad577051dc6b035ca6c2cc2d26bccf3c216bdb609ed1a0033b8f3ab3bc517",
+      "entrypoint": "source/index.html",
+      "fileCount": 2,
+      "totalBytes": 360960,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-07T16:08:34.537Z",
+      "reason": null
+    },
+    {
+      "id": "inspora-supaste",
+      "dossierPath": "data/reference-library/dossiers/inspora-supaste",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "2e7b80bd60dcb9e882b219ef2ad447315900d1fed824d5bcb1ad7add1b5ab574",
+      "entrypoint": "source/index.html",
+      "fileCount": 1,
+      "totalBytes": 621848,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-07T16:08:48.088Z",
+      "reason": null
+    },
+    {
+      "id": "inspora-the-content-architecture",
+      "dossierPath": "data/reference-library/dossiers/inspora-the-content-architecture",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "869cb9871f83cd478abf5d788247a8e89b7e5fa95a0935b361f3cb4fbafc1812",
+      "entrypoint": "source/index.html",
+      "fileCount": 4,
+      "totalBytes": 108014,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-07T16:09:23.189Z",
+      "reason": null
+    },
+    {
+      "id": "inspora-unkey",
+      "dossierPath": "data/reference-library/dossiers/inspora-unkey",
+      "status": "extracted",
+      "method": "live-site",
+      "digest": "66fa2a4849326f99e9f092027d9cf8c4c2d4ec53a5021e312e8f685426fa8b37",
+      "entrypoint": "source/index.html",
+      "fileCount": 4,
+      "totalBytes": 270598,
+      "rights": "permission-cleared",
+      "retrievedAt": "2026-12-07T16:09:34.421Z",
       "reason": null
     },
     {
