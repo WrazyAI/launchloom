@@ -147,4 +147,13 @@ describe("workflow dossier selection", () => {
     expect(result.status).toBe(1);
     expect(result.error).toContain("Unknown reference dossier ID(s)");
   });
+
+  it("rejects pins when dossier selection is skipped", () => {
+    const result = compile({ businessKind: "home-care" }, "skip", [
+      "--reference-dossier-ids",
+      "web-architecture-indie-interiors",
+    ]);
+    expect(result.status).toBe(1);
+    expect(result.error).toContain("require dossier selection");
+  });
 });
