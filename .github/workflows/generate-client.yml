@@ -250,19 +250,39 @@ jobs:
               *) echo "reference_dossier_ids are not supported for the $PROFILE profile" >&2; exit 1 ;;
             esac
             test "$REUSE_AUTHORED_CANDIDATES" != "true" || { echo "reference_dossier_ids cannot be combined with reuse_authored_candidates" >&2; exit 1; }
-            IFS=',' read -r -a REQUESTED_PINS <<< "$REQUESTED_REFERENCE_DOSSIER_IDS"
-            test "${#REQUESTED_PINS[@]}" -le 3 || { echo "At most three reference dossier IDs may be pinned" >&2; exit 1; }
-            NORMALIZED_PINS=()
-            for PIN_ID in "${REQUESTED_PINS[@]}"; do
-              PIN_ID="$(printf '%s' "$PIN_ID" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
-              test -n "$PIN_ID" || { echo "reference_dossier_ids contains an empty ID" >&2; exit 1; }
-              printf '%s' "$PIN_ID" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$' || { echo "reference_dossier_ids must be comma-separated lowercase dossier slugs" >&2; exit 1; }
-              test "${#PIN_ID}" -le 80 || { echo "reference_dossier_ids contains an ID longer than 80 characters" >&2; exit 1; }
-              NORMALIZED_PINS+=("$PIN_ID")
-            done
-            UNIQUE_PIN_COUNT="$(printf '%s\n' "${NORMALIZED_PINS[@]}" | sort -u | wc -l | tr -d '[:space:]')"
-            test "$UNIQUE_PIN_COUNT" -eq "${#NORMALIZED_PINS[@]}" || { echo "reference_dossier_ids must be unique" >&2; exit 1; }
-            REFERENCE_DOSSIER_IDS="$(IFS=,; printf '%s' "${NORMALIZED_PINS[*]}")"
+            REFERENCE_DOSSIER_IDS="$(node -e '
+            const raw = process.argv[1] ?? "";
+            if (/[\r\n]/u.test(raw)) {
+              console.error("reference_dossier_ids must be a single line");
+              process.exit(1);
+            }
+            if (!raw.trim()) {
+              process.stdout.write("");
+              process.exit(0);
+            }
+            const ids = raw.split(",").map((id) => id.trim().toLowerCase());
+            if (ids.some((id) => !id)) {
+              console.error("reference_dossier_ids contains an empty ID");
+              process.exit(1);
+            }
+            if (ids.length > 3) {
+              console.error("At most three reference dossier IDs may be pinned");
+              process.exit(1);
+            }
+            for (const id of ids) {
+              if (!/^[a-z0-9]+(-[a-z0-9]+)*$/u.test(id) || id.length > 80) {
+                console.error(
+                  "reference_dossier_ids must be comma-separated lowercase dossier slugs of 80 characters or fewer",
+                );
+                process.exit(1);
+              }
+            }
+            if (new Set(ids).size !== ids.length) {
+              console.error("reference_dossier_ids must be unique");
+              process.exit(1);
+            }
+            process.stdout.write(ids.join(","));
+            ' "$REQUESTED_REFERENCE_DOSSIER_IDS")" || exit 1
           fi
           printf '%s\n' "renderer=$RENDERER" >> "$GITHUB_OUTPUT"
           printf '%s\n' "foundation_id=$FOUNDATION_ID" >> "$GITHUB_OUTPUT"

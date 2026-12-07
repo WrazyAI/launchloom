@@ -86,10 +86,13 @@ function main() {
     registry,
     repositoryRoot: root,
     requiredRoutes: Number.parseInt(args["required-routes"] || "3", 10) || 3,
-    referenceDossierIds: String(args["reference-dossier-ids"] || "")
-      .split(",")
-      .map((id) => id.trim().toLowerCase())
-      .filter(Boolean),
+    referenceDossierIds:
+      args["reference-dossier-ids"] === undefined ||
+      String(args["reference-dossier-ids"]).trim() === ""
+        ? []
+        : String(args["reference-dossier-ids"])
+            .split(",")
+            .map((id) => id.trim().toLowerCase()),
   });
   console.log(JSON.stringify(result, null, 2));
 }

@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -95,5 +96,21 @@ describe("creative reference availability", () => {
         referenceDossierIds: ["not-a-real-dossier"],
       }),
     ).toThrow(/Unknown reference dossier ID/u);
+  });
+
+  it("rejects a trailing empty pin from the CLI", () => {
+    const result = spawnSync(
+      process.execPath,
+      [
+        "scripts/reference-availability.mjs",
+        "--industry",
+        "coffee-roaster",
+        "--reference-dossier-ids",
+        "web-architecture-indie-interiors,",
+      ],
+      { encoding: "utf8" },
+    );
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("must not be empty");
   });
 });
