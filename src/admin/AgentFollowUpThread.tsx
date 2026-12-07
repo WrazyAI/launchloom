@@ -28,7 +28,7 @@ export type FollowUpError = {
 
 const DRAFT_LIMIT = 2_000;
 const DIAGNOSIS_REQUEST =
-  "Diagnose this failed run. State what is confirmed, what evidence is missing, and the exact next checks. Do not propose page edits.";
+  "Diagnose this failed run. State what is confirmed, what evidence is missing, one concrete recommendation to resolve it, and the exact next checks. Do not propose page edits.";
 const RECORDED_ERROR_REQUEST =
   "What caused this recorded error, and what is needed to finish the run?";
 
@@ -87,19 +87,24 @@ function Card({
   const delivered = suggestion.status === "delivered";
   const needsReview = suggestion.status === "needs_review";
   const failed = suggestion.status === "failed";
+  const unpinned = !suggestion.baseDeploymentId;
+  const needsPreview = unpinned || !hasPreview;
   const label = running
     ? "Revision running"
     : delivered
       ? "Open revised preview"
       : failed
         ? "Revision failed"
-        : needsReview || (!writable && !hasPreview)
-          ? "Needs review"
-          : writable
-            ? "Fix in Agent runs"
-            : "Open latest preview";
-  const disabled =
-    running || failed || needsReview || (!writable && !hasPreview);
+        : needsPreview
+          ? "Preview required"
+          : needsReview
+            ? "Needs review"
+            : writable
+              ? "Fix in Agent runs"
+              : "Open latest preview";
+  const disabled = running || failed || needsReview || needsPreview;
+  const canConfirm =
+    !writable && hasPreview && !unpinned && !running && !delivered && !failed;
   return (
     <article className="admin-follow-up-card" data-status={suggestion.status}>
       <h4 className="admin-follow-up-card__heading">Suggested fix</h4>
@@ -117,7 +122,12 @@ function Card({
       >
         {label}
       </button>
-      {!writable && hasPreview && !running && !delivered && !failed ? (
+      {needsPreview && !running && !delivered && !failed ? (
+        <p className="admin-follow-up-card__scope">
+          A verified preview is required before this fix can be applied.
+        </p>
+      ) : null}
+      {canConfirm ? (
         <button
           type="button"
           className="admin-follow-up-card__confirm"
@@ -284,6 +294,7 @@ export function AgentFollowUpThread({
     return () => window.clearInterval(timer);
   }, [visible, thread?.activeRequestId, refresh]);
 
+  const failedRun = Boolean(failureStage);
   const waitingForPreview = mode === "improvement" && refreshing;
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -332,7 +343,11 @@ export function AgentFollowUpThread({
       retry.current = null;
       setPending(null);
       if (result.fallback) {
-        setNotice("Choose Ask about this run or Request an improvement.");
+        setNotice(
+          failedRun
+            ? "Choose Diagnose failure, Ask about this run, or Suggest a fix."
+            : "Choose Ask about this run or Request an improvement.",
+        );
         return;
       }
       if (result.thread) {
@@ -395,11 +410,8 @@ export function AgentFollowUpThread({
     }
   }
 
-  const failedRun = Boolean(failureStage);
-  const diagnosisOnly =
-    Boolean(diagnosisStage) || (failedRun && mode === "diagnose");
+  const diagnosisOnly = mode === "diagnose";
   const showDiagnosis = failedRun || Boolean(diagnosisStage);
-  const hideSuggestions = failedRun || diagnosisOnly;
   return (
     <section
       className="admin-follow-ups"
@@ -427,9 +439,7 @@ export function AgentFollowUpThread({
                   {message.role === "admin" ? "You" : "Agent"}
                 </span>
                 <p>{message.text}</p>
-                {hideSuggestions
-                  ? null
-                  : message.suggestions.map((suggestion) => (
+                {message.suggestions.map((suggestion) => (
                   <Card
                     key={suggestion.id}
                     suggestion={suggestion}
@@ -459,8 +469,9 @@ export function AgentFollowUpThread({
             <div className="admin-follow-ups__empty">
               <h3>Continue this run</h3>
               <p>
-                Ask what happened or describe an improvement you’d like the
-                agent to suggest.
+                {failedRun
+                  ? "Ask what happened, or ask the agent for a fix."
+                  : "Ask what happened or describe an improvement you’d like the agent to suggest."}
               </p>
             </div>
           ) : null}
@@ -508,7 +519,11 @@ export function AgentFollowUpThread({
             onChange={(event) => setDraft(event.target.value)}
             rows={2}
             maxLength={DRAFT_LIMIT}
-            placeholder="Ask about this run, or describe what to improve"
+            placeholder={
+              failedRun
+                ? "Ask about this run, or ask for a fix"
+                : "Ask about this run, or describe what to improve"
+            }
           />
           <div className="admin-follow-ups__bar">
             <select
@@ -521,17 +536,13 @@ export function AgentFollowUpThread({
               {showDiagnosis ? (
                 <option value="diagnose">Diagnose failure</option>
               ) : null}
-              {diagnosisOnly ? null : (
-                <>
-                  {failedRun ? null : (
-                    <option value="auto">Decide automatically</option>
-                  )}
-                  <option value="question">Ask about this run</option>
-                  {!failedRun && thread?.writable ? (
-                    <option value="improvement">Request an improvement</option>
-                  ) : null}
-                </>
-              )}
+              <option value="auto">Decide automatically</option>
+              <option value="question">Ask about this run</option>
+              {failedRun || thread?.writable ? (
+                <option value="improvement">
+                  {failedRun ? "Suggest a fix" : "Request an improvement"}
+                </option>
+              ) : null}
             </select>
             <button type="submit" disabled={!draft.trim() || busy || waitingForPreview}>
               {busy ? "Sending..." : "Send"}
@@ -540,8 +551,10 @@ export function AgentFollowUpThread({
         </form>
         <p className="admin-follow-ups__note">
           {diagnosisOnly
-            ? "Diagnosis uses the recorded failure, cached summary and runtime evidence."
-            : "Replies use recorded run activity. Suggested fixes need your approval."}
+            ? "Diagnosis uses the recorded failure, cached summary and runtime evidence, and includes a concrete recommendation. Choose Suggest a fix for page-level fixes."
+            : failedRun && mode === "improvement"
+              ? "Recommendations use the recorded failure and run evidence. Applying a page fix requires a verified preview."
+              : "Replies use recorded run activity. Suggested fixes need your approval."}
         </p>
       </div>
     </section>

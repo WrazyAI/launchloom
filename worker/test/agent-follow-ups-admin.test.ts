@@ -401,6 +401,19 @@ describe("failed-run diagnosis", () => {
     latestPreview: null,
     writable: false,
   };
+  const recommendationPreview = {
+    repository: "WrazyAI/site-a",
+    attemptId: "attempt-preview",
+    project: "site-a",
+    pr: 9,
+    sha: "a".repeat(40),
+    deploymentId: "4c1e9a2b",
+    previewUrl: "https://4c1e9a2b.site-a.pages.dev",
+  };
+  const recommendationThread = {
+    ...diagnosisThread,
+    latestPreview: recommendationPreview,
+  };
 
   const diagnosisEvidence = {
     attemptId: "attempt-a",
@@ -425,6 +438,7 @@ describe("failed-run diagnosis", () => {
     appended: Array<Record<string, unknown>>,
     cachedHash = "hash",
     evidence: unknown = diagnosisEvidence,
+    threadOverride: unknown = diagnosisThread,
   ) {
     return {
       AGENT_FOLLOW_UPS_ENABLED: "true",
@@ -443,7 +457,7 @@ describe("failed-run diagnosis", () => {
       },
       REVISION_COORDINATOR: {
         getByName: () => ({
-          readAgentThread: async () => diagnosisThread,
+          readAgentThread: async () => threadOverride,
           agentRunEvidence: async () => evidence,
           reserveAgentCommand: async () => ({ duplicate: false, reservedAt: 1 }),
           releaseAgentCommand: async () => {},
@@ -466,8 +480,10 @@ describe("failed-run diagnosis", () => {
       })!,
     );
     let prompt = "";
+    let systemPrompt = "";
     network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
       const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+      systemPrompt = body.input[0].content[0].text;
       prompt = body.input[1].content[0].text;
       return HttpResponse.json({
         status: "completed",
@@ -475,7 +491,7 @@ describe("failed-run diagnosis", () => {
           content: [{
             type: "output_text",
             text: JSON.stringify({
-              answer: "Confirmed: the technical gate failed. Missing: the exact gate output. Next checks: inspect the rendered gate findings.",
+              answer: "Confirmed: the technical gate failed. Missing: the exact gate output. Recommendation: inspect the rendered gate findings before retrying. Next checks: inspect the rendered gate findings.",
             }),
           }],
         }],
@@ -496,34 +512,38 @@ describe("failed-run diagnosis", () => {
       path,
     );
     expect(response?.status).toBe(200);
+    expect(systemPrompt).toContain("Recommendation");
     expect(prompt).toContain("Cached explanation from the failed run.");
     expect(prompt).toContain("Rendered quality checks did not pass: contrast 2.8:1.");
     expect(prompt).toContain('"stage":"technical"');
     expect(appended[0]).toMatchObject({ intent: "diagnose", suggestions: [] });
   });
 
-  it("forces automatic requests on a failed run into diagnosis", async () => {
+  it("recommends a fix for a failed run without forcing diagnosis", async () => {
     const appended: Array<Record<string, unknown>> = [];
-    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
-      HttpResponse.json({
+    let prompt = "";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      prompt = JSON.stringify(await request.json());
+      return HttpResponse.json({
         status: "completed",
         output: [{
           content: [{
             type: "output_text",
             text: JSON.stringify({
-              answer: "Confirmed: the run failed. Missing: the exact cause. Next checks: inspect the stage.",
+              answer: "Confirmed: the technical stage failed. Missing: the exact gate output. Recommendation: inspect the rendered gate findings, then retry the technical stage.",
+              suggestions: [],
             }),
           }],
         }],
-      }),
-    ));
+      });
+    }));
     const response = await agentFollowUpsAdmin(
       new Request(`https://api.test${path}`, {
         method: "POST",
         body: JSON.stringify({
           requestId: "00000000-0000-4000-8000-000000000006",
-          text: "What happened?",
-          mode: "auto",
+          text: "What should I do to fix it?",
+          mode: "improvement",
         }),
       }),
       diagnosisEnv(appended),
@@ -531,9 +551,68 @@ describe("failed-run diagnosis", () => {
       path,
     );
     expect(response?.status).toBe(200);
+    expect(prompt).toContain("FAILURE CONTEXT");
+    expect(prompt).toContain("Rendered quality checks did not pass.");
     expect(appended[0]).toMatchObject({
-      intent: "diagnose",
+      intent: "improvement",
       suggestions: [],
+    });
+  });
+
+  it("keeps a failed-run suggestion pinned to a verified preview", async () => {
+    const appended: Array<Record<string, unknown>> = [];
+    let prompt = "";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      prompt = JSON.stringify(await request.json());
+      return HttpResponse.json({
+        status: "completed",
+        output: [{
+          content: [{
+            type: "output_text",
+            text: JSON.stringify({
+              answer: "Confirmed: the technical stage failed. Missing: the exact gate output. Recommendation: inspect the rendered gate findings, then apply the pinned preview fix.",
+              suggestions: [{
+                issue: "The technical stage did not record its gate output.",
+                probableCause: "The rendered gate result was not persisted.",
+                causeStatus: "not_recorded",
+                suggestedFix: "Capture the rendered gate output before the next retry.",
+                edits: [{ page: "Home", section: "Hero", instruction: "Keep the current hero and verify contrast." }],
+                checks: ["Confirm the next run records the gate result."],
+                evidence: [{ label: "Recorded failure", source: "attempt event" }],
+                guardrails: ["Preserve verified facts and client assets."],
+              }],
+            }),
+          }],
+        }],
+      });
+    }));
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000007",
+          text: "Recommend a fix.",
+          mode: "improvement",
+          baseDeploymentId: recommendationPreview.deploymentId,
+        }),
+      }),
+      diagnosisEnv(
+        appended,
+        "hash",
+        diagnosisEvidence,
+        recommendationThread,
+      ),
+      { role: "admin" },
+      path,
+    );
+    expect(response?.status).toBe(200);
+    expect(prompt).toContain("A verified preview is available for page fixes.");
+    expect(appended[0]).toMatchObject({
+      intent: "improvement",
+      suggestions: [{
+        baseDeploymentId: recommendationPreview.deploymentId,
+        baseSha: recommendationPreview.sha,
+      }],
     });
   });
 
@@ -579,6 +658,123 @@ describe("failed-run diagnosis", () => {
     expect(appended[0]).toMatchObject({
       intent: "question",
       suggestions: [],
+    });
+  });
+
+  it("applies a failed-run suggestion to a verified preview", async () => {
+    const suggestion = {
+      id: "suggestion-1",
+      baseSha: recommendationPreview.sha,
+      baseDeploymentId: recommendationPreview.deploymentId,
+      brief: "Apply the pinned fix.",
+    };
+    const applyThread = {
+      ...recommendationThread,
+      messages: [{
+        id: "agent-1",
+        role: "agent",
+        text: "One fix is available.",
+        intent: "improvement",
+        attemptId: "attempt-a",
+        createdAt: 1,
+        suggestions: [suggestion],
+      }],
+    };
+    let enqueued: Record<string, unknown> | null = null;
+    const applyPath = `${path}/suggestion-1/apply`;
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${applyPath}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000008",
+          baseDeploymentId: recommendationPreview.deploymentId,
+        }),
+      }),
+      {
+        AGENT_FOLLOW_UPS_ENABLED: "true",
+        OPENCODE_GO_API_KEY: "test-key",
+        GENERATION_LEDGER: {
+          getByName: () => ({
+            getAttempt: async (id: string) =>
+              id === "attempt-a"
+                ? failedAttempt
+                : { ...failedAttempt, attemptId: "attempt-preview", deliveryStatus: "preview_ready" },
+            issueRepository: async () => "WrazyAI/site-a",
+          }),
+        },
+        REVISION_COORDINATOR: {
+          getByName: () => ({
+            readAgentThread: async () => applyThread,
+            enqueueAgentFollowUp: async (input: Record<string, unknown>) => {
+              enqueued = input;
+              return { ok: true, requestId: "request-1", queueStatus: "queued" };
+            },
+          }),
+        },
+      } as never,
+      { role: "admin" },
+      applyPath,
+    );
+    expect(response?.status).toBe(202);
+    expect(enqueued).toMatchObject({
+      repo: "WrazyAI/site-a",
+      baseSha: recommendationPreview.sha,
+      baseDeploymentId: recommendationPreview.deploymentId,
+      suggestionId: "suggestion-1",
+    });
+  });
+
+  it("rejects a failed-run suggestion without a verified preview", async () => {
+    const suggestion = {
+      id: "suggestion-1",
+      baseSha: null,
+      baseDeploymentId: null,
+      brief: "No pinned preview.",
+    };
+    const applyPath = `${path}/suggestion-1/apply`;
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${applyPath}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000009",
+          baseDeploymentId: "4c1e9a2b",
+        }),
+      }),
+      {
+        AGENT_FOLLOW_UPS_ENABLED: "true",
+        OPENCODE_GO_API_KEY: "test-key",
+        GENERATION_LEDGER: {
+          getByName: () => ({
+            getAttempt: async () => failedAttempt,
+            issueRepository: async () => "WrazyAI/site-a",
+          }),
+        },
+        REVISION_COORDINATOR: {
+          getByName: () => ({
+            readAgentThread: async () => ({
+              ...diagnosisThread,
+              messages: [{
+                id: "agent-1",
+                role: "agent",
+                text: "No pinned fix.",
+                intent: "improvement",
+                attemptId: "attempt-a",
+                createdAt: 1,
+                suggestions: [suggestion],
+              }],
+            }),
+          }),
+        },
+      } as never,
+      { role: "admin" },
+      applyPath,
+    );
+    expect(response?.status).toBe(409);
+    await expect(response?.json()).resolves.toMatchObject({
+      error: {
+        code: "preview_not_writable",
+        message: "A verified preview is required before a fix can be applied.",
+      },
     });
   });
 });
