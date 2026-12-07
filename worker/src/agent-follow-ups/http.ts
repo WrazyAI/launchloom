@@ -435,6 +435,16 @@ async function applyAgentSuggestion(
   const attempt = await ledger.getAttempt(attemptId);
   if (!attempt)
     return json({ error: { code: "not_found", message: "Attempt not found." } }, 404);
+  if (attempt.executionStatus === "failed")
+    return json(
+      {
+        error: {
+          code: "diagnosis_only",
+          message: "A failed run can only be diagnosed until a verified preview exists.",
+        },
+      },
+      409,
+    );
   const siteRepository =
     (attempt.issueNumber
       ? await ledger.issueRepository(attempt.issueNumber)
@@ -741,7 +751,7 @@ export async function agentFollowUpsAdmin(
   }
   const requestId = String(body.requestId || "");
   const text = String(body.text || "").trim().slice(0, 2_000);
-  const mode = String(body.mode || "auto");
+  let mode = String(body.mode || "auto");
   const requestedStage = String(body.stage || "").trim();
   const wantsStream = request.headers.get("Accept") === AGENT_FOLLOW_UP_STREAM;
   if (
@@ -804,6 +814,10 @@ export async function agentFollowUpsAdmin(
     await release();
     throw error;
   }
+  // A failed run, or a run without a verified preview, can only be diagnosed.
+  if (attempt.executionStatus === "failed" || !current.writable) {
+    mode = "diagnose";
+  }
   const diagnosisStage =
     mode === "diagnose"
       ? requestedStage || attempt.failure.stage || ""
@@ -820,22 +834,31 @@ export async function agentFollowUpsAdmin(
       400,
     );
   }
-  const diagnosisEvidence =
-    mode === "diagnose"
-      ? buildWorkflowFailureEvidence({
-          attempt,
-          stage: diagnosisStage,
-          evidence: selectedEvidence,
-          apiKey,
-        })
+  let diagnosisHash: string | null = null;
+  let cachedSummary: Awaited<
+    ReturnType<typeof ledger.readWorkflowFailureSummary>
+  > = null;
+  try {
+    const diagnosisEvidence =
+      mode === "diagnose"
+        ? buildWorkflowFailureEvidence({
+            attempt,
+            stage: diagnosisStage,
+            evidence: selectedEvidence,
+            apiKey,
+          })
+        : null;
+    diagnosisHash = diagnosisEvidence
+      ? await workflowFailureEvidenceHash(diagnosisEvidence)
       : null;
-  const diagnosisHash = diagnosisEvidence
-    ? await workflowFailureEvidenceHash(diagnosisEvidence)
-    : null;
-  const cachedSummary =
-    mode === "diagnose"
-      ? await ledger.readWorkflowFailureSummary(attemptId, diagnosisStage)
-      : null;
+    cachedSummary =
+      mode === "diagnose"
+        ? await ledger.readWorkflowFailureSummary(attemptId, diagnosisStage)
+        : null;
+  } catch (error) {
+    await release();
+    throw error;
+  }
   const diagnosis =
     mode === "diagnose"
       ? buildAgentFailureContext({
@@ -879,6 +902,7 @@ export async function agentFollowUpsAdmin(
     );
   }
   const history = current.messages
+    .filter((message) => message.attemptId === attemptId)
     .slice(-12)
     .map((message) => `${message.role}: ${message.text}`)
     .join("\n");

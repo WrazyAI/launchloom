@@ -36,7 +36,7 @@ const workflowFailurePrivacy = createPrivacyPolicy();
 
 type SummaryState =
   | { status: "loading" | "error" }
-  | { status: "ready"; text: string; evidenceHash: string };
+  | { status: "ready"; text: string; evidenceHash: string; evidenceKey: string };
 
 /**
  * One plain-language line in the directory. The full graph lives in the
@@ -357,9 +357,17 @@ export function WorkflowRunPanel({
     matchingEvidence.at(-1);
   const selectedFailure = selected === attributed ? attempt?.failure : undefined;
   const summaryKey = selected ? `${attemptId}:${selected}` : "";
+  const summaryEvidenceKey = JSON.stringify([
+    shownEvent?.eventKey,
+    shownEvent?.detail,
+    selectedFailure?.code,
+    selectedFailure?.detail,
+    selectedFailure?.summary,
+    selectedFailure?.nextStep,
+  ]);
   const summary = summaries[summaryKey];
 
-  async function generateSummary(stage: string) {
+  async function generateSummary(stage: string, evidenceKey: string) {
     if (!summaryKey) return;
     const requests = summaryRequests.current;
     if (requests.has(summaryKey)) return;
@@ -377,6 +385,7 @@ export function WorkflowRunPanel({
             status: "ready",
             text: result.summary,
             evidenceHash: result.evidenceHash,
+            evidenceKey,
           },
         }));
     } catch {
@@ -388,7 +397,7 @@ export function WorkflowRunPanel({
   }
 
   useEffect(() => {
-    if (!attempt || !selectedStage || !summaryKey || !onFailureHandoff) return;
+    if (!attempt || !selectedStage || !summaryKey) return;
     if (stageStatus(
       selectedStage.status,
       active,
@@ -396,15 +405,18 @@ export function WorkflowRunPanel({
       attempt.deliveryStatus,
     ).tone !== "failure")
       return;
-    if (summaries[summaryKey]) return;
-    void generateSummary(selectedStage.stage);
+    const current = summaries[summaryKey];
+    if (current?.status === "loading" || current?.status === "error") return;
+    if (current?.status === "ready" && current.evidenceKey === summaryEvidenceKey)
+      return;
+    void generateSummary(selectedStage.stage, summaryEvidenceKey);
   }, [
     attemptId,
     selected,
     selectedStage?.stage,
     selectedStage?.status,
+    summaryEvidenceKey,
     summaries,
-    onFailureHandoff,
   ]);
 
   return (
@@ -589,7 +601,7 @@ export function WorkflowRunPanel({
                 active,
                 selectedStage.stage,
                 attempt.deliveryStatus,
-              ).tone === "failure" && onFailureHandoff ? (
+              ).tone === "failure" ? (
                 <>
                   {summary?.status === "loading" ? (
                     <p className="flow-muted" role="status">
@@ -609,13 +621,20 @@ export function WorkflowRunPanel({
                       <button
                         type="button"
                         className="admin-button admin-button--quiet flow-focus__handoff"
-                        onClick={() => void generateSummary(selectedStage.stage)}
+                        onClick={() =>
+                          void generateSummary(
+                            selectedStage.stage,
+                            summaryEvidenceKey,
+                          )
+                        }
                       >
                         Retry summary
                       </button>
                     </div>
                   ) : null}
-                  {summary?.status === "ready" || summary?.status === "error" ? (
+                  {(summary?.status === "ready" ||
+                    summary?.status === "error") &&
+                  onFailureHandoff ? (
                     <button
                       type="button"
                       className="admin-button admin-button--quiet flow-focus__handoff"
