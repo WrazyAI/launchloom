@@ -595,7 +595,11 @@ function assertInspirationPack(pack) {
           `Inspiration route ${route.id || "unknown"} is missing ${key}.`,
         );
   }
-  const contracts = assertIndependentRoutes(pack.routes);
+  const contracts = assertIndependentRoutes(pack.routes, 3, {
+    allowSharedLayoutVocabulary:
+      Array.isArray(pack.request?.pinnedReferenceIds) &&
+      pack.request.pinnedReferenceIds.length > 0,
+  });
   if (pack.referenceEvidenceRequired || Number(pack.version || 1) >= 2) {
     for (const route of contracts)
       validateReferenceDna(route.referenceDna, { requireEvidence: true });

@@ -204,6 +204,7 @@ jobs:
           REQUESTED_PACK: ${{ github.event.client_payload.pack_id || inputs.pack_id || '' }}
           REQUESTED_VARIANT: ${{ github.event.client_payload.pack_variant || inputs.pack_variant || '' }}
           REQUESTED_REFERENCE_DOSSIER_IDS: ${{ github.event.client_payload.reference_dossier_ids || inputs.reference_dossier_ids || '' }}
+          REUSE_AUTHORED_CANDIDATES: ${{ github.event_name == 'workflow_dispatch' && inputs.reuse_authored_candidates || false }}
           PROFILE: ${{ needs.profile_policy.outputs.profile }}
         run: |
           RENDERER=creative
@@ -244,11 +245,16 @@ jobs:
           REFERENCE_DOSSIER_IDS=""
           if [ -n "$REQUESTED_REFERENCE_DOSSIER_IDS" ]; then
             test "$RENDERER" = "creative" || { echo "reference_dossier_ids only apply to the creative renderer" >&2; exit 1; }
+            case "$PROFILE" in
+              full|full-preview|creative-only) ;;
+              *) echo "reference_dossier_ids are not supported for the $PROFILE profile" >&2; exit 1 ;;
+            esac
+            test "$REUSE_AUTHORED_CANDIDATES" != "true" || { echo "reference_dossier_ids cannot be combined with reuse_authored_candidates" >&2; exit 1; }
             IFS=',' read -r -a REQUESTED_PINS <<< "$REQUESTED_REFERENCE_DOSSIER_IDS"
             test "${#REQUESTED_PINS[@]}" -le 3 || { echo "At most three reference dossier IDs may be pinned" >&2; exit 1; }
             NORMALIZED_PINS=()
             for PIN_ID in "${REQUESTED_PINS[@]}"; do
-              PIN_ID="$(printf '%s' "$PIN_ID" | tr -d '[:space:]')"
+              PIN_ID="$(printf '%s' "$PIN_ID" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
               test -n "$PIN_ID" || { echo "reference_dossier_ids contains an empty ID" >&2; exit 1; }
               printf '%s' "$PIN_ID" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$' || { echo "reference_dossier_ids must be comma-separated lowercase dossier slugs" >&2; exit 1; }
               test "${#PIN_ID}" -le 80 || { echo "reference_dossier_ids contains an ID longer than 80 characters" >&2; exit 1; }
@@ -266,7 +272,7 @@ jobs:
           printf '%s\n' "reference_dossier_ids=$REFERENCE_DOSSIER_IDS" >> "$GITHUB_OUTPUT"
 
   focused_test:
-    needs: profile_policy
+    needs: [profile_policy, renderer_policy]
     if: ${{ needs.profile_policy.outputs.profile == 'full-preview' || needs.profile_policy.outputs.profile == 'seo-only' || needs.profile_policy.outputs.profile == 'creative-only' }}
     permissions:
       contents: read

@@ -1,7 +1,10 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { buildRouteContract } from "./creative-compiler.mjs";
+import {
+  assertIndependentRoutes,
+  buildRouteContract,
+} from "./creative-compiler.mjs";
 import {
   buildReferenceDna,
   inferCompositionTopology,
@@ -314,14 +317,18 @@ function explicitlyRequested(record, request) {
 }
 
 function normalizedPinnedReferenceIds(request) {
-  const raw = Array.isArray(request?.referenceDossierIds)
-    ? request.referenceDossierIds
-    : String(request?.referenceDossierIds || "").split(",");
-  const ids = raw
-    .map((value) => cleanText(value, 80).toLowerCase())
-    .filter(Boolean);
+  const source = request?.referenceDossierIds;
+  if (source === undefined || source === null || source === "") return [];
+  const raw = Array.isArray(source) ? source : String(source).split(",");
+  const ids = raw.map((value) => String(value || "").trim().toLowerCase());
+  if (ids.some((id) => !id))
+    throw new Error("Pinned reference dossier IDs must not be empty.");
   if (ids.length > 3)
     throw new Error("At most three reference dossier IDs may be pinned.");
+  if (ids.some((id) => id.length > 80))
+    throw new Error(
+      "Pinned reference dossier IDs must be 80 characters or fewer.",
+    );
   if (new Set(ids).size !== ids.length)
     throw new Error("Pinned reference dossier IDs must be unique.");
   for (const id of ids)
@@ -1398,6 +1405,14 @@ export function buildInspirationPack(
       `The inspiration registry cannot supply three structurally independent creative routes for '${industry}'.`,
     );
   const anchors = selection.chosen.anchors;
+  if (pinnedIds.length) {
+    const selectedIds = new Set(anchors.map((anchor) => anchor.id.toLowerCase()));
+    const missingPinnedIds = pinnedIds.filter((id) => !selectedIds.has(id));
+    if (missingPinnedIds.length)
+      throw new Error(
+        `Pinned reference dossier(s) were not selected: ${missingPinnedIds.join(", ")}.`,
+      );
+  }
   const selectedHeroArchetypes = anchors.map(normalizedHeroArchetype);
   const heroArchetypeGroups = registry.records.reduce((groups, record) => {
     const archetype = normalizedHeroArchetype(record);
@@ -1495,6 +1510,18 @@ export function buildInspirationPack(
       fingerprint: contract.fingerprint,
     };
   });
+
+  if (pinnedIds.length) {
+    try {
+      assertIndependentRoutes(routes, 3, {
+        allowSharedLayoutVocabulary: true,
+      });
+    } catch (error) {
+      throw new Error(
+        `Pinned reference dossier selection is not author-compatible: ${error.message}`,
+      );
+    }
+  }
 
   const requestSummary = {
     seed,

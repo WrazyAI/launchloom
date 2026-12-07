@@ -67,6 +67,80 @@ describe("pinned reference dossiers", () => {
     expect(pack.request.selectionHistory.pinnedTrio).toBe(false);
   });
 
+  it("allows pinned routes to share layout vocabulary without hiding duplicate fingerprints", () => {
+    const pinned = [
+      "startbootstrap-clean-blog",
+      "templatemo-medic-care",
+      "html5up-home-care-story",
+    ];
+    const pack = buildInspirationPack(
+      {
+        ...baseRequest,
+        referenceDossierIds: pinned,
+      },
+      registry,
+      options,
+    );
+
+    expect(selectedIds(pack)).toEqual([...pinned].sort());
+    expect(() => assertIndependentRoutes(pack.routes)).toThrow(/navigation/u);
+    expect(() =>
+      assertIndependentRoutes(pack.routes, 3, {
+        allowSharedLayoutVocabulary: true,
+      }),
+    ).not.toThrow();
+  });
+
+  it("keeps a people-led pin through plumbing focus narrowing", () => {
+    const pinned = "web-homeservices-roto-rooter";
+    const pack = buildInspirationPack(
+      {
+        ...baseRequest,
+        industry: "plumbing",
+        businessFocusTerms: ["plumbing"],
+        referenceDossierIds: [pinned],
+      },
+      registry,
+      options,
+    );
+
+    expect(selectedIds(pack)).toContain(pinned);
+  });
+
+  it("allows a partial pin to complete a short business-matched pool", () => {
+    const pinned = "web-architecture-indie-interiors";
+    const pack = buildInspirationPack(
+      {
+        ...baseRequest,
+        industry: "coffee-roaster",
+        referenceDossierIds: [pinned],
+      },
+      registry,
+      options,
+    );
+
+    expect(pack.routes).toHaveLength(3);
+    expect(selectedIds(pack)).toContain(pinned);
+    expect(pack.request.selectionHistory.pinnedCount).toBe(1);
+  });
+
+  it("pins two dossiers and fills the third route", () => {
+    const pinned = architectureTrio.slice(0, 2);
+    const pack = buildInspirationPack(
+      {
+        ...baseRequest,
+        referenceDossierIds: pinned,
+      },
+      registry,
+      options,
+    );
+
+    expect(pack.routes).toHaveLength(3);
+    expect(selectedIds(pack)).toEqual(expect.arrayContaining(pinned));
+    expect(pack.request.selectionHistory.pinnedCount).toBe(2);
+    expect(pack.request.selectionHistory.pinnedTrio).toBe(false);
+  });
+
   it("keeps a pinned trio even when it repeats the latest launch", () => {
     const first = buildInspirationPack(
       { ...baseRequest, seed: "pinned-repeat" },
@@ -158,6 +232,32 @@ describe("pinned reference dossiers", () => {
         options,
       ),
     ).toThrow(/Invalid pinned reference dossier ID/u);
+  });
+
+  it("rejects empty pinned ID elements", () => {
+    expect(() =>
+      buildInspirationPack(
+        {
+          ...baseRequest,
+          referenceDossierIds: ["web-architecture-indie-interiors", ""],
+        },
+        registry,
+        options,
+      ),
+    ).toThrow(/must not be empty/u);
+  });
+
+  it("rejects pinned IDs longer than 80 characters", () => {
+    expect(() =>
+      buildInspirationPack(
+        {
+          ...baseRequest,
+          referenceDossierIds: ["a".repeat(81)],
+        },
+        registry,
+        options,
+      ),
+    ).toThrow(/80 characters or fewer/u);
   });
 
   it("rejects a pinned record without a validated production dossier", () => {

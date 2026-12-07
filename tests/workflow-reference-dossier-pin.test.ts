@@ -30,6 +30,7 @@ function runRendererPolicy(overrides: Record<string, string>) {
         REQUESTED_PACK: "",
         REQUESTED_VARIANT: "",
         REQUESTED_REFERENCE_DOSSIER_IDS: "",
+        REUSE_AUTHORED_CANDIDATES: "false",
         PROFILE: "full",
         ...overrides,
       },
@@ -60,6 +61,10 @@ describe("workflow reference dossier pin", () => {
     expect(document.jobs.generate.env.REFERENCE_DOSSIER_IDS).toBe(
       "${{ needs.renderer_policy.outputs.reference_dossier_ids }}",
     );
+    expect(document.jobs.focused_test.needs).toEqual([
+      "profile_policy",
+      "renderer_policy",
+    ]);
     expect(document.jobs.focused_test.with.reference_dossier_ids).toBe(
       "${{ needs.renderer_policy.outputs.reference_dossier_ids }}",
     );
@@ -96,7 +101,7 @@ describe("workflow reference dossier pin", () => {
     ],
     [
       "malformed IDs",
-      { REQUESTED_REFERENCE_DOSSIER_IDS: "Web Architecture" },
+      { REQUESTED_REFERENCE_DOSSIER_IDS: "web architecture" },
       /lowercase dossier slugs/u,
     ],
     [
@@ -107,6 +112,22 @@ describe("workflow reference dossier pin", () => {
         REQUESTED_REFERENCE_DOSSIER_IDS: "web-architecture-indie-interiors",
       },
       /only apply to the creative renderer/u,
+    ],
+    [
+      "an unsupported profile",
+      {
+        PROFILE: "seo-only",
+        REQUESTED_REFERENCE_DOSSIER_IDS: "web-architecture-indie-interiors",
+      },
+      /not supported for the seo-only profile/u,
+    ],
+    [
+      "candidate reuse",
+      {
+        REUSE_AUTHORED_CANDIDATES: "true",
+        REQUESTED_REFERENCE_DOSSIER_IDS: "web-architecture-indie-interiors",
+      },
+      /cannot be combined with reuse_authored_candidates/u,
     ],
   ])("rejects %s", (_name, overrides, message) => {
     const result = runRendererPolicy(overrides);
