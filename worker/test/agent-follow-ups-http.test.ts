@@ -82,6 +82,7 @@ describe("agent follow-up preview deliveries", () => {
           failures: [{ stage: "technical", code: null, summary: "Contrast failed." }],
           routeChecks: [],
           assets: { requested: 3, placed: 2, skipped: 1, providerFailure: null },
+          runtimeExcerpt: "Contrast failed on the hero.",
           preview: delivery,
           recordedAt: 1_700_000_000_000,
         }),
@@ -94,6 +95,7 @@ describe("agent follow-up preview deliveries", () => {
       "wrazyai/example-client",
     ).latestAgentRunEvidence("WrazyAI/example-client");
     expect(stored?.selectedCandidateId).toBe("candidate-b");
+    expect(stored?.runtimeExcerpt).toBe("Contrast failed on the hero.");
     expect(stored?.preview?.deploymentId).toBe("4c1e9a2b");
   });
 });

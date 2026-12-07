@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildAgentRunEvidence } from "../scripts/build-agent-run-evidence.mjs";
+import { buildRunEvidencePayload } from "../scripts/publish-agent-run-evidence.mjs";
 
 const preview = {
   repository: "WrazyAI/example",
@@ -57,6 +58,38 @@ describe("agent run evidence", () => {
     expect(evidence.selectedCandidateId).toBeNull();
     expect(evidence.preview).toBeNull();
     expect(evidence.gates[0]?.summary).toHaveLength(240);
+  });
+
+  it("publishes failed evidence without a preview", () => {
+    const evidence = buildRunEvidencePayload({
+      report: {
+        profile: "full-preview",
+        verdict: "failed",
+        stages: {
+          technical: {
+            status: "failed",
+            error: "Rendered quality checks did not pass.",
+            gates: [{ name: "rendered", passed: false, advisory: false }],
+          },
+        },
+      },
+      preview: null,
+      attemptId: "attempt-0001",
+      repository: "WrazyAI/example",
+      runtimeExcerpt: "Rendered quality checks did not pass.",
+    });
+    expect(evidence.preview).toBeNull();
+    expect(evidence.verdict).toBe("failed");
+    expect(evidence.failures).toEqual([
+      {
+        stage: "technical",
+        code: null,
+        summary: "Rendered quality checks did not pass.",
+      },
+    ]);
+    expect(evidence.runtimeExcerpt).toBe(
+      "Rendered quality checks did not pass.",
+    );
   });
 
   it("maps creative bakeoff candidates when no pipeline report exists", () => {

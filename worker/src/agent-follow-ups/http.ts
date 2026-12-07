@@ -14,7 +14,12 @@ import { classifyFollowUp } from "./classify";
 import { answerFollowUp } from "./answer";
 import type { AttemptDetail } from "../../../src/lib/admin-contracts";
 import { authAttemptRateLimit } from "../admin/neon-auth";
-import { explainWorkflowFailure } from "./workflow-summary";
+import {
+  buildWorkflowFailureEvidence,
+  explainWorkflowFailure,
+  workflowFailureEvidenceHash,
+} from "./workflow-summary";
+import { buildAgentFailureContext } from "./failure-context";
 
 const PREVIEW_PATH = "/api/internal/agent-follow-ups/preview-deliveries";
 const EVIDENCE_PATH = "/api/internal/agent-follow-ups/run-evidence";
@@ -261,6 +266,10 @@ export function parseRunEvidence(value: unknown): AgentRunEvidence | null {
                 : null,
           }
         : null,
+    runtimeExcerpt:
+      typeof body.runtimeExcerpt === "string"
+        ? body.runtimeExcerpt.slice(0, 2_000)
+        : null,
     preview,
     recordedAt: Number(body.recordedAt),
   };
@@ -310,14 +319,40 @@ type AdminFollowUpEnv = {
   OPENCODE_GO_API_KEY?: string;
   GENERATION_LEDGER: {
     getByName(name: string): {
-      getAttempt(id: string): Promise<{
-        repository: string | null;
-        attemptId: string;
-        issueNumber?: number | null;
-        previewUrl?: string | null;
-        deliveryStatus?: string;
-      } & Pick<AttemptDetail, "executionStatus" | "failure" | "events" | "workflowEvents"> | null>;
+      getAttempt(id: string): Promise<
+        | (Pick<
+            AttemptDetail,
+            | "attemptId"
+            | "repository"
+            | "runId"
+            | "runAttempt"
+            | "profile"
+            | "executionStatus"
+            | "deliveryStatus"
+            | "failure"
+            | "events"
+            | "workflowEvents"
+          > & {
+            issueNumber?: number | null;
+            previewUrl?: string | null;
+          })
+        | null
+      >;
       issueRepository(issueNumber: number): Promise<string | null>;
+      readWorkflowFailureSummary(
+        attemptId: string,
+        stage: string,
+      ): Promise<{
+        evidenceHash: string;
+        summary: string;
+        createdAt: number;
+      } | null>;
+      recordWorkflowFailureSummary(input: {
+        attemptId: string;
+        stage: string;
+        evidenceHash: string;
+        summary: string;
+      }): Promise<void>;
     };
   };
   REVISION_COORDINATOR: {
@@ -493,6 +528,23 @@ async function applyAgentSuggestion(
   );
 }
 
+async function readAttemptEvidence(
+  env: AdminFollowUpEnv,
+  siteRepository: string,
+  attemptRepository: string | null,
+  attemptId: string,
+): Promise<AgentRunEvidence | null> {
+  const primary = await env.REVISION_COORDINATOR.getByName(
+    siteRepository.toLowerCase(),
+  ).agentRunEvidence(siteRepository, attemptId);
+  if (primary || !attemptRepository) return primary;
+  if (attemptRepository.toLowerCase() === siteRepository.toLowerCase())
+    return primary;
+  return env.REVISION_COORDINATOR.getByName(
+    attemptRepository.toLowerCase(),
+  ).agentRunEvidence(attemptRepository, attemptId);
+}
+
 async function projectAgentThread(
   thread: AgentThreadPage,
   attempt: { attemptId: string; deliveryStatus?: string },
@@ -551,15 +603,58 @@ export async function agentFollowUpsAdmin(
     try {
       const ledger = env.GENERATION_LEDGER.getByName("launchloom-generations");
       const attempt = await ledger.getAttempt(attemptId);
-      const summary = attempt && await explainWorkflowFailure({
-        apiKey: env.OPENCODE_GO_API_KEY,
+      if (!attempt)
+        return reject("not_found", "Attempt not found.", 404);
+      const siteRepository =
+        (attempt.issueNumber
+          ? await ledger.issueRepository(attempt.issueNumber)
+          : null) || attempt.repository;
+      const evidence = siteRepository
+        ? await readAttemptEvidence(
+            env,
+            siteRepository,
+            attempt.repository,
+            attemptId,
+          )
+        : null;
+      const failure = buildWorkflowFailureEvidence({
         attempt,
         stage: summaryMatch[2],
+        evidence,
+        apiKey: env.OPENCODE_GO_API_KEY,
+      });
+      if (!failure)
+        return reject("not_found", "No failure was recorded for this stage.", 404);
+      const evidenceHash = await workflowFailureEvidenceHash(failure);
+      const cached = await ledger.readWorkflowFailureSummary(
+        attemptId,
+        summaryMatch[2],
+      );
+      if (cached?.evidenceHash === evidenceHash) {
+        const response = json({
+          summary: cached.summary,
+          evidenceHash,
+          cached: true,
+        });
+        response.headers.set("Cache-Control", "no-store");
+        return response;
+      }
+      const summary = await explainWorkflowFailure({
+        apiKey: env.OPENCODE_GO_API_KEY,
+        evidence: failure,
         signal: request.signal,
       });
-      if (!summary)
-        return reject("not_found", "No failure was recorded for this stage.", 404);
-      const response = json({ summary });
+      try {
+        await ledger.recordWorkflowFailureSummary({
+          attemptId,
+          stage: summaryMatch[2],
+          evidenceHash,
+          summary,
+        });
+      } catch {
+        // The summary is still useful even when its cache write fails.
+      }
+      const response = json({ summary, evidenceHash, cached: false });
       response.headers.set("Cache-Control", "no-store");
       return response;
     } catch {
@@ -647,11 +742,13 @@ export async function agentFollowUpsAdmin(
   const requestId = String(body.requestId || "");
   const text = String(body.text || "").trim().slice(0, 2_000);
   const mode = String(body.mode || "auto");
+  const requestedStage = String(body.stage || "").trim();
   const wantsStream = request.headers.get("Accept") === AGENT_FOLLOW_UP_STREAM;
   if (
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u.test(requestId) ||
     !text ||
-    !["auto", "question", "improvement"].includes(mode)
+    !["auto", "question", "improvement", "diagnose"].includes(mode) ||
+    (requestedStage && !/^[a-z0-9_]{1,80}$/u.test(requestedStage))
   )
     return json(
       { error: { code: "invalid_input", message: "Invalid follow-up request." } },
@@ -696,11 +793,74 @@ export async function agentFollowUpsAdmin(
   try {
     [current, selectedEvidence] = await Promise.all([
       coordinator.readAgentThread(siteRepository),
-      coordinator.agentRunEvidence(siteRepository, attemptId),
+      readAttemptEvidence(
+        env,
+        siteRepository,
+        attempt.repository,
+        attemptId,
+      ),
     ]);
   } catch (error) {
     await release();
     throw error;
+  }
+  const diagnosisStage =
+    mode === "diagnose"
+      ? requestedStage || attempt.failure.stage || ""
+      : "";
+  if (mode === "diagnose" && !/^[a-z0-9_]{1,80}$/u.test(diagnosisStage)) {
+    await release();
+    return json(
+      {
+        error: {
+          code: "invalid_input",
+          message: "Choose a failed stage to diagnose.",
+        },
+      },
+      400,
+    );
+  }
+  const diagnosisEvidence =
+    mode === "diagnose"
+      ? buildWorkflowFailureEvidence({
+          attempt,
+          stage: diagnosisStage,
+          evidence: selectedEvidence,
+          apiKey,
+        })
+      : null;
+  const diagnosisHash = diagnosisEvidence
+    ? await workflowFailureEvidenceHash(diagnosisEvidence)
+    : null;
+  const cachedSummary =
+    mode === "diagnose"
+      ? await ledger.readWorkflowFailureSummary(attemptId, diagnosisStage)
+      : null;
+  const diagnosis =
+    mode === "diagnose"
+      ? buildAgentFailureContext({
+          attempt,
+          repository: siteRepository,
+          stage: diagnosisStage,
+          evidence: selectedEvidence,
+          apiKey,
+          cachedSummary:
+            cachedSummary?.evidenceHash === diagnosisHash
+              ? cachedSummary.summary
+              : null,
+        })
+      : null;
+  if (mode === "diagnose" && !diagnosis) {
+    await release();
+    return json(
+      {
+        error: {
+          code: "not_found",
+          message: "No failure was recorded for this stage.",
+        },
+      },
+      404,
+    );
   }
   if (
     mode === "improvement" &&
@@ -730,8 +890,12 @@ export async function agentFollowUpsAdmin(
       const deadline = AbortSignal.timeout(ms);
       return signal ? AbortSignal.any([signal, deadline]) : deadline;
     };
-    let intent: "question" | "improvement" | "mixed" | "unsupported" =
-      mode === "improvement" ? "improvement" : "question";
+    let intent: "question" | "improvement" | "mixed" | "unsupported" | "diagnose" =
+      mode === "improvement"
+        ? "improvement"
+        : mode === "diagnose"
+          ? "diagnose"
+          : "question";
     if (mode === "auto") {
       try {
         const classified = await classifyFollowUp({
@@ -763,6 +927,7 @@ export async function agentFollowUpsAdmin(
         text,
         intent,
         evidence: selectedEvidence,
+        diagnosis,
         history,
         signal: timeout(45_000),
         onText,
@@ -775,7 +940,11 @@ export async function agentFollowUpsAdmin(
       rawSuggestions = [];
     }
     const preview = current.latestPreview;
-    const suggestions = rawSuggestions.map((suggestion) => ({
+    const canSuggest =
+      mode !== "diagnose" &&
+      Boolean(preview) &&
+      ["preview_ready", "published"].includes(attempt.deliveryStatus);
+    const suggestions = (canSuggest ? rawSuggestions : []).map((suggestion) => ({
       ...suggestion,
       baseDeploymentId: preview?.deploymentId || null,
       baseSha: preview?.sha || null,
