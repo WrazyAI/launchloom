@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "inspora-relace",
-  "productionEligible": false,
-  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "productionEligible": true,
   "referenceName": "Relace cream editorial inference story",
   "familyId": "inspora-cream-editorial-inference",
   "source": {
@@ -11,7 +10,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=relace",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that this Inspora-derived dossier may be promoted from archive-only to production-eligible reference use. The retained screenshots, mechanics prompt, and extracted source remain internal reference material; source branding, copy, imagery, fonts, and code must still not transfer into client sites. This is a requester attestation, not an independently verified owner grant.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -21,13 +20,15 @@
   "businessKinds": [
     "ai-infrastructure",
     "developer-tools",
-    "technology"
+    "technology",
+    "software"
   ],
   "tags": {
     "business": [
       "ai-infrastructure",
       "developer-tools",
-      "technology"
+      "technology",
+      "software"
     ],
     "style": [
       "cream-editorial",
@@ -47,11 +48,10 @@
       "contact-sales",
       "pricing-link"
     ],
-    "motion": {
-      "primitive": "quiet panel reveal and restrained diagram settle",
-      "library": "CSS transitions with low-amplitude scroll reveals",
-      "reducedMotion": "all panels settle in place"
-    },
+    "motion": [
+      "quiet panel reveal and restrained diagram settle",
+      "all panels settle in place"
+    ],
     "imagery": [
       "warm-landscape-photo",
       "model-diagram",
@@ -248,12 +248,22 @@
       "testimonials and metrics are verified",
       "dark text stays readable on cream",
       "mobile keeps accordion detail accessible"
-    ]
+    ],
+    "compositionTopology": {
+      "hero": "media-overlay",
+      "mobileHero": "editorial-stack",
+      "mediaRelation": "copy-beside-landscape",
+      "mobileMediaRelation": "stacked-copy-above-landscape",
+      "basis": "curated-screenshots",
+      "confidence": "medium",
+      "secondaryPatterns": [],
+      "mobileTreatmentChanged": true
+    }
   },
   "review": {
     "status": "reviewed",
     "curator": "LaunchLoom reference curation",
     "reviewedAt": "2026-12-07",
-    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+    "scope": "Production-eligible visual mechanics reference for business-matched non-core kinds; client facts and assets remain sealed and verified."
   }
 }

@@ -11414,19 +11414,18 @@
         "literary",
         "restrained"
       ],
-      "navigation": "thin editorial navigation",
-      "heroGeometry": "oversized-grid-title",
-      "servicePresentation": "format-table-index",
-      "sectionRhythm": "paper grid to book spread to format table",
-      "typographyCategory": "editorial serif display",
-      "imageStrategy": "symbolic object and book spreads",
+      "navigation": "thin editorial navigation with small serif section links and one underlined purchase action",
+      "heroGeometry": "full-width oversized two-line serif title on a fine grid, with a centered three-dimensional object",
+      "servicePresentation": "a single product is explained through story passages, page spreads, and a plain format table rather than uniform feature cards",
+      "sectionRhythm": "thin editorial navigation to oversized chessboard title stage to metadata rule row to centered story passage to green book cover panel to book spread with chart to format and price table to two-column editorial explanation to chapter sample email close to compact footer",
+      "typographyCategory": "high-contrast editorial serif at monumental scale / small readable serif for story and interface labels",
+      "imageStrategy": "one symbolic object over type, then book cover and book-spread documentation",
       "motionOpportunities": [
-        "letter fade",
-        "object drift"
+        "quiet letter fade and restrained object drift"
       ],
       "familyId": "inspora-editorial-book-stage",
       "dossierPath": "data/reference-library/dossiers/inspora-money-in-check",
-      "mobileBehavior": "single-column editorial narrative",
+      "mobileBehavior": "single-column editorial narrative that keeps the monumental title and the grid",
       "prohibitedPatterns": [
         "copying the book title, author identity, cover art, page spreads, prices, or source copy",
         "using a chess object to imply financial returns or guarantees",
@@ -11438,7 +11437,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-money-in-check/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-money-in-check/screenshots/mobile.png",
       "referenceNotes": "An editorial product narrative built on a monumental serif title over a fine grid, one symbolic object, book-spread documentation, and a plain format table. It transfers hierarchy and pacing, not source identity, copy, or claims.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "editorial-book-stage",
@@ -11473,19 +11472,18 @@
         "confident",
         "compact"
       ],
-      "navigation": "compact product navigation",
-      "heroGeometry": "statement-and-proof-strip",
-      "servicePresentation": "example-card-grid",
-      "sectionRhythm": "pale statement to dark proof to pale capability",
-      "typographyCategory": "heavy sans with mono labels",
-      "imageStrategy": "wordmarks and code-review cards",
+      "navigation": "compact product navigation with a dark secondary action and a lime primary action",
+      "heroGeometry": "pale full-width statement panel with a large two-line headline and paired actions",
+      "servicePresentation": "capabilities are proven through named example cards and compact result rows rather than uniform feature cards",
+      "sectionRhythm": "green announcement bar to compact product navigation to pale oversized statement hero to customer wordmark strip to dark proof quote to dark example grid with lime action to pale personalization heading to bordered capability cards to closing action area to compact footer",
+      "typographyCategory": "neutral heavy sans for oversized statements / compact sans for explanation and monospace for technical rows",
+      "imageStrategy": "customer wordmarks, compact code-review cards, and small technical illustrations",
       "motionOpportunities": [
-        "rule reveal",
-        "card settle"
+        "quiet rule-line reveal and restrained card settle"
       ],
       "familyId": "inspora-developer-proof",
       "dossierPath": "data/reference-library/dossiers/inspora-greptile",
-      "mobileBehavior": "single-column proof sequence",
+      "mobileBehavior": "single-column product proof sequence with stacked example cards",
       "prohibitedPatterns": [
         "copying source branding, headline, customer names, reviews, code samples, or pricing",
         "invented customer counts, performance numbers, or security claims",
@@ -11497,7 +11495,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-greptile/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-greptile/screenshots/mobile.png",
       "referenceNotes": "A developer product page that places an oversized statement and customer wordmarks before a dark example grid. Three concrete result cards and one bright action carry the proof.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "developer-proof",
@@ -11533,10 +11531,10 @@
         "reference-led"
       ],
       "navigation": "very small utility navigation with documentation and repository links",
-      "heroGeometry": "dark-hero-with-motion-object",
-      "servicePresentation": "evidence-led-index",
-      "sectionRhythm": "utility navigation to dark motion-ring statement to pale diagram chapter to dark motion demonstration to code panel interlude to second diagram chapter to installation invitation t",
-      "typographyCategory": "neutral geometric sans",
+      "heroGeometry": "dark near-full-viewport statement with one large motion diagram on the right",
+      "servicePresentation": "capabilities are demonstrated as discrete animation primitives with diagrams rather than uniform feature cards",
+      "sectionRhythm": "utility navigation to dark motion-ring statement to pale diagram chapter to dark motion demonstration to code panel interlude to second diagram chapter to installation invitation to compact footer",
+      "typographyCategory": "neutral geometric sans / compact technical sans and monospace labels",
       "imageStrategy": "animated diagrams, exploded mechanical drawings, and code panels",
       "motionOpportunities": [
         "circular spectral motion and restrained diagram reveals"
@@ -11554,7 +11552,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-anime-js/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-anime-js/screenshots/mobile.png",
       "referenceNotes": "Anime.js alternates pale technical diagrams with dark, colorful motion demonstrations. Exploded mechanical drawings, circular animation studies and small code panels turn the library's capabilities into a modular, visually precise product showcase.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots and extracted source; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "dark-technical-stage",
@@ -11589,10 +11587,10 @@
         "reference-led"
       ],
       "navigation": "compact dark navigation with a clear download action",
-      "heroGeometry": "gradient-statement-hero",
-      "servicePresentation": "evidence-led-index",
-      "sectionRhythm": "dark navigation to gradient promise to paired download actions to floating product windows to landscape band to benefit glyph row to feature demonstrations to gradient pricing card",
-      "typographyCategory": "soft editorial serif",
+      "heroGeometry": "centered promise over a soft landscape with floating product windows",
+      "servicePresentation": "features are shown as product states rather than uniform cards",
+      "sectionRhythm": "dark navigation to gradient promise to paired download actions to floating product windows to landscape band to benefit glyph row to feature demonstrations to gradient pricing card to footer",
+      "typographyCategory": "soft editorial serif / neutral sans for product labels",
       "imageStrategy": "rounded product windows over a soft landscape",
       "motionOpportunities": [
         "gentle float on product windows and quiet gradient shift"
@@ -11610,7 +11608,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-supaste/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-supaste/screenshots/mobile.png",
       "referenceNotes": "Supaste places rounded product demonstrations over soft landscape imagery and generous white space. A compact black navigation bar anchors the page, while a blue-to-purple gradient draws attention to the central pricing card.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots and extracted source; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "blue-gradient-sky",
@@ -11646,10 +11644,10 @@
         "reference-led"
       ],
       "navigation": "compact developer navigation with one primary action",
-      "heroGeometry": "pale-statement-panel",
-      "servicePresentation": "evidence-led-index",
+      "heroGeometry": "split pale statement panel and dark code-editor panel",
+      "servicePresentation": "capabilities are proven with editor states and numbered specifications",
       "sectionRhythm": "navigation to pale statement panel to dark code-editor panel to numbered capability rows to dotted diagram band to second editor view to pricing panel to compact footer",
-      "typographyCategory": "neutral sans with monospace accents",
+      "typographyCategory": "neutral sans with monospace accents / compact sans for explanation and mono for code",
       "imageStrategy": "code editor views, numbered specimens, and dotted diagrams",
       "motionOpportunities": [
         "quiet toolbar reveal and restrained editor transition"
@@ -11667,7 +11665,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-the-content-architecture/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-the-content-architecture/screenshots/mobile.png",
       "referenceNotes": "The Content Architecture mixes pale, spacious feature sections with dark code-editor views and pricing panels. Oversized numerals, fine dotted details and a compact floating toolbar give the developer toolkit a restrained retro-computing treatment.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots and extracted source; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "split-code-editor",
@@ -11703,10 +11701,10 @@
         "reference-led"
       ],
       "navigation": "sparse dark navigation with one orange action",
-      "heroGeometry": "terminal-hero-with-crt",
-      "servicePresentation": "evidence-led-index",
+      "heroGeometry": "near-black statement above a large CRT device",
+      "servicePresentation": "capabilities are shown through terminal and interface states rather than uniform cards",
       "sectionRhythm": "sparse navigation to serif statement with CRT to paired orange actions to pixel scenery band to framed interface previews to capability rows to contact close to compact footer",
-      "typographyCategory": "elegant serif on dark",
+      "typographyCategory": "elegant serif on dark / compact sans and terminal mono",
       "imageStrategy": "CRT device, monochrome pixel scenery, and framed interface previews",
       "motionOpportunities": [
         "quiet pixel drift and restrained device glow"
@@ -11724,7 +11722,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-overmind/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-overmind/screenshots/mobile.png",
       "referenceNotes": "Overmind combines white serif headlines with monochrome pixel-art scenery and framed interface previews. Orange buttons and ornamental borders stand out against near-black and dark brown sections, giving the AI training platform a retro game-like character.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots and extracted source; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "dark-retro-terminal",
@@ -11752,7 +11750,8 @@
       "industries": [
         "ai-infrastructure",
         "developer-tools",
-        "technology"
+        "technology",
+        "software"
       ],
       "moods": [
         "technical",
@@ -11760,10 +11759,10 @@
         "reference-led"
       ],
       "navigation": "quiet product navigation beneath an orange announcement bar",
-      "heroGeometry": "orange-top-bar",
-      "servicePresentation": "evidence-led-index",
+      "heroGeometry": "cream editorial statement with a warm landscape panel",
+      "servicePresentation": "a single product is explained through evidence panels, diagrams, and plain detail rows",
       "sectionRhythm": "orange announcement bar to product navigation to statement with actions to landscape panel to technical diagram to testimonial rows to accordion detail to closing action to footer",
-      "typographyCategory": "neutral sans headings",
+      "typographyCategory": "neutral sans headings / compact sans for explanation",
       "imageStrategy": "warm landscape photography and compact technical diagrams",
       "motionOpportunities": [
         "quiet panel reveal and restrained diagram settle"
@@ -11781,7 +11780,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-relace/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-relace/screenshots/mobile.png",
       "referenceNotes": "Relace's archived website pairs cream backgrounds and orange highlights with small technical diagrams. A chart overlays warm landscape imagery, while sparse headings, testimonial cards and an accordion organize the AI coding infrastructure content.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots and extracted source; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "cream-editorial",
@@ -11809,7 +11808,8 @@
       "industries": [
         "developer-tools",
         "api-security",
-        "technology"
+        "technology",
+        "software"
       ],
       "moods": [
         "technical",
@@ -11817,10 +11817,10 @@
         "reference-led"
       ],
       "navigation": "white strip above a dark console stage",
-      "heroGeometry": "white-nav-strip",
-      "servicePresentation": "evidence-led-index",
+      "heroGeometry": "dark console statement framed by a wireframe network graphic",
+      "servicePresentation": "capabilities are shown as a technical index with interface evidence",
       "sectionRhythm": "white navigation strip to network graphic hero to statement and action to feature labels to interface preview lanes to proof index to closing action to footer",
-      "typographyCategory": "neutral sans",
+      "typographyCategory": "neutral sans / compact sans and mono labels",
       "imageStrategy": "wireframe network graphics and dark interface previews",
       "motionOpportunities": [
         "quiet node pulse restrained to the background field"
@@ -11838,7 +11838,7 @@
       "screenshotPath": "data/reference-library/dossiers/inspora-unkey/screenshots/desktop.png",
       "mobileScreenshotPath": "data/reference-library/dossiers/inspora-unkey/screenshots/mobile.png",
       "referenceNotes": "Unkey presents API tooling through dark interface previews, outlined feature panels and animated-looking bar graphics. A white navigation strip and restrained blue and yellow accents stand out against the black, finely lined page.",
-      "notes": "Archive-only Inspora visual mechanics study; requester-attested screenshots and extracted source; not production-eligible.",
+      "notes": "Production-eligible Inspora visual mechanics reference; requester-attested screenshots and extracted source; verified client facts and assets only.",
       "evidenceKind": "requester-attested-screenshots",
       "sourceStyles": [
         "dark-console",
