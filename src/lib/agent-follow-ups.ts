@@ -57,10 +57,46 @@ export type AgentRunEvidence = {
   routeChecks: AgentRouteCheck[];
   assets: AgentAssetSummary | null;
   preview: PreviewDelivery | null;
+  /** Bounded, scrubbed excerpt from the failing stage or runtime output. */
+  runtimeExcerpt: string | null;
   recordedAt: number;
 };
 
-export type AgentIntent = "question" | "improvement" | "mixed" | "unsupported";
+export type AgentFailureContext = {
+  attemptId: string;
+  repository: string | null;
+  runId: string | null;
+  runAttempt: number | null;
+  runUrl: string | null;
+  profile: string;
+  executionStatus: string;
+  deliveryStatus: string;
+  stage: string;
+  hasPreview: boolean;
+  failure: {
+    code: string | null;
+    detail: string | null;
+    summary: string | null;
+    nextStep: string | null;
+    category: string | null;
+  };
+  stages: Array<{ stage: string; status: string; verified: boolean }>;
+  runtime: {
+    gates: AgentGate[];
+    routeChecks: AgentRouteCheck[];
+    assets: AgentAssetSummary | null;
+    excerpt: string | null;
+  };
+  /** Cached AI interpretation. Never authoritative evidence. */
+  cachedSummary: string | null;
+};
+
+export type AgentIntent =
+  | "question"
+  | "improvement"
+  | "mixed"
+  | "unsupported"
+  | "diagnose";
 
 export type SuggestionEdit = {
   page: string;
@@ -144,8 +180,10 @@ export type AgentCommandReservation =
 export type AgentFollowUpSubmission = {
   requestId: string;
   text: string;
-  mode: "auto" | "question" | "improvement";
+  mode: "auto" | "question" | "improvement" | "diagnose";
   baseDeploymentId?: string;
+  /** Exact failed stage for a diagnosis request. */
+  stage?: string;
 };
 
 export type AgentFollowUpResponse = {

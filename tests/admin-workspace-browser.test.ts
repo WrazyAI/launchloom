@@ -656,6 +656,7 @@ type OpenOptions = {
   viewport?: { width: number; height: number };
   path?: string;
   clock?: boolean;
+  beforeGoto?: (page: Page) => Promise<void>;
 };
 
 function activityEvent(index: number, overrides: Record<string, unknown> = {}) {
@@ -890,6 +891,16 @@ async function openPage(options: OpenOptions = {}) {
   await page.route("**/workspace/revisions?**", (route) =>
     route.fulfill({ json: { version: 1, requests: [] } }),
   );
+  await page.route("**/workflow-failures/*/summary", (route) =>
+    route.fulfill({
+      json: {
+        summary: "Recorded failure summary.",
+        evidenceHash: "fixture-hash",
+        cached: false,
+      },
+    }),
+  );
+  await options.beforeGoto?.(page);
   await page.goto(
     `${origin}${options.path || "/admin/onboarding-invites?view=generations"}`,
     { waitUntil: "domcontentloaded" },
@@ -5462,52 +5473,56 @@ it.each([1512, 390])(
 );
 
 it.each([390, 1440])(
-  "explains a failed Workflow stage and retains its Agent runs handoff at %ipx",
+  "auto-summarizes every inspected failed Workflow stage at %ipx",
   async (width) => {
     activityEnabled = true;
     agentFollowUpsEnabled = true;
     const attemptId = "attempt-0000";
     workflowOverride = progressiveWorkflow("preview_deploy", "failed", attemptId);
     workflowOverride.failure.detail = "Upload returned 503.";
+    workflowOverride.events = workflowOverride.events.map((event) =>
+      event.stage === "creative_render"
+        ? { ...event, status: "failed", detail: "Creative render failed." }
+        : event,
+    );
+    const summaries: Record<string, string> = {
+      preview_deploy: "The upload service returned 503. The cause was not recorded.",
+      creative_render: "The creative renderer stopped before producing a candidate.",
+    };
+    const requested: string[] = [];
     const { page, errors } = await openPage({
       viewport: { width, height: 850 },
       path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
+      beforeGoto: async (target) => {
+        await target.route(`**/attempts/${attemptId}/workflow-failures/*/summary`, (route) => {
+          const stage = new URL(route.request().url()).pathname.split("/").at(-2) || "";
+          requested.push(stage);
+          if (stage === "preview_deploy" && requested.filter((item) => item === stage).length === 1)
+            return route.fulfill({ status: 503, json: { error: { message: "AI summary unavailable." } } });
+          return route.fulfill({
+            json: { summary: summaries[stage] || "No recorded cause.", evidenceHash: "hash", cached: false },
+          });
+        });
+      },
     });
-    const summary = "The upload service returned 503. The cause was not recorded.";
-    let requested = 0;
     try {
-      await page.route(`**/attempts/${attemptId}/workflow-failures/preview_deploy/summary`, (route) => {
-        requested += 1;
-        return requested === 1
-          ? route.fulfill({ status: 503, json: { error: { message: "AI summary unavailable." } } })
-          : route.fulfill({ json: { summary } });
-      });
       const drawer = page.locator("#attempt-inspector");
       await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
-      const explain = drawer.getByRole("button", { name: "Generate AI summary" });
-      const handoff = drawer.getByRole("button", { name: "Send to Agent runs" });
-      await visible(explain);
-      expect(requested).toBe(0);
-      await explain.click();
-      await visible(drawer.getByText("AI summary unavailable. Try again."));
-      await visible(drawer.getByText("Upload returned 503.", { exact: true }));
-      await visible(handoff);
-      await explain.click();
-      await visible(drawer.getByText(summary, { exact: true }));
+      await visible(drawer.getByText("AI summary unavailable. Recorded evidence is still available."));
+      await visible(drawer.getByRole("button", { name: "Retry summary" }));
+      await visible(drawer.getByRole("button", { name: "Send recorded evidence" }));
+      expect(await drawer.getByRole("button", { name: "Generate AI summary" }).count()).toBe(0);
+      await drawer.getByRole("button", { name: "Retry summary" }).click();
+      await visible(drawer.getByText(summaries.preview_deploy, { exact: true }));
+      await visible(drawer.getByRole("button", { name: "Diagnose in Agent runs" }));
       await drawer.locator('button[data-stage="creative_render"]').click();
-      expect(await drawer.getByText(summary, { exact: true }).count()).toBe(0);
-      expect(await explain.count()).toBe(0);
+      await visible(drawer.getByText(summaries.creative_render, { exact: true }));
+      await visible(drawer.getByRole("button", { name: "Diagnose in Agent runs" }));
       await drawer.locator('button[data-stage="preview_deploy"]').click();
-      await visible(drawer.getByText(summary, { exact: true }));
+      await visible(drawer.getByText(summaries.preview_deploy, { exact: true }));
+      expect(requested).toEqual(["preview_deploy", "preview_deploy", "creative_render"]);
       const card = drawer.locator(".flow-focus");
       expect(await card.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
-      await handoff.click();
-      const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
-      await visible(composer);
-      const draft = await composer.inputValue();
-      expect(draft).toContain("Upload returned 503.");
-      expect(draft).toContain(`AI summary (unverified): ${summary}`);
-      expect(requested).toBe(2);
       autoErrors(errors, { allowResource503: true });
     } finally {
       await page.close();
@@ -5515,8 +5530,43 @@ it.each([390, 1440])(
   },
 );
 
+it("keeps the handoff hidden while the failed-stage summary is generating", async () => {
+  activityEnabled = true;
+  agentFollowUpsEnabled = true;
+  const attemptId = "attempt-0000";
+  workflowOverride = progressiveWorkflow("preview_deploy", "failed", attemptId);
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const { page, errors } = await openPage({
+    path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
+    beforeGoto: async (target) => {
+      await target.route(`**/attempts/${attemptId}/workflow-failures/*/summary`, async (route) => {
+        await gate;
+        return route.fulfill({
+          json: { summary: "The upload service returned 503.", evidenceHash: "hash", cached: false },
+        });
+      });
+    },
+  });
+  try {
+    const drawer = page.locator("#attempt-inspector");
+    await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+    await visible(drawer.getByText("Analyzing failure..."));
+    expect(await drawer.getByRole("button", { name: "Diagnose in Agent runs" }).count()).toBe(0);
+    expect(await drawer.getByRole("button", { name: "Send recorded evidence" }).count()).toBe(0);
+    release();
+    await visible(drawer.getByText("The upload service returned 503.", { exact: true }));
+    await visible(drawer.getByRole("button", { name: "Diagnose in Agent runs" }));
+    autoErrors(errors);
+  } finally {
+    await page.close();
+  }
+});
+
 it.each([390, 1440])(
-  "sends Workflow failure evidence to an editable draft at %ipx",
+  "opens a diagnosis-only Agent runs draft with the cached summary at %ipx",
   async (width) => {
     activityEnabled = true;
     agentFollowUpsEnabled = true;
@@ -5525,29 +5575,40 @@ it.each([390, 1440])(
     workflowOverride.failure.code = "LL_PREVIEW_UPLOAD_FAILED";
     workflowOverride.failure.detail =
       "Upload returned 503. Diagnostic URL: https://private.example.test/details?token=fixture";
+    const summary = "The upload service returned 503. The cause was not recorded.";
+    const thread = {
+      repository: "WrazyAI/site-a",
+      messages: [],
+      nextCursor: null,
+      latestPreview: null,
+      latestEvidence: null,
+      activeRequestId: null,
+      writable: false,
+    };
+    const writes: Array<{ pathname: string; body: unknown }> = [];
     const { page, errors } = await openPage({
       viewport: { width, height: 850 },
       path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
-    });
-    const writes: Array<{ pathname: string; body: unknown }> = [];
-    try {
-      await page.route(`${origin}/**`, async (route) => {
-        const request = route.request();
-        if (request.method() !== "POST") return route.fallback();
-        writes.push({
-          pathname: new URL(request.url()).pathname,
-          body: request.postDataJSON(),
+      beforeGoto: async (target) => {
+        await target.route(`**/attempts/${attemptId}/**`, (route) => {
+          const request = route.request();
+          const pathname = new URL(request.url()).pathname;
+          if (pathname.endsWith("/summary"))
+            return route.fulfill({ json: { summary, evidenceHash: "hash", cached: false } });
+          if (pathname.endsWith("/agent-follow-ups")) {
+            if (request.method() === "GET") return route.fulfill({ json: { thread } });
+            writes.push({ pathname, body: request.postDataJSON() });
+            return route.fulfill({ json: { ok: true, thread } });
+          }
+          return route.fallback();
         });
-        return route.fulfill({ json: { ok: true } });
-      });
+      },
+    });
+    try {
       const drawer = page.locator("#attempt-inspector");
       await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
-      const handoff = drawer.getByRole("button", { name: "Send to Agent runs" });
-      await visible(handoff);
-      await drawer.locator('button[data-stage="creative_render"]').click();
-      expect(await handoff.count()).toBe(0);
-      await drawer.locator('button[data-stage="preview_deploy"]').click();
-      await handoff.click();
+      await visible(drawer.getByText(summary, { exact: true }));
+      await drawer.getByRole("button", { name: "Diagnose in Agent runs" }).click();
 
       const activity = drawer.getByRole("button", { name: "Agent runs", exact: true });
       expect(await activity.getAttribute("aria-pressed")).toBe("true");
@@ -5558,23 +5619,24 @@ it.each([390, 1440])(
       expect(draft).toContain("LL_PREVIEW_UPLOAD_FAILED");
       expect(draft).toContain("Stage: preview_deploy");
       expect(draft).toContain("Upload returned 503.");
-      expect(draft).toContain("quoted diagnostic data");
+      expect(draft).toContain(`AI summary (unverified): ${JSON.stringify(summary)}`);
+      expect(draft).toContain("Diagnose this failed run.");
       expect(draft).not.toContain("private.example.test");
-      expect(draft).not.toContain("Evidence for creative_render.");
+      expect(await drawer.getByRole("combobox", { name: "Request type" }).inputValue()).toBe("diagnose");
+      expect(await drawer.getByRole("option", { name: "Request an improvement" }).count()).toBe(0);
       expect(writes).toEqual([]);
 
-      const edited = `${draft}\nWhat should I verify before retrying?`;
-      await composer.fill(edited);
       await drawer.getByRole("button", { name: "Send", exact: true }).click();
       await expect.poll(() => writes).toEqual([{
         pathname: `/api/admin/onboarding-invites/workspace/attempts/${attemptId}/agent-follow-ups`,
-        body: { requestId: expect.any(String), text: edited, mode: "question" },
+        body: {
+          requestId: expect.any(String),
+          text: draft,
+          mode: "diagnose",
+          stage: "preview_deploy",
+        },
       }]);
       await expect.poll(() => composer.inputValue()).toBe("");
-      await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
-      await activity.click();
-      await visible(composer);
-      expect(await composer.inputValue()).toBe("");
       autoErrors(errors);
     } finally {
       await page.close();
@@ -5663,7 +5725,7 @@ it("opens Conversation when a Workflow handoff arrives from Run activity", async
       .getByRole("button", { name: "Run activity", exact: true })
       .click();
     await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
-    await drawer.getByRole("button", { name: "Send to Agent runs" }).click();
+    await drawer.getByRole("button", { name: "Diagnose in Agent runs" }).click();
     const conversation = drawer.getByRole("button", {
       name: "Conversation",
       exact: true,
@@ -5693,7 +5755,7 @@ it("scrubs the Workflow failure code before drafting", async () => {
   try {
     const drawer = page.locator("#attempt-inspector");
     await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
-    await drawer.getByRole("button", { name: "Send to Agent runs" }).click();
+    await drawer.getByRole("button", { name: "Diagnose in Agent runs" }).click();
     const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
     await visible(composer);
     const draft = await composer.inputValue();
@@ -5719,7 +5781,7 @@ it.each(["activity", "follow-ups"])(
       const drawer = page.locator("#attempt-inspector");
       await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
       await visible(drawer.locator(".flow-focus[data-tone='failure']"));
-      expect(await drawer.getByRole("button", { name: "Send to Agent runs" }).count()).toBe(0);
+      expect(await drawer.getByRole("button", { name: "Diagnose in Agent runs" }).count()).toBe(0);
       autoErrors(errors);
     } finally {
       await page.close();
@@ -5965,7 +6027,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
     await drawer.getByRole("button", { name: "Conversation", exact: true }).click();
     await composer.fill("My existing edit request.  ");
-    await mode.selectOption("improvement");
+    await mode.selectOption("question");
     await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await drawer.getByRole("button", { name: /Upload failed/u }).click();
     await handoff.click();
@@ -5976,7 +6038,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     expect(bounded).toContain("long_recorded_error");
     expect(bounded).toMatch(/excerpt/iu);
     expect(bounded).not.toContain("never copied");
-    expect(await mode.inputValue()).toBe("improvement");
+    expect(await mode.inputValue()).toBe("question");
 
     const full = "d".repeat(2_000);
     await composer.fill(full);
