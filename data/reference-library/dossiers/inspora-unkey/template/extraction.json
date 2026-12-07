@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-unkey",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://www.unkey.com/",
+    "finalUrl": "https://www.unkey.com/",
+    "httpStatus": 200,
+    "pageTitle": "Unkey | The Developer Platform for Modern APIs",
+    "retrievedAt": "2026-12-07T16:09:34.421Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 76693,
+      "sha256": "24dabf85f96bdd3945d8fe7c2757ec34e010e4577ba65c979fede45e2b797a90"
+    },
+    {
+      "path": "source/styles/01.css",
+      "bytes": 174713,
+      "sha256": "4862ead035312be280db572a70492833eab203699d5eda7e64a9fafef92ae731"
+    },
+    {
+      "path": "source/styles/02.css",
+      "bytes": 11555,
+      "sha256": "b13f402beaf049cc4342bd53499f9ef78b54a7a832a1cdb2013a0f773db7daaa"
+    },
+    {
+      "path": "source/styles/03.css",
+      "bytes": 7637,
+      "sha256": "0e27a89d28f192509cd25f8350abdeb289e8ac8b6828718dbc747e640b63dad3"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://www.unkey.com/logo-dark.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fhero-poster.38kjkzk3ery1-.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fconnect.33p5culwe6wy8.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/technology/python.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/technology/typescript.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/technology/go.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/images/logos/technology/java.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdeploy.2yhl9jef4_1t_.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fpreview.31pbg5boyv7r3.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fship.0-dcus1wc2gu1.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fvalidate.2erumpd-cjdmb.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=32&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=48&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=64&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=96&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=128&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fzero.0b3rd0_d1knvg.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdocs.3mida6hx-56ki.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=256&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=384&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=640&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=750&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=828&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=1080&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=1200&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=1920&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=2048&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fkeys.2r2tacbg6f3fo.png&w=3840&q=75",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=3840&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=32&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=48&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=64&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=96&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=128&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=256&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=384&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=640&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=750&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=828&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=1080&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=1200&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=1920&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=2048&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=3840&q=95",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/logo-light.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/videos/home/hero-av1.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/videos/home/hero.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/videos/home/hero.webm",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.unkey.com/_next/static/immutable/media/poster.1iawcdl6giix8.jpg",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 3 of 3 stylesheets retained.",
+  "digest": "66fa2a4849326f99e9f092027d9cf8c4c2d4ec53a5021e312e8f685426fa8b37"
+}

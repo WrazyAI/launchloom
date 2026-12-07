@@ -19,14 +19,19 @@ The records deliberately contain only metadata that Inspora publishes about
 each site. They are a lead list for deciding which sites are worth studying,
 not evidence of visual quality and not approved model input.
 
-Two records, `money-in-check` and `greptile`, were promoted on 2026-12-02 into
-archive-only dossiers after the owner extended the requester attestation and
-approved R2 capture publication. Their PNGs are published to the reference
-asset manifest. The owner separately approved source extraction for these two
-sites, so both now retain scrubbed source HTML/CSS under `template/source`,
-with extraction and rights records alongside their attestation. Neither source
-nor captures may be transferred into client sites, and both dossiers remain
-excluded from generation.
+Eight records are now promoted into archive-only dossiers. `money-in-check`
+and `greptile` were promoted on 2026-12-02; `anime-js`, `supaste`,
+`the-content-architecture`, `overmind`, `relace` and `unkey` were promoted on
+2026-12-07 after the owner approved the same requester-attested treatment and
+source extraction for the batch. Each retains screenshots, Reference DNA, a
+design prompt, a requester attestation, provenance, and extracted source
+HTML/CSS under `template/source`. None is production-eligible, and neither
+source nor captures may be transferred into client sites.
+
+The 2026-12-07 captures for `money-in-check` and `greptile` were refreshed and
+their manifest digests updated. Publishing those PNGs and the six new sets to
+R2 is pending a valid Cloudflare API token; the token in the local environment
+returned 401 for both listing and uploading objects.
 
 ## Rights and use limits
 

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "launchloom-foundations",
-  "updatedAt": "2026-12-02T15:33:02.191Z",
+  "updatedAt": "2026-12-07T16:03:49.854Z",
   "policy": "Source-derived foundations preserve composition and mechanics; sealed client content replaces all source copy, imagery, and demo facts.",
   "summary": {
-    "total": 155,
+    "total": 161,
     "renderable": 10,
     "needsAdaptation": 138,
-    "blocked": 7
+    "blocked": 13
   },
   "entries": [
     {
@@ -5362,6 +5362,108 @@
     {
       "id": "inspora-greptile",
       "dossierPath": "data/reference-library/dossiers/inspora-greptile",
+      "status": "pending",
+      "compatibility": "blocked",
+      "sourceDigest": null,
+      "sectionCount": 0,
+      "slotCount": 0,
+      "interactionCount": 0,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "template-pending",
+          "message": "No template extraction recorded yet."
+        }
+      ]
+    },
+    {
+      "id": "inspora-anime-js",
+      "dossierPath": "data/reference-library/dossiers/inspora-anime-js",
+      "status": "pending",
+      "compatibility": "blocked",
+      "sourceDigest": null,
+      "sectionCount": 0,
+      "slotCount": 0,
+      "interactionCount": 0,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "template-pending",
+          "message": "No template extraction recorded yet."
+        }
+      ]
+    },
+    {
+      "id": "inspora-supaste",
+      "dossierPath": "data/reference-library/dossiers/inspora-supaste",
+      "status": "pending",
+      "compatibility": "blocked",
+      "sourceDigest": null,
+      "sectionCount": 0,
+      "slotCount": 0,
+      "interactionCount": 0,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "template-pending",
+          "message": "No template extraction recorded yet."
+        }
+      ]
+    },
+    {
+      "id": "inspora-the-content-architecture",
+      "dossierPath": "data/reference-library/dossiers/inspora-the-content-architecture",
+      "status": "pending",
+      "compatibility": "blocked",
+      "sourceDigest": null,
+      "sectionCount": 0,
+      "slotCount": 0,
+      "interactionCount": 0,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "template-pending",
+          "message": "No template extraction recorded yet."
+        }
+      ]
+    },
+    {
+      "id": "inspora-overmind",
+      "dossierPath": "data/reference-library/dossiers/inspora-overmind",
+      "status": "pending",
+      "compatibility": "blocked",
+      "sourceDigest": null,
+      "sectionCount": 0,
+      "slotCount": 0,
+      "interactionCount": 0,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "template-pending",
+          "message": "No template extraction recorded yet."
+        }
+      ]
+    },
+    {
+      "id": "inspora-relace",
+      "dossierPath": "data/reference-library/dossiers/inspora-relace",
+      "status": "pending",
+      "compatibility": "blocked",
+      "sourceDigest": null,
+      "sectionCount": 0,
+      "slotCount": 0,
+      "interactionCount": 0,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "template-pending",
+          "message": "No template extraction recorded yet."
+        }
+      ]
+    },
+    {
+      "id": "inspora-unkey",
+      "dossierPath": "data/reference-library/dossiers/inspora-unkey",
       "status": "pending",
       "compatibility": "blocked",
       "sourceDigest": null,

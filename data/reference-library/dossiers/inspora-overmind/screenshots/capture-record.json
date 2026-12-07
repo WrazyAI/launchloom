@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.overmindlab.ai",
+  "captures": {
+    "desktop": {
+      "url": "https://www.overmindlab.ai",
+      "finalUrl": "https://www.overmindlab.ai/",
+      "httpStatus": 200,
+      "title": "Your autonomous AI engineer | Overmind",
+      "capturedAt": "2026-12-07T15:57:14.671Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 7768,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 7768,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "Overmind eye",
+          "src": "/icons/favicon/eye-1.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+          "currentSrc": "https://www.overmindlab.ai/icons/favicon/eye-1.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobile": {
+      "url": "https://www.overmindlab.ai",
+      "finalUrl": "https://www.overmindlab.ai/",
+      "httpStatus": 200,
+      "title": "Your autonomous AI engineer | Overmind",
+      "capturedAt": "2026-12-07T15:57:31.602Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 6940,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 6940,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "currentSrc": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 1
+    }
+  }
+}

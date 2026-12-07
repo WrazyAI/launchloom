@@ -67,10 +67,10 @@
         "width": 1440,
         "height": 900
       },
-      "screenshotHeight": 7191,
+      "screenshotHeight": 7452,
       "width": 1440,
-      "height": 7191,
-      "sha256": "095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8"
+      "height": 7452,
+      "sha256": "866df2ea6c400519e74996b1642d0baa359d73ed243152ee8cff5f4df0d5c943"
     },
     "mobile": {
       "path": "screenshots/mobile.png",
@@ -82,7 +82,7 @@
       "screenshotHeight": 6572,
       "width": 390,
       "height": 6572,
-      "sha256": "342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79"
+      "sha256": "31f0341483ada1f128f13a7a1f4cd561898ed316911aea360a6ebb46d5d6c9bf"
     }
   },
   "provenance": {
@@ -91,10 +91,10 @@
     "discoveryPage": "https://www.inspora.design/websites?website=money-in-check",
     "desktopCapture": {
       "url": "https://moneyincheck.org",
-      "finalUrl": "https://moneyincheck.org",
+      "finalUrl": "https://moneyincheck.org/",
       "httpStatus": 200,
-      "title": "Money in Check",
-      "capturedAt": "2026-12-02T15:19:00.000Z",
+      "title": "Money in Check — A novel by Óscar Pérez",
+      "capturedAt": "2026-12-07T16:06:41.920Z",
       "captureMethod": "playwright-native-full-page-v1",
       "viewport": {
         "width": 1440,
@@ -103,20 +103,98 @@
       "fullPage": true,
       "image": {
         "width": 1440,
-        "height": 7191,
+        "height": 7452,
         "format": "png"
       },
-      "brokenImages": [],
-      "unresolvedImages": 8,
-      "pageErrors": [],
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 7452,
+      "documentWidth": 1440,
+      "brokenImages": [
+        "https://moneyincheck.org/img/bill-1.webp",
+        "https://moneyincheck.org/img/bill-2.webp",
+        "https://moneyincheck.org/img/bill-2.webp",
+        "https://moneyincheck.org/img/book-cover-green-EN.webp",
+        "https://moneyincheck.org/img/book-1-EN.png",
+        "https://moneyincheck.org/img/book-2-EN.png"
+      ],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "",
+          "currentSrc": "",
+          "reasons": [
+            "empty-src",
+            "empty-current-src"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/bill-2.webp",
+          "currentSrc": "https://moneyincheck.org/img/bill-2.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/subline.png",
+          "currentSrc": "https://moneyincheck.org/img/subline.png",
+          "reasons": [
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [
+        "Failed to fetch dynamically imported module: https://moneyincheck.org/assets/index-CHHgO_YG.js"
+      ],
       "frames": 1
     },
     "mobileCapture": {
       "url": "https://moneyincheck.org",
-      "finalUrl": "https://moneyincheck.org",
+      "finalUrl": "https://moneyincheck.org/",
       "httpStatus": 200,
-      "title": "Money in Check",
-      "capturedAt": "2026-12-02T15:19:00.000Z",
+      "title": "Money in Check — A novel by Óscar Pérez",
+      "capturedAt": "2026-12-07T16:06:49.941Z",
       "captureMethod": "playwright-native-full-page-v1",
       "viewport": {
         "width": 390,
@@ -128,14 +206,99 @@
         "height": 6572,
         "format": "png"
       },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 6572,
+      "documentWidth": 390,
       "brokenImages": [],
-      "unresolvedImages": 9,
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/img/coin.webp",
+          "currentSrc": "https://moneyincheck.org/img/coin.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Interior spread of the book with a chart",
+          "src": "/img/book-2-EN.png",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Open design magazines spread on a table",
+          "src": "/img/author-images-4.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Hot Right Now book cover",
+          "src": "/img/author-images-5.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Speaker on stage at an Awwwards conference",
+          "src": "/img/author-images-6.webp",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/book-cover-green-EN.webp",
+          "currentSrc": "https://moneyincheck.org/img/book-cover-green-EN.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/bill-2.webp",
+          "currentSrc": "https://moneyincheck.org/img/bill-2.webp",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/img/subline.png",
+          "currentSrc": "https://moneyincheck.org/img/subline.png",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "",
+          "currentSrc": "",
+          "reasons": [
+            "empty-src",
+            "empty-current-src"
+          ]
+        }
+      ],
+      "iframeFailures": [],
       "pageErrors": [],
       "frames": 1
     },
-    "desktopScreenshotSha256": "095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8",
-    "mobileScreenshotSha256": "342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79",
-    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS was extracted on 2026-12-02 under the separate owner approval and is stored under template/source with its own extraction and rights records."
+    "desktopScreenshotSha256": "866df2ea6c400519e74996b1642d0baa359d73ed243152ee8cff5f4df0d5c943",
+    "mobileScreenshotSha256": "31f0341483ada1f128f13a7a1f4cd561898ed316911aea360a6ebb46d5d6c9bf",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS is retained under template/source with its own extraction and rights records."
   },
   "referenceDna": {
     "annotatedDescription": "A thin editorial navigation sits above a fine grid on warm paper. The opening gives over most of the viewport to a very large two-line green serif title, with a dark chess object centered over the letterforms and a small illustrated figure at the lower left. A centered author line and a four-part metadata row beneath the title establish scale contrast. A long pale serif passage then tells the story in centered lines. Later chapters alternate a solid green book-cover panel with book-spread photographs carrying dense small serif text and a chart. A compact format-and-price table with one green purchase button leads into a two-column editorial close with a short chapter-sample email form. Mobile keeps the grid and title but stacks the metadata row and paragraphs into a narrow vertical column.",

@@ -656,16 +656,16 @@
     },
     {
       "path": "data/reference-library/dossiers/inspora-greptile/screenshots/desktop.png",
-      "sha256": "77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc",
-      "bytes": 6517796,
-      "key": "v1/sha256/77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc.png",
+      "sha256": "34cae6140581a922158bbfb907e3a5d5e5ba4868946ce007386a3c05a6b0ac38",
+      "bytes": 6485803,
+      "key": "v1/sha256/34cae6140581a922158bbfb907e3a5d5e5ba4868946ce007386a3c05a6b0ac38.png",
       "contentType": "image/png"
     },
     {
       "path": "data/reference-library/dossiers/inspora-greptile/screenshots/mobile.png",
-      "sha256": "8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8",
-      "bytes": 5049527,
-      "key": "v1/sha256/8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8.png",
+      "sha256": "102a88f44122d5d5bfab9e8e8afb8a24e8ab82ead2c7d708e81f0bca620bd6f3",
+      "bytes": 5090541,
+      "key": "v1/sha256/102a88f44122d5d5bfab9e8e8afb8a24e8ab82ead2c7d708e81f0bca620bd6f3.png",
       "contentType": "image/png"
     },
     {
@@ -684,16 +684,16 @@
     },
     {
       "path": "data/reference-library/dossiers/inspora-money-in-check/screenshots/desktop.png",
-      "sha256": "095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8",
-      "bytes": 1704206,
-      "key": "v1/sha256/095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8.png",
+      "sha256": "866df2ea6c400519e74996b1642d0baa359d73ed243152ee8cff5f4df0d5c943",
+      "bytes": 1300580,
+      "key": "v1/sha256/866df2ea6c400519e74996b1642d0baa359d73ed243152ee8cff5f4df0d5c943.png",
       "contentType": "image/png"
     },
     {
       "path": "data/reference-library/dossiers/inspora-money-in-check/screenshots/mobile.png",
-      "sha256": "342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79",
-      "bytes": 518147,
-      "key": "v1/sha256/342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79.png",
+      "sha256": "31f0341483ada1f128f13a7a1f4cd561898ed316911aea360a6ebb46d5d6c9bf",
+      "bytes": 593278,
+      "key": "v1/sha256/31f0341483ada1f128f13a7a1f4cd561898ed316911aea360a6ebb46d5d6c9bf.png",
       "contentType": "image/png"
     },
     {
