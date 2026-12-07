@@ -551,9 +551,9 @@ export function AgentFollowUpThread({
         </form>
         <p className="admin-follow-ups__note">
           {diagnosisOnly
-            ? "Diagnosis uses the recorded failure, cached summary and runtime evidence, and includes a concrete recommendation. Choose Suggest a fix for page-level fixes."
+            ? "Diagnosis uses the recorded failure, cached summary, runtime evidence and the GitHub Actions log when available, and includes a concrete recommendation. Choose Suggest a fix for page-level fixes."
             : failedRun && mode === "improvement"
-              ? "Recommendations use the recorded failure and run evidence. Applying a page fix requires a verified preview."
+              ? "Recommendations use the recorded failure, run evidence and the GitHub Actions log when available. Applying a page fix requires a verified preview."
               : "Replies use recorded run activity. Suggested fixes need your approval."}
         </p>
       </div>

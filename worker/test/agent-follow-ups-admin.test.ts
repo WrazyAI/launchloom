@@ -439,10 +439,21 @@ describe("failed-run diagnosis", () => {
     cachedHash = "hash",
     evidence: unknown = diagnosisEvidence,
     threadOverride: unknown = diagnosisThread,
+    options: {
+      token?: string;
+      readWorkflowFailureLog?: (
+        attemptId: string,
+        stage: string,
+      ) => Promise<Record<string, unknown> | null>;
+      recordWorkflowFailureLog?: (
+        input: Record<string, unknown>,
+      ) => Promise<void>;
+    } = {},
   ) {
     return {
       AGENT_FOLLOW_UPS_ENABLED: "true",
       OPENCODE_GO_API_KEY: "test-key",
+      GITHUB_ORG_TOKEN: options.token,
       GENERATION_LEDGER: {
         getByName: () => ({
           getAttempt: async () => failedAttempt,
@@ -453,6 +464,12 @@ describe("failed-run diagnosis", () => {
             createdAt: 1,
           }),
           recordWorkflowFailureSummary: async () => {},
+          ...(options.readWorkflowFailureLog
+            ? { readWorkflowFailureLog: options.readWorkflowFailureLog }
+            : {}),
+          ...(options.recordWorkflowFailureLog
+            ? { recordWorkflowFailureLog: options.recordWorkflowFailureLog }
+            : {}),
         }),
       },
       REVISION_COORDINATOR: {
@@ -517,6 +534,77 @@ describe("failed-run diagnosis", () => {
     expect(prompt).toContain("Rendered quality checks did not pass: contrast 2.8:1.");
     expect(prompt).toContain('"stage":"technical"');
     expect(appended[0]).toMatchObject({ intent: "diagnose", suggestions: [] });
+  });
+
+  it("fetches the failed GitHub Actions job log for diagnosis", async () => {
+    const appended: Array<Record<string, unknown>> = [];
+    let prompt = "";
+    network.use(
+      http.get(
+        "https://api.github.com/repos/WrazyAI/launchloom/actions/runs/123456/attempts/1/jobs",
+        () =>
+          HttpResponse.json({
+            total_count: 1,
+            jobs: [{
+              id: 456,
+              name: "focused_test / focused",
+              conclusion: "failure",
+              steps: [
+                { name: "Set up job", conclusion: "success", number: 1 },
+                { name: "Run focused profile", conclusion: "failure", number: 11 },
+              ],
+            }],
+          }),
+      ),
+      http.get(
+        "https://api.github.com/repos/WrazyAI/launchloom/actions/jobs/456/logs",
+        () =>
+          HttpResponse.text([
+            "2026-11-26T15:28:01.1382505Z ##[group]Run focused profile",
+            "2026-11-26T15:28:01.4646885Z   LEAKED_TOKEN: ghp_test_token_123456789",
+            "2026-11-26T18:19:20.5724528Z {\"profile\":\"full-preview\",\"verdict\":\"failed\",\"stages\":{\"creative\":\"failed\",\"technical\":\"failed\"}}",
+            "2026-11-26T18:19:20.5931543Z ##[error]Process completed with exit code 1.",
+            "2026-11-26T18:19:20.5982840Z ##[endgroup]",
+          ].join("\n")),
+      ),
+      http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+        const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+        prompt = body.input[1].content[0].text;
+        return HttpResponse.json({
+          status: "completed",
+          output: [{
+            content: [{
+              type: "output_text",
+              text: JSON.stringify({
+                answer: "Confirmed: the GitHub Actions log shows the technical stage failed. Missing: the exact gate output. Recommendation: inspect the failed step before retrying. Next checks: open the job log.",
+              }),
+            }],
+          }],
+        });
+      }),
+    );
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000010",
+          text: "Diagnose this failed run.",
+          mode: "diagnose",
+          stage: "technical",
+        }),
+      }),
+      diagnosisEnv(appended, "hash", diagnosisEvidence, diagnosisThread, {
+        token: "ghp_test_token_123456789",
+      }),
+      { role: "admin" },
+      path,
+    );
+    expect(response?.status).toBe(200);
+    expect(prompt).toContain("githubLogs");
+    expect(prompt).toContain("GitHub Actions log excerpt");
+    expect(prompt).toContain('\\"technical\\":\\"failed\\"');
+    expect(prompt).toContain("focused_test / focused");
+    expect(prompt).not.toContain("ghp_test_token_123456789");
   });
 
   it("recommends a fix for a failed run without forcing diagnosis", async () => {

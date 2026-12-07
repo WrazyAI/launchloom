@@ -5626,6 +5626,7 @@ it.each([390, 1440])(
       expect(await drawer.getByRole("option", { name: "Suggest a fix" }).count()).toBe(1);
       expect(await drawer.getByRole("option", { name: "Ask about this run" }).count()).toBe(1);
       expect(await drawer.getByRole("option", { name: "Request an improvement" }).count()).toBe(0);
+      await visible(drawer.getByText(/GitHub Actions log when available/u));
       expect(writes).toEqual([]);
 
       await drawer.getByRole("button", { name: "Send", exact: true }).click();
