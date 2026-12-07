@@ -82,6 +82,7 @@ export function createPrivacyPolicy(options?: {
 export function createVisibleDeltaProjector(
   policy: TracePrivacyPolicy,
 ): (value?: string, omitted?: boolean) => TraceText | undefined;
+export function scrubContactText(value: string): string;
 export function scrubTraceText(
   value: string,
   policy: TracePrivacyPolicy,
