@@ -4,6 +4,7 @@ import {
   type AgentExchangeInput,
   type AgentFollowUpEvent,
   type AgentFollowUpResponse,
+  type AgentGithubLogs,
   type AgentRunEvidence,
   type AgentSuggestion,
   type AgentThreadPage,
@@ -20,6 +21,7 @@ import {
   workflowFailureEvidenceHash,
 } from "./workflow-summary";
 import { buildAgentFailureContext } from "./failure-context";
+import { fetchFailedStageLogs } from "./github-logs";
 
 const PREVIEW_PATH = "/api/internal/agent-follow-ups/preview-deliveries";
 const EVIDENCE_PATH = "/api/internal/agent-follow-ups/run-evidence";
@@ -314,9 +316,20 @@ export async function agentFollowUpInternal(
   return json({ ok: true });
 }
 
+type FailureLogCacheEntry = {
+  status: AgentGithubLogs["status"];
+  source: string | null;
+  job: string | null;
+  step: string | null;
+  excerpt: string | null;
+  message: string | null;
+  fetchedAt: number;
+};
+
 type AdminFollowUpEnv = {
   AGENT_FOLLOW_UPS_ENABLED?: string;
   OPENCODE_GO_API_KEY?: string;
+  GITHUB_ORG_TOKEN?: string;
   GENERATION_LEDGER: {
     getByName(name: string): {
       getAttempt(id: string): Promise<
@@ -352,6 +365,21 @@ type AdminFollowUpEnv = {
         stage: string;
         evidenceHash: string;
         summary: string;
+      }): Promise<void>;
+      readWorkflowFailureLog?(
+        attemptId: string,
+        stage: string,
+      ): Promise<FailureLogCacheEntry | null>;
+      recordWorkflowFailureLog?(input: {
+        attemptId: string;
+        stage: string;
+        runAttempt: number;
+        status: AgentGithubLogs["status"];
+        source: string | null;
+        job: string | null;
+        step: string | null;
+        excerpt: string | null;
+        message: string | null;
       }): Promise<void>;
     };
   };
@@ -560,6 +588,95 @@ async function readAttemptEvidence(
   return env.REVISION_COORDINATOR.getByName(
     attemptRepository.toLowerCase(),
   ).agentRunEvidence(attemptRepository, attemptId);
+}
+
+async function loadFailureLogs({
+  ledger,
+  attemptId,
+  stage,
+  runId,
+  runAttempt,
+  token,
+  apiKey,
+  signal,
+}: {
+  ledger: {
+    readWorkflowFailureLog?(
+      attemptId: string,
+      stage: string,
+    ): Promise<FailureLogCacheEntry | null>;
+    recordWorkflowFailureLog?(input: {
+      attemptId: string;
+      stage: string;
+      runAttempt: number;
+      status: AgentGithubLogs["status"];
+      source: string | null;
+      job: string | null;
+      step: string | null;
+      excerpt: string | null;
+      message: string | null;
+    }): Promise<void>;
+  };
+  attemptId: string;
+  stage: string;
+  runId: string | null;
+  runAttempt: number | null;
+  token?: string;
+  apiKey?: string;
+  signal?: AbortSignal;
+}): Promise<AgentGithubLogs> {
+  let cached: FailureLogCacheEntry | null = null;
+  try {
+    cached = (await ledger.readWorkflowFailureLog?.(attemptId, stage)) ?? null;
+  } catch {
+    cached = null;
+  }
+  if (
+    cached &&
+    (cached.status !== "unavailable" ||
+      Date.now() - cached.fetchedAt < 5 * 60_000)
+  ) {
+    return {
+      status: cached.status,
+      source: cached.source,
+      job: cached.job,
+      step: cached.step,
+      excerpt: cached.excerpt,
+      message: cached.message,
+    };
+  }
+
+  let logs: AgentGithubLogs;
+  try {
+    logs = await fetchFailedStageLogs({
+      token,
+      runId,
+      runAttempt,
+      stage,
+      apiKey,
+      signal,
+    });
+  } catch {
+    logs = {
+      status: "unavailable",
+      source: null,
+      job: null,
+      step: null,
+      excerpt: null,
+      message: "The GitHub Actions log could not be fetched.",
+    };
+  }
+  try {
+    await ledger.recordWorkflowFailureLog?.({
+      attemptId,
+      stage,
+      runAttempt: runAttempt ?? 1,
+      ...logs,
+    });
+  } catch {
+    // The cache is best effort; a failed write must not block the answer.
+  }
+  return logs;
 }
 
 async function projectAgentThread(
@@ -901,6 +1018,18 @@ export async function agentFollowUpsAdmin(
       },
       404,
     );
+  }
+  if (diagnosis && failedRun && diagnosisStage) {
+    diagnosis.githubLogs = await loadFailureLogs({
+      ledger,
+      attemptId,
+      stage: diagnosisStage,
+      runId: attempt.runId ?? null,
+      runAttempt: attempt.runAttempt ?? null,
+      token: env.GITHUB_ORG_TOKEN,
+      apiKey,
+      signal: request.signal,
+    });
   }
   if (
     mode === "improvement" &&
