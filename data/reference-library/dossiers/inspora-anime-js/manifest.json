@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "inspora-anime-js",
-  "productionEligible": false,
-  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "productionEligible": true,
   "referenceName": "Anime.js dark motion atlas",
   "familyId": "inspora-technical-motion-atlas",
   "source": {
@@ -11,7 +10,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=anime-js",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that this Inspora-derived dossier may be promoted from archive-only to production-eligible reference use. The retained screenshots, mechanics prompt, and extracted source remain internal reference material; source branding, copy, imagery, fonts, and code must still not transfer into client sites. This is a requester attestation, not an independently verified owner grant.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -46,11 +45,10 @@
       "install-copy",
       "explore-examples"
     ],
-    "motion": {
-      "primitive": "circular spectral motion and restrained diagram reveals",
-      "library": "the page's own animation library with static fallbacks",
-      "reducedMotion": "show the settled ring and every diagram in its final state"
-    },
+    "motion": [
+      "circular spectral motion and restrained diagram reveals",
+      "show the settled ring and every diagram in its final state"
+    ],
     "imagery": [
       "circular-animation-diagram",
       "exploded-mechanical-drawings",
@@ -745,12 +743,22 @@
       "each chapter explains one real capability",
       "diagrams remain legible at mobile width",
       "reduced motion keeps the full reading order"
-    ]
+    ],
+    "compositionTopology": {
+      "hero": "type-led-statement",
+      "mobileHero": "editorial-stack",
+      "mediaRelation": "object-beside-copy",
+      "mobileMediaRelation": "stacked-object-below-copy",
+      "basis": "curated-screenshots",
+      "confidence": "medium",
+      "secondaryPatterns": [],
+      "mobileTreatmentChanged": true
+    }
   },
   "review": {
     "status": "reviewed",
     "curator": "LaunchLoom reference curation",
     "reviewedAt": "2026-12-07",
-    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+    "scope": "Production-eligible visual mechanics reference for business-matched non-core kinds; client facts and assets remain sealed and verified."
   }
 }

@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "inspora-greptile",
-  "productionEligible": false,
-  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "productionEligible": true,
   "referenceName": "Greptile developer proof sequence",
   "familyId": "inspora-developer-proof",
   "source": {
@@ -11,7 +10,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=greptile",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that this Inspora-derived dossier may be promoted from archive-only to production-eligible reference use. The retained screenshots, mechanics prompt, and extracted source remain internal reference material; source branding, copy, imagery, fonts, and code must still not transfer into client sites. This is a requester attestation, not an independently verified owner grant.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -47,11 +46,10 @@
       "sign-up",
       "see-more-examples"
     ],
-    "motion": {
-      "primitive": "quiet rule-line reveal and restrained card settle",
-      "library": "CSS transforms and low-amplitude scroll reveals",
-      "reducedMotion": "all cards settle in place and the rule line stays static"
-    },
+    "motion": [
+      "quiet rule-line reveal and restrained card settle",
+      "show all cards in settled positions and keep the rule line static"
+    ],
     "imagery": [
       "customer-wordmarks",
       "code-review-cards",
@@ -360,12 +358,22 @@
       "each example card proves a concrete verified capability",
       "dark and pale bands keep readable foreground pairs",
       "mobile stacks the proof sequence without horizontal overflow"
-    ]
+    ],
+    "compositionTopology": {
+      "hero": "type-led-statement",
+      "mobileHero": "editorial-stack",
+      "mediaRelation": "copy-over-pale-field",
+      "mobileMediaRelation": "stacked-copy-then-proof",
+      "basis": "curated-screenshots",
+      "confidence": "medium",
+      "secondaryPatterns": [],
+      "mobileTreatmentChanged": true
+    }
   },
   "review": {
     "status": "reviewed",
     "curator": "LaunchLoom reference curation",
     "reviewedAt": "2026-12-02",
-    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+    "scope": "Production-eligible visual mechanics reference for business-matched non-core kinds; client facts and assets remain sealed and verified."
   }
 }
