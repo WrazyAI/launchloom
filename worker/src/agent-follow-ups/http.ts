@@ -12,12 +12,16 @@ import {
 import { buildRevisionBrief } from "./brief";
 import { classifyFollowUp } from "./classify";
 import { answerFollowUp } from "./answer";
+import type { AttemptDetail } from "../../../src/lib/admin-contracts";
+import { authAttemptRateLimit } from "../admin/neon-auth";
+import { explainWorkflowFailure } from "./workflow-summary";
 
 const PREVIEW_PATH = "/api/internal/agent-follow-ups/preview-deliveries";
 const EVIDENCE_PATH = "/api/internal/agent-follow-ups/run-evidence";
 const ADMIN_PREFIX = "/api/admin/onboarding-invites/workspace";
 const ADMIN_THREAD = /^\/attempts\/([^/]+)\/agent-follow-ups$/u;
 const ADMIN_APPLY = /^\/attempts\/([^/]+)\/agent-follow-ups\/([^/]+)\/apply$/u;
+const WORKFLOW_SUMMARY = /^\/attempts\/([^/]+)\/workflow-failures\/([a-z0-9_-]{1,80})\/summary$/u;
 const REPO = /^WrazyAI\/[a-z0-9][a-z0-9-]{0,100}$/u;
 const ATTEMPT = /^[A-Za-z0-9:_-]{1,160}$/u;
 const PROJECT = /^[a-z0-9][a-z0-9-]{0,62}$/u;
@@ -312,7 +316,7 @@ type AdminFollowUpEnv = {
         issueNumber?: number | null;
         previewUrl?: string | null;
         deliveryStatus?: string;
-      } | null>;
+      } & Pick<AttemptDetail, "executionStatus" | "failure" | "events" | "workflowEvents"> | null>;
       issueRepository(issueNumber: number): Promise<string | null>;
     };
   };
@@ -524,6 +528,44 @@ export async function agentFollowUpsAdmin(
   const suffix = pathname.startsWith(ADMIN_PREFIX)
     ? pathname.slice(ADMIN_PREFIX.length)
     : pathname;
+  const summaryMatch = WORKFLOW_SUMMARY.exec(suffix);
+  if (summaryMatch) {
+    const reject = (code: string, message: string, status: number) =>
+      json({ error: { code, message } }, status);
+    if (!principal?.role || !["admin", "owner"].includes(principal.role))
+      return reject("forbidden", "Admin access required.", 403);
+    if (request.method !== "POST")
+      return reject("method_not_allowed", "Use POST.", 405);
+    if (env.AGENT_FOLLOW_UPS_ENABLED !== "true" || !env.OPENCODE_GO_API_KEY)
+      return reject("unavailable", "AI summary unavailable.", 503);
+    let attemptId: string;
+    try {
+      attemptId = decodeURIComponent(summaryMatch[1]);
+    } catch {
+      return reject("invalid_input", "Invalid attempt.", 400);
+    }
+    if (!ATTEMPT.test(attemptId))
+      return reject("invalid_input", "Invalid attempt.", 400);
+    if (authAttemptRateLimit("workflow-failure-summary", request) !== null)
+      return reject("rate_limited", "Too many summary requests. Try again in a minute.", 429);
+    try {
+      const ledger = env.GENERATION_LEDGER.getByName("launchloom-generations");
+      const attempt = await ledger.getAttempt(attemptId);
+      const summary = attempt && await explainWorkflowFailure({
+        apiKey: env.OPENCODE_GO_API_KEY,
+        attempt,
+        stage: summaryMatch[2],
+        signal: request.signal,
+      });
+      if (!summary)
+        return reject("not_found", "No failure was recorded for this stage.", 404);
+      const response = json({ summary });
+      response.headers.set("Cache-Control", "no-store");
+      return response;
+    } catch {
+      return reject("unavailable", "AI summary unavailable.", 503);
+    }
+  }
   const applyMatch = ADMIN_APPLY.exec(suffix);
   if (applyMatch) {
     if (!principal?.role || !["admin", "owner"].includes(principal.role))
