@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "inspora-greptile",
-  "productionEligible": false,
-  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "productionEligible": true,
   "referenceName": "Greptile developer proof sequence",
   "familyId": "inspora-developer-proof",
   "source": {
@@ -11,7 +10,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=greptile",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that this Inspora-derived dossier may be promoted from archive-only to production-eligible reference use. The retained screenshots, mechanics prompt, and extracted source remain internal reference material; source branding, copy, imagery, fonts, and code must still not transfer into client sites. This is a requester attestation, not an independently verified owner grant.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -47,11 +46,10 @@
       "sign-up",
       "see-more-examples"
     ],
-    "motion": {
-      "primitive": "quiet rule-line reveal and restrained card settle",
-      "library": "CSS transforms and low-amplitude scroll reveals",
-      "reducedMotion": "all cards settle in place and the rule line stays static"
-    },
+    "motion": [
+      "quiet rule-line reveal and restrained card settle",
+      "show all cards in settled positions and keep the rule line static"
+    ],
     "imagery": [
       "customer-wordmarks",
       "code-review-cards",
@@ -69,7 +67,7 @@
       "screenshotHeight": 9344,
       "width": 1440,
       "height": 9344,
-      "sha256": "77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc"
+      "sha256": "34cae6140581a922158bbfb907e3a5d5e5ba4868946ce007386a3c05a6b0ac38"
     },
     "mobile": {
       "path": "screenshots/mobile.png",
@@ -81,7 +79,7 @@
       "screenshotHeight": 12717,
       "width": 390,
       "height": 12717,
-      "sha256": "8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8"
+      "sha256": "102a88f44122d5d5bfab9e8e8afb8a24e8ab82ead2c7d708e81f0bca620bd6f3"
     }
   },
   "provenance": {
@@ -90,10 +88,10 @@
     "discoveryPage": "https://www.inspora.design/websites?website=greptile",
     "desktopCapture": {
       "url": "https://www.greptile.com",
-      "finalUrl": "https://www.greptile.com",
+      "finalUrl": "https://www.greptile.com/",
       "httpStatus": 200,
-      "title": "Greptile",
-      "capturedAt": "2026-12-02T15:30:00.000Z",
+      "title": "AI Code Review | Greptile | Catch More Bugs",
+      "capturedAt": "2026-12-07T16:07:16.147Z",
       "captureMethod": "playwright-native-full-page-v1",
       "viewport": {
         "width": 1440,
@@ -105,17 +103,43 @@
         "height": 9344,
         "format": "png"
       },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 9344,
+      "documentWidth": 1440,
       "brokenImages": [],
-      "unresolvedImages": 2,
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/_next/image?url=%2Fscales-footer.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Greptile",
+          "src": "/wordmark-logo.svg",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
       "pageErrors": [],
       "frames": 1
     },
     "mobileCapture": {
       "url": "https://www.greptile.com",
-      "finalUrl": "https://www.greptile.com",
+      "finalUrl": "https://www.greptile.com/",
       "httpStatus": 200,
-      "title": "Greptile",
-      "capturedAt": "2026-12-02T15:30:00.000Z",
+      "title": "AI Code Review | Greptile | Catch More Bugs",
+      "capturedAt": "2026-12-07T16:07:35.104Z",
       "captureMethod": "playwright-native-full-page-v1",
       "viewport": {
         "width": 390,
@@ -127,14 +151,110 @@
         "height": 12717,
         "format": "png"
       },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 12717,
+      "documentWidth": 390,
       "brokenImages": [],
-      "unresolvedImages": 10,
+      "unresolvedImages": [
+        {
+          "alt": "Greptile AI Code Review Tool - Automated GitHub PR Review Bot with Full Codebase Understanding",
+          "src": "/logo.svg",
+          "currentSrc": "https://www.greptile.com/logo.svg",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "TREX",
+          "src": "/_next/image?url=%2Ffeatures%2Ftrex%2Fimage0.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Agent",
+          "src": "/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=3840&q=75",
+          "currentSrc": "https://www.greptile.com/_next/image?url=%2Ffeatures%2Fagent%2Fimage0.png&w=640&q=75",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Independence",
+          "src": "/_next/image?url=%2Ffeatures%2Findependence%2Findependence-simplified.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Security Review",
+          "src": "/_next/image?url=%2Ffeatures%2Fsecurity-check%2Fimage0.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Learning & Custom Context",
+          "src": "/_next/image?url=%2Ffeatures%2Flearning%2Fimage0.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Greptile CLI",
+          "src": "/features/cli/image0.png",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Partners",
+          "src": "/_next/image?url=%2Ffeatures%2Fintegrations%2Fimage0.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Knowledge Base",
+          "src": "/_next/image?url=%2Ffeatures%2Fknowledge-base%2Fimage0.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Greptile",
+          "src": "/greptile-logo-wireframe.svg",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
       "pageErrors": [],
       "frames": 1
     },
-    "desktopScreenshotSha256": "77b35c7ade547e33c250d597fd64079b4d2e9f05ebf9b606106effc427ca15cc",
-    "mobileScreenshotSha256": "8dbd8538a9648c6254e6008383a69679ec3cf35ef7e5b5ff9ea4fb19476428b8",
-    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS was extracted on 2026-12-02 under the separate owner approval and is stored under template/source with its own extraction and rights records."
+    "desktopScreenshotSha256": "34cae6140581a922158bbfb907e3a5d5e5ba4868946ce007386a3c05a6b0ac38",
+    "mobileScreenshotSha256": "102a88f44122d5d5bfab9e8e8afb8a24e8ab82ead2c7d708e81f0bca620bd6f3",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS is retained under template/source with its own extraction and rights records."
   },
   "referenceDna": {
     "annotatedDescription": "A thin green announcement bar sits above a compact white navigation with small uppercase links and two contrasting actions. The pale opening panel gives one side to a large two-line dark statement, a short explanatory paragraph, and a paired dark and lime action, with a dense customer wordmark strip directly beneath. A dark technical chapter then uses a mint heading, a fine ruled line with small labels, and three example cards showing code-review findings in compact monospace rows, closed by a lime button. A pale personalization band returns to a centered heading and two bordered cards with restrained illustrations. Mobile stacks the same sequence into narrow columns without hiding the actions.",
@@ -238,12 +358,22 @@
       "each example card proves a concrete verified capability",
       "dark and pale bands keep readable foreground pairs",
       "mobile stacks the proof sequence without horizontal overflow"
-    ]
+    ],
+    "compositionTopology": {
+      "hero": "type-led-statement",
+      "mobileHero": "editorial-stack",
+      "mediaRelation": "copy-over-pale-field",
+      "mobileMediaRelation": "stacked-copy-then-proof",
+      "basis": "curated-screenshots",
+      "confidence": "medium",
+      "secondaryPatterns": [],
+      "mobileTreatmentChanged": true
+    }
   },
   "review": {
     "status": "reviewed",
     "curator": "LaunchLoom reference curation",
     "reviewedAt": "2026-12-02",
-    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+    "scope": "Production-eligible visual mechanics reference for business-matched non-core kinds; client facts and assets remain sealed and verified."
   }
 }

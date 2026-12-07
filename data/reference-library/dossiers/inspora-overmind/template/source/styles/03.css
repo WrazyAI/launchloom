@@ -1,0 +1,1 @@
+.product-demo{z-index:45;min-width:0;margin:0;position:relative}.product-demo-media{background:var(--page-primary);overflow:hidden}.product-demo-video,.product-demo-poster{aspect-ratio:16/9;object-fit:contain;width:100%;height:auto;display:block}html:not(.js) .product-demo-video{display:none}.product-demo-caption{color:var(--text-tertiary);padding-top:8px}

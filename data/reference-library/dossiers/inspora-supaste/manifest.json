@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-supaste",
+  "productionEligible": true,
+  "referenceName": "Supaste landscape product stage",
+  "familyId": "inspora-landscape-product-gradient",
+  "source": {
+    "name": "Supaste website",
+    "url": "https://www.supaste.com",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=supaste",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that this Inspora-derived dossier may be promoted from archive-only to production-eligible reference use. The retained screenshots, mechanics prompt, and extracted source remain internal reference material; source branding, copy, imagery, fonts, and code must still not transfer into client sites. This is a requester attestation, not an independently verified owner grant.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "productivity-software",
+    "software",
+    "technology"
+  ],
+  "tags": {
+    "business": [
+      "productivity-software",
+      "software",
+      "technology"
+    ],
+    "style": [
+      "blue-gradient-sky",
+      "landscape-product-stage",
+      "rounded-product-cards",
+      "black-nav"
+    ],
+    "composition": [
+      "gradient-statement-hero",
+      "floating-product-windows",
+      "landscape-band",
+      "benefit-icon-row",
+      "pricing-card"
+    ],
+    "conversion": [
+      "download-action",
+      "pricing-choice",
+      "feature-discovery"
+    ],
+    "motion": [
+      "gentle float on product windows and quiet gradient shift",
+      "windows settle flat and the gradient stays static"
+    ],
+    "imagery": [
+      "product-window-mockups",
+      "soft-landscape",
+      "benefit-glyphs"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 19631,
+      "width": 1440,
+      "height": 19631,
+      "sha256": "b3d1b44a1e31e3c8683dbcd3d471911fe72d6dcc23a7afdef078aa1b302ace29"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 17573,
+      "width": 390,
+      "height": 17573,
+      "sha256": "81591fe9ab14a30ded4ed4c028e72608e3eaf02cb88ad6b5001e7fbd755f78ff"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-07",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=supaste",
+    "desktopCapture": {
+      "url": "https://www.supaste.com",
+      "finalUrl": "https://www.supaste.com/",
+      "httpStatus": 200,
+      "title": "Supaste — Clipboard History Manager for Mac",
+      "capturedAt": "2026-12-07T15:54:50.952Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 19631,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 19631,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [
+        "Identifier 'trackingScript' has already been declared"
+      ],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://www.supaste.com",
+      "finalUrl": "https://www.supaste.com/",
+      "httpStatus": 200,
+      "title": "Supaste — Clipboard History Manager for Mac",
+      "capturedAt": "2026-12-07T15:55:07.544Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 17573,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "document.scrollingElement",
+      "customScrollRoot": false,
+      "scrollRootTop": 0,
+      "scrollHeight": 17573,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [],
+      "iframeFailures": [],
+      "pageErrors": [
+        "Identifier 'trackingScript' has already been declared"
+      ],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "b3d1b44a1e31e3c8683dbcd3d471911fe72d6dcc23a7afdef078aa1b302ace29",
+    "mobileScreenshotSha256": "81591fe9ab14a30ded4ed4c028e72608e3eaf02cb88ad6b5001e7fbd755f78ff",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS will be extracted under the separate owner approval and retained under template/source."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A dark compact navigation sits over a saturated blue-to-sky gradient. A large centered serif promise and two platform actions lead into floating rounded product windows over a soft green landscape. A restrained row of small benefit glyphs closes the opening. Later sections explain features with product demonstrations and a single gradient pricing card.",
+    "heroGeometry": {
+      "mode": "centered promise over a soft landscape with floating product windows",
+      "alignment": "compact dark navigation, centered serif promise, paired platform actions, product windows below",
+      "viewport": "promise, actions, and first product windows are visible immediately"
+    },
+    "navigationGeometry": {
+      "mode": "compact dark navigation with a clear download action",
+      "placement": "small bar at the top of the gradient stage",
+      "mobile": "collapse secondary links while keeping the download action reachable"
+    },
+    "typography": {
+      "display": "soft editorial serif",
+      "body": "neutral sans for product labels",
+      "scale": "large centered promise with small action labels"
+    },
+    "palette": {
+      "surfaces": [
+        "sky blue gradient",
+        "green landscape",
+        "white product cards"
+      ],
+      "ink": "near-black on pale surfaces and white over the dark navigation",
+      "accents": [
+        "blue-to-violet pricing gradient"
+      ],
+      "contrastIntent": "actions keep a solid dark or high-contrast field against the bright sky"
+    },
+    "imageTreatment": {
+      "mode": "rounded product windows over a soft landscape",
+      "crop": "centered floating windows with landscape visible beneath",
+      "focalPoint": "the product window that demonstrates one clipboard action"
+    },
+    "sectionSequence": [
+      "dark navigation",
+      "gradient promise",
+      "paired download actions",
+      "floating product windows",
+      "landscape band",
+      "benefit glyph row",
+      "feature demonstrations",
+      "gradient pricing card",
+      "footer"
+    ],
+    "servicePresentation": {
+      "pattern": "features are shown as product states rather than uniform cards",
+      "interaction": "benefit glyphs and product windows remain understandable without hover"
+    },
+    "ctaPlacement": {
+      "primary": "download actions in the opening and pricing card",
+      "secondary": "feature discovery from the product windows",
+      "early": "paired actions under the promise"
+    },
+    "motion": {
+      "primitive": "gentle float on product windows and quiet gradient shift",
+      "library": "CSS transforms with low-amplitude reveals",
+      "reducedMotion": "windows settle flat and the gradient stays static"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column product story over the landscape",
+      "rules": [
+        "keep the promise and download actions in the first screen",
+        "stack product windows",
+        "keep benefit glyphs legible",
+        "retain the landscape without covering the copy",
+        "avoid horizontal overflow"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying source branding, promise, product windows, landscape, or pricing",
+      "fake platform badges or download counts",
+      "unreadable actions over the gradient",
+      "hover-only product detail",
+      "generic card wall replacing product states"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "gradient-promise",
+        "selector": "[data-reference-signature=gradient-promise]",
+        "description": "a soft sky gradient carrying a centered promise and paired actions"
+      },
+      {
+        "id": "floating-product-windows",
+        "selector": "[data-reference-signature=floating-product-windows]",
+        "description": "rounded product windows floating above a landscape band"
+      },
+      {
+        "id": "gradient-pricing-card",
+        "selector": "[data-reference-signature=gradient-pricing-card]",
+        "description": "one high-contrast pricing card using the page's gradient accent"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening shows promise, actions, and product windows",
+      "product states explain real capabilities",
+      "landscape imagery is client-supplied or approved",
+      "mobile keeps actions and windows readable"
+    ],
+    "compositionTopology": {
+      "hero": "media-overlay",
+      "mobileHero": "editorial-stack",
+      "mediaRelation": "copy-over-landscape",
+      "mobileMediaRelation": "stacked-copy-over-landscape",
+      "basis": "curated-screenshots",
+      "confidence": "medium",
+      "secondaryPatterns": [],
+      "mobileTreatmentChanged": true
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-07",
+    "scope": "Production-eligible visual mechanics reference for business-matched non-core kinds; client facts and assets remain sealed and verified."
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-the-content-architecture",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://www.contentarchitecture.dev",
+    "finalUrl": "https://www.contentarchitecture.dev/",
+    "httpStatus": 200,
+    "pageTitle": "Agent-Ready Sanity Kit for Next.js & Astro | The Content Architecture",
+    "retrievedAt": "2026-12-07T16:09:23.189Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 2923,
+      "sha256": "382434e5e1d38f36421f93cdaa81616c02f9b89d689f4cceaa63d57e9f1d9e2a"
+    },
+    {
+      "path": "source/styles/01.css",
+      "bytes": 101242,
+      "sha256": "1cc41716550efb7a47f4ba6da697c9c4ab7a92a976450e1889f96d320de430b3"
+    },
+    {
+      "path": "source/styles/02.css",
+      "bytes": 1790,
+      "sha256": "f60ce564726ab16d288cfb95862148cab3a404dc690b4ff1be3d1c51e72f415e"
+    },
+    {
+      "path": "source/styles/03.css",
+      "bytes": 2059,
+      "sha256": "b1a9c859acc7dab5c710083ea290e7d829394345f851e39dd21c28994ff05107"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/be3c66bd045bc48cd8cdbd8a42f4488b340547f7-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/be3c66bd045bc48cd8cdbd8a42f4488b340547f7-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/be3c66bd045bc48cd8cdbd8a42f4488b340547f7-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "0",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "3834",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "2160&w=600&h=338&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/be3c66bd045bc48cd8cdbd8a42f4488b340547f7-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dd1aa647aa9b19c7eb7b72f3649e4425a2c9dd44-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dd1aa647aa9b19c7eb7b72f3649e4425a2c9dd44-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dd1aa647aa9b19c7eb7b72f3649e4425a2c9dd44-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dd1aa647aa9b19c7eb7b72f3649e4425a2c9dd44-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/d79913ca416f63f31c617b2c3936befb77a3d6ac-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/d79913ca416f63f31c617b2c3936befb77a3d6ac-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/d79913ca416f63f31c617b2c3936befb77a3d6ac-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/d79913ca416f63f31c617b2c3936befb77a3d6ac-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/ec80e52f1fe72f2d882ec6a1d067090a79cc4288-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/ec80e52f1fe72f2d882ec6a1d067090a79cc4288-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/ec80e52f1fe72f2d882ec6a1d067090a79cc4288-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/ec80e52f1fe72f2d882ec6a1d067090a79cc4288-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/4f7bcbe2f921c92cdd73ab3e44633209d089071a-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/4f7bcbe2f921c92cdd73ab3e44633209d089071a-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/4f7bcbe2f921c92cdd73ab3e44633209d089071a-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/4f7bcbe2f921c92cdd73ab3e44633209d089071a-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/b7825b5fd0f02439d431345d7c86f0a19ee9f27b-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/b7825b5fd0f02439d431345d7c86f0a19ee9f27b-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/b7825b5fd0f02439d431345d7c86f0a19ee9f27b-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/b7825b5fd0f02439d431345d7c86f0a19ee9f27b-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dc1b336904b1f9bf83a5e7acb04d07304be55c53-3840x2160.png?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dc1b336904b1f9bf83a5e7acb04d07304be55c53-3840x2160.png?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dc1b336904b1f9bf83a5e7acb04d07304be55c53-3840x2160.png?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/dc1b336904b1f9bf83a5e7acb04d07304be55c53-3840x2160.png?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2d6f54ea28f4d35e3099be43fe7cedde3c2aebff-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2d6f54ea28f4d35e3099be43fe7cedde3c2aebff-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2d6f54ea28f4d35e3099be43fe7cedde3c2aebff-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2d6f54ea28f4d35e3099be43fe7cedde3c2aebff-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2ce1bfb9315017055ecb2efb9daaeda9ae53a02b-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2ce1bfb9315017055ecb2efb9daaeda9ae53a02b-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2ce1bfb9315017055ecb2efb9daaeda9ae53a02b-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/2ce1bfb9315017055ecb2efb9daaeda9ae53a02b-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/619d1accb39f837a13c75efe4e0af4a11977669a-3840x2160.jpg?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/619d1accb39f837a13c75efe4e0af4a11977669a-3840x2160.jpg?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/619d1accb39f837a13c75efe4e0af4a11977669a-3840x2160.jpg?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/619d1accb39f837a13c75efe4e0af4a11977669a-3840x2160.jpg?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/3d4d11a7eca4cee6d7d9955e3009804699923b19-3840x2160.png?w=1440&h=810&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/3d4d11a7eca4cee6d7d9955e3009804699923b19-3840x2160.png?w=2048&h=1152&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/3d4d11a7eca4cee6d7d9955e3009804699923b19-3840x2160.png?rect=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/3d4d11a7eca4cee6d7d9955e3009804699923b19-3840x2160.png?w=1024&h=576&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/ffbe610b30c6bdd31d413a5e16821db3f489b4cd-512x512.jpg?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/ffbe610b30c6bdd31d413a5e16821db3f489b4cd-512x512.jpg?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format&dpr=2",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/ffbe610b30c6bdd31d413a5e16821db3f489b4cd-512x512.jpg?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format&dpr=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/21e750fd3ee0a6217523a980b741bb38ce2a3336-512x512.png?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/21e750fd3ee0a6217523a980b741bb38ce2a3336-512x512.png?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format&dpr=2",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/21e750fd3ee0a6217523a980b741bb38ce2a3336-512x512.png?w=512&h=512&max-h=2048&max-w=2048&q=85&fit=crop&auto=format&dpr=3",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/d8178d0c978dc78b2848cb4684cd92812a4cd6a6-800x800.jpg?w=800&h=800&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/szlvuc1t/production/d8178d0c978dc78b2848cb4684cd92812a4cd6a6-800x800.jpg?w=600&h=600&max-h=2048&max-w=2048&q=85&fit=crop&auto=format",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/GoodFellaStudio.png?size=64",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/GoodFellaStudio.png?size=128",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/elliottmangham.png?size=64",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/elliottmangham.png?size=128",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/studioboldest.png?size=64",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/studioboldest.png?size=128",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/malikkotb.png?size=64",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/malikkotb.png?size=128",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/MinhChanh6.png?size=64",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://github.com/MinhChanh6.png?size=128",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 3 of 3 stylesheets retained.",
+  "digest": "869cb9871f83cd478abf5d788247a8e89b7e5fa95a0935b361f3cb4fbafc1812"
+}
