@@ -1248,6 +1248,204 @@
           }
         ]
       }
+    },
+    {
+      "id": "inspora-anime-js",
+      "dossierPath": "data/reference-library/dossiers/inspora-anime-js",
+      "referenceName": "Anime.js dark motion atlas",
+      "sourceUrl": "https://animejs.com",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspora-supaste",
+      "dossierPath": "data/reference-library/dossiers/inspora-supaste",
+      "referenceName": "Supaste landscape product stage",
+      "sourceUrl": "https://www.supaste.com",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspora-the-content-architecture",
+      "dossierPath": "data/reference-library/dossiers/inspora-the-content-architecture",
+      "referenceName": "Content Architecture code-editor contrast",
+      "sourceUrl": "https://www.contentarchitecture.dev",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspora-overmind",
+      "dossierPath": "data/reference-library/dossiers/inspora-overmind",
+      "referenceName": "Overmind retro terminal stage",
+      "sourceUrl": "https://www.overmindlab.ai",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspora-relace",
+      "dossierPath": "data/reference-library/dossiers/inspora-relace",
+      "referenceName": "Relace cream editorial inference story",
+      "sourceUrl": "https://relace.ai/old",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspora-unkey",
+      "dossierPath": "data/reference-library/dossiers/inspora-unkey",
+      "referenceName": "Unkey dark API console proof",
+      "sourceUrl": "https://www.unkey.com/",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
     }
   ]
 }

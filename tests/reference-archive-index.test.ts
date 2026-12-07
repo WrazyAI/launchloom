@@ -12,7 +12,7 @@ it("keeps every archived reference disabled in both the archive index and dossie
       "utf8",
     ),
   );
-  expect(archive.entries).toHaveLength(40);
+  expect(archive.entries).toHaveLength(46);
 
   for (const record of archive.entries) {
     const manifest = JSON.parse(

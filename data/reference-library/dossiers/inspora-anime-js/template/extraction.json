@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-anime-js",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://animejs.com",
+    "finalUrl": "https://animejs.com/",
+    "httpStatus": 200,
+    "pageTitle": "Anime.js | JavaScript Animation Engine",
+    "retrievedAt": "2026-12-07T16:07:58.138Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 240622,
+      "sha256": "277c502517947dc4a1a441f85e41e0ba03f6fe2090c2fe8b83652c70143fc25f"
+    },
+    {
+      "path": "source/styles/01.css",
+      "bytes": 86601,
+      "sha256": "214ddc265533b5301a619f215d9547b61764ed9f3367585df9fb16d93c6c6c1e"
+    },
+    {
+      "path": "source/styles/02.css",
+      "bytes": 21433,
+      "sha256": "3f9b58d22cf0775bed8c9e5aa8810fb496bfb1294fe192b53dd51bac6f22d2b5"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://animejs.com/media/pages/sponsors/silver-sponsors/5f42369e25-1796143673/testmu-ai-wordmark.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/638973ba12-1796143673/demo-utilities-stagger-values-staggering.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/683c5ad2a7-1796143672/demo-draggable-draggable-settings-containerpadding.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/5a34b8d47d-1796143672/demo-animation-tween-parameters-composition.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/e85fedcdc8-1796143672/demo-animation-tween-value-types-relative-value.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/b84df841d4-1796143673/demo-timeline-timeline-methods-label.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/603d182a2d-1796143673/demo-timeline.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/a26c0b4953-1796143673/demo-layout-usage-dom-order-change-animation.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/243e547fa9-1796143672/demo-animation.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/333384ce7f-1796143673/demo-utilities-sync.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/4b04f34064-1796143672/demo-draggable-draggable-axes-parameters-snap.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/213c130602-1796143672/demo-adapters-threejs-adapter-threejs-transforms-adapter.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/4ef50a082e-1796143673/demo-svg-morphto.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/e2f377cd4a-1796143672/demo-animation-tween-value-types-color-value.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/185afb5dd5-1796143673/demo-text-splittext.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/75e12478fb-1796143673/demo-utilities-damp.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/09f4e56e8e-1796143673/demo-timeline-timeline-methods-call.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/2916305ef6-1796143673/demo-layout-usage-animate-modal-dialog.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/2c05ee6847-1796143672/demo-adapters-threejs-adapter-materials-and-uniforms.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/fa17f4cc87-1796143673/demo-svg-createmotionpath.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/ab06255750-1796143673/demo-scope-scope-methods-revert.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/be778cc2b0-1796143672/demo-draggable-draggable-callbacks-ongrab.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://animejs.com/assets/images/og-template.png",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/9310?s=64&u=179151b7c0e01aa08598bfc041508a83998c759e&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/1492806?s=64&u=6edbac420bab75f3692e0ddec4431cfb5434b748&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/4291354?s=64&u=d62b6917e998cb98640c1b6d0c102c656b2ada17&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/171258970?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/374134?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/40425150?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/2091293?s=64&u=6e51eb1a83632573fd481be390949b0880dd66fe&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/15368010?s=64&u=d27a3d5bc457e9e1c48a8bd9e501cafe01b8daec&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/52384531?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/8617673?s=64&u=770d2e1cb0cf72212f3f425e178f2e2068a2f893&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/15028082?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/5545171?s=64&u=ba1b5f5376949d6ab5a451c1587de028768904b1&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/171592363?s=64&u=080d9ba6069d0ff2a0558825ff2f667c45807687&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/1351436?s=64&u=eaf9fdf001221636b78b574f9c4e115b592f5a48&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/24498666?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/1682225?s=64&u=a4b90d2f0764d2b44da27ef90ebb8ddf1dd3046b&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/4266359?s=64&u=baee5a32c570af66b8a554df33701e11dea8a5fc&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/16178877?s=64&u=739b6e357c3c58a0bf10f929bc0a2580e849daa1&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/104806938?s=64&u=77aadece06e7225abd36a3f1c952911c7a04e4b6&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/203968980?s=64&u=69ae5d7a543e6d070a4c885edce191288d8a5b8b&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/24833827?s=64&u=23434967a0a3af479a377aa54f6ca9306ce36355&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/22761713?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/7050547?s=64&u=50b846f10e206481e93656b73f9eb11088499c56&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/1908341?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/95952866?s=64&u=f4a0773cc5205cc4b531bdd87039b9e6a42f31d2&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/107817481?s=64&u=cfb66d78c84e423f4a0c950473f1a98e8be44fc6&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/213351?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/456538?s=64&u=ace3c7cc31bd8b8d7e0df844061a9d3401f92ecb&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/78906517?s=64&u=924a27cbee3db7e0ece5cc1509921402e1445e74&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/4593699?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/7118754?s=64&u=2fdcdec87990222f732dd517f0cfd35afc4194cc&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/1255528?s=64&u=03abccfc54f1c49b1317cce0528632b573722684&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/56684844?s=64&u=15591a4cd624676b8534311a31a897503d0d3aab&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/47975771?s=64&u=6dc0328cb90cd8b70a428e431ba28368a361e691&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/6699959?s=64&u=2db7e4b44c4f3f8177d8148013ab7e72a564f035&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/8131304?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/7850794?s=64&u=c7a82c242c85e58c8ceeac958e7f9ad774f2147b&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/4730431?s=64&u=810f2f1b1e34cf036d1f43380dcadc4d64b0b2de&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/140085084?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/24642771?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/7033186?s=64&v=4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://srv.carbonads.net/static/30242/f3dc6d2c4c4ea6771977d883b7a49937b048390f",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://insight.adsrvr.org/track/pxl/?adv=t3k9qrj&ct=0:djrfa1z&fmt=3&orderid=&v=",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://ad.doubleclick.net/ddm/activity/src=15643656;type=sales;cat=408690;qty=1;cost=[Revenue];dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=$;gdpr_consent=$;ord=[OrderID]?",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://sp.analytics.yahoo.com/spp.pl?a=10000&.yp=10207075&he=&hph=&gv=[ORDER_VALUE]&orderId=[ORDER_ID]&ec=[EVENT_CATEGORY]&ea=fire&el=[EVENT_LABEL]",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://secure.adnxs.com/seg?add=37012073&t=2",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://secure.adnxs.com/px?id=1777282&t=2",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://segment.prod.bidr.io/associate-segment?buzz_key=dsp&segment_key=dsp-19102",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cnv.event.prod.bidr.io/log/cnv?tag_id=3503&buzz_key=dsp&value=&account_id=79&order=[ORDER]&ord=[CACHEBUSTER]",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 2 of 2 stylesheets retained.",
+  "digest": "adc58441df3d2443b03ec4c946e3904e160ca0b71bacdd45b401a603f49a4207"
+}
