@@ -250,6 +250,24 @@ describe("Workflow AI summary", () => {
     expect(prompt).not.toContain("Unrelated technical gate.");
   });
 
+  it("uses the terminal failure when the stage event stopped at started", async () => {
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "The stage failed." }] }],
+      }),
+    ));
+    const response = await request("admin", summaryPath, {
+      ...attempt,
+      events: [{
+        stage: "preview_deploy",
+        status: "started",
+        eventKey: "stage:preview_deploy:started",
+      }],
+    });
+    expect(response?.status).toBe(200);
+  });
+
   it("reuses a cached summary for the same evidence", async () => {
     network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
       HttpResponse.json({
@@ -484,6 +502,41 @@ describe("failed-run diagnosis", () => {
     expect(appended[0]).toMatchObject({ intent: "diagnose", suggestions: [] });
   });
 
+  it("forces automatic requests on a failed run into diagnosis", async () => {
+    const appended: Array<Record<string, unknown>> = [];
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      HttpResponse.json({
+        status: "completed",
+        output: [{
+          content: [{
+            type: "output_text",
+            text: JSON.stringify({
+              answer: "Confirmed: the run failed. Missing: the exact cause. Next checks: inspect the stage.",
+            }),
+          }],
+        }],
+      }),
+    ));
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000006",
+          text: "What happened?",
+          mode: "auto",
+        }),
+      }),
+      diagnosisEnv(appended),
+      { role: "admin" },
+      path,
+    );
+    expect(response?.status).toBe(200);
+    expect(appended[0]).toMatchObject({
+      intent: "diagnose",
+      suggestions: [],
+    });
+  });
+
   it("drops page suggestions when the attempt has no verified preview", async () => {
     const appended: Array<Record<string, unknown>> = [];
     network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
@@ -524,7 +577,7 @@ describe("failed-run diagnosis", () => {
     );
     expect(response?.status).toBe(200);
     expect(appended[0]).toMatchObject({
-      intent: "diagnose",
+      intent: "question",
       suggestions: [],
     });
   });

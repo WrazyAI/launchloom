@@ -814,9 +814,21 @@ export async function agentFollowUpsAdmin(
     await release();
     throw error;
   }
-  // A failed run, or a run without a verified preview, can only be diagnosed.
-  if (attempt.executionStatus === "failed" || !current.writable) {
+  // A failed run can only be diagnosed unless the admin is asking a question.
+  if (attempt.executionStatus === "failed" && mode !== "question") {
     mode = "diagnose";
+  }
+  if (!current.writable && mode === "improvement") {
+    await release();
+    return json(
+      {
+        error: {
+          code: "preview_not_writable",
+          message: "Only a verified preview can receive an improvement request.",
+        },
+      },
+      409,
+    );
   }
   const diagnosisStage =
     mode === "diagnose"
@@ -943,6 +955,7 @@ export async function agentFollowUpsAdmin(
         return { ok: true, fallback: "choose_mode" };
       }
     }
+    if (!current.writable && mode !== "diagnose") intent = "question";
     let answer: string;
     let rawSuggestions: Awaited<ReturnType<typeof answerFollowUp>>["suggestions"];
     try {
@@ -966,6 +979,7 @@ export async function agentFollowUpsAdmin(
     const preview = current.latestPreview;
     const canSuggest =
       mode !== "diagnose" &&
+      current.writable &&
       Boolean(preview) &&
       ["preview_ready", "published"].includes(attempt.deliveryStatus);
     const suggestions = (canSuggest ? rawSuggestions : []).map((suggestion) => ({
