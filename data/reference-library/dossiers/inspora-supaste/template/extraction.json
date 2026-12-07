@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-supaste",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://www.supaste.com",
+    "finalUrl": "https://www.supaste.com/",
+    "httpStatus": 200,
+    "pageTitle": "Supaste — Clipboard History Manager for Mac",
+    "retrievedAt": "2026-12-07T16:08:48.088Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 621848,
+      "sha256": "cf83e6663f1a8d795d73b4581b49a8b93f5fc3592520250f607e118cb55d9ce4"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://framerusercontent.com/images/E5Op3vw8SO4i4cThRZINxLqTKlE.png?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/E5Op3vw8SO4i4cThRZINxLqTKlE.png?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/nPC5LinxU0QXPc5T35AhqIcTd0o.webp?scale-down-to=2048&width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/nPC5LinxU0QXPc5T35AhqIcTd0o.webp?width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/nPC5LinxU0QXPc5T35AhqIcTd0o.webp?scale-down-to=512&width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/nPC5LinxU0QXPc5T35AhqIcTd0o.webp?scale-down-to=1024&width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/5VmEZia4mLLH6fgKWNjZG8DgUU.jpg?scale-down-to=512&width=2400&height=1800",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/5VmEZia4mLLH6fgKWNjZG8DgUU.jpg?width=2400&height=1800",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/5VmEZia4mLLH6fgKWNjZG8DgUU.jpg?scale-down-to=1024&width=2400&height=1800",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/5VmEZia4mLLH6fgKWNjZG8DgUU.jpg?scale-down-to=2048&width=2400&height=1800",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/zfznWjGfsDx9vOLg8WaPpvGM.webp?scale-down-to=512&width=622&height=622",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/zfznWjGfsDx9vOLg8WaPpvGM.webp?width=622&height=622",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/9A6fWkVd2WFCKrKQA3Zb2CBz9c.webp?scale-down-to=512&width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/9A6fWkVd2WFCKrKQA3Zb2CBz9c.webp?width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/9A6fWkVd2WFCKrKQA3Zb2CBz9c.webp?scale-down-to=1024&width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/TVDeoDfg0yakbKLa8Gpy1uKf8.png?width=400&height=400",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/f0bF9uZJmXHEZWY2CmoDXfZs74.webp?scale-down-to=512&width=2400&height=1613",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/f0bF9uZJmXHEZWY2CmoDXfZs74.webp?width=2400&height=1613",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/f0bF9uZJmXHEZWY2CmoDXfZs74.webp?scale-down-to=1024&width=2400&height=1613",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/f0bF9uZJmXHEZWY2CmoDXfZs74.webp?scale-down-to=2048&width=2400&height=1613",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/927Utfnlb1Y71fwpWnlcOA0g0Dw.png?width=400&height=400",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Lcdbe2kIn5uGu6QAZa42iEgo4.png?width=400&height=400",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Qhz3TYliUXhLe1UaCagA0Olf1M.png?scale-down-to=512&width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Qhz3TYliUXhLe1UaCagA0Olf1M.png?width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Qhz3TYliUXhLe1UaCagA0Olf1M.png?scale-down-to=1024&width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/GJY97uRVuClzqe3q30UPSDZ1IRk.png?scale-down-to=512&width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/GJY97uRVuClzqe3q30UPSDZ1IRk.png?width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/GJY97uRVuClzqe3q30UPSDZ1IRk.png?scale-down-to=1024&width=1200&height=900",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/6MxTSKwyRMmxrwPVPVnb2rgPxs.jpeg?scale-down-to=2048&width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/6MxTSKwyRMmxrwPVPVnb2rgPxs.jpeg?width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/6MxTSKwyRMmxrwPVPVnb2rgPxs.jpeg?scale-down-to=512&width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/6MxTSKwyRMmxrwPVPVnb2rgPxs.jpeg?scale-down-to=1024&width=2752&height=1536",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/cglu0XrWDvSY70axp36ng7Z3R28.png?width=400&height=400",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/XQiPYaLmdj6ksRWtClPEFcjo7E.jpg?width=300&height=300",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Z6zyiAexkXKUpc0i8BAat7IYlrA.jpg?scale-down-to=2048&width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Z6zyiAexkXKUpc0i8BAat7IYlrA.jpg?width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/dw8sFVYYg1UJ2WRyFDD1t6rY0.jpg?scale-down-to=2048&width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/dw8sFVYYg1UJ2WRyFDD1t6rY0.jpg?width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Qr92DBfVcZjowU2Hs9ZWTHrO0.jpg?scale-down-to=2048&width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Qr92DBfVcZjowU2Hs9ZWTHrO0.jpg?width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/gHSp9Yk3trgDRSQ0gSS1u2XcI.jpg?scale-down-to=2048&width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/gHSp9Yk3trgDRSQ0gSS1u2XcI.jpg?width=1179&height=2556",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/YYfogtvmOvehnWljtIJqd5V8poA.webp?width=480&height=480",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/NKaSm4RSMdhzI4ljpM4Cxdfqc.png?scale-down-to=1024&width=1034&height=1230",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/NKaSm4RSMdhzI4ljpM4Cxdfqc.png?width=1034&height=1230",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/wubIHlBWjtW3GDpgr5Ozb6gVUs.webp?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/wubIHlBWjtW3GDpgr5Ozb6gVUs.webp?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/5a2RqV7sz826TAqhhe5At3COoI.webp?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/5a2RqV7sz826TAqhhe5At3COoI.webp?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/JpGfkaSpcnY0xdzJqFpImxRt4iw.webp?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/JpGfkaSpcnY0xdzJqFpImxRt4iw.webp?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Jt3oS7gRvTk8QUA3V7uPyCRpJeE.webp?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/Jt3oS7gRvTk8QUA3V7uPyCRpJeE.webp?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/06sZghFeF4Gfaq42lGRnlO5Mk.webp?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/06sZghFeF4Gfaq42lGRnlO5Mk.webp?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/WCmfUoYq7btjjNk1hKN7PAnKaes.webp?scale-down-to=512&width=1672&height=1672",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/WCmfUoYq7btjjNk1hKN7PAnKaes.webp?width=1672&height=1672",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/WCmfUoYq7btjjNk1hKN7PAnKaes.webp?scale-down-to=1024&width=1672&height=1672",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/rovbA4BdZGBmPLO4hg1bxEbmk.webp?scale-down-to=512&width=2262&height=1484",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/rovbA4BdZGBmPLO4hg1bxEbmk.webp?width=2262&height=1484",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/rovbA4BdZGBmPLO4hg1bxEbmk.webp?scale-down-to=1024&width=2262&height=1484",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/rovbA4BdZGBmPLO4hg1bxEbmk.webp?scale-down-to=2048&width=2262&height=1484",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/GTSVYac0HbdeHuO9io1JRsRWmSU.webp?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/GTSVYac0HbdeHuO9io1JRsRWmSU.webp?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/vck6dm2AkIK9i7m8PyJ85kMHIh8.png?scale-down-to=512&width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/vck6dm2AkIK9i7m8PyJ85kMHIh8.png?width=1024&height=1024",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.foundrlist.com/api/badge/supaste",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://findly.tools/badges/findly-tools-badge-light.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://img.turbo0.com/badge-listed-light.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://startupfa.me/badges/featured/default-rounded.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://twelve.tools/badge0-white.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.scrolllaunch.com/api/badge/supaste",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.trymacapps.com/badge.png",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/nGfxbBvfL7aAway5tlJSqcziC1k.webp?scale-down-to=512&width=1600&height=1600",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/nGfxbBvfL7aAway5tlJSqcziC1k.webp?width=1600&height=1600",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framerusercontent.com/images/nGfxbBvfL7aAway5tlJSqcziC1k.webp?scale-down-to=1024&width=1600&height=1600",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://t.co/1/i/adsct?bci=4&dv=Atlantic%2FReykjavik%26en-US%26Google%20Inc.%26Linux%20x86_64%26255%261440%26900%2612%2624%261440%26900%260%26na%261&eci=3&event=%7B%7D&event_id=e2331b8d-b432-4754-a2b5-7d4e23af7919&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=f44b7fc9-f1e2-48b5-8866-5609eaba4556&tw_ch_fvl=HeadlessChrome%2F159.0.8154.6%2CNot%2FA)Brand%2F8.0.0.0%2CChromium%2F159.0.8154.6&tw_document_href=https%3A%2F%2Fwww.supaste.com%2F&tw_engaged_ms=3&tw_iframe_status=0&tw_pid_src=1&tw_se",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://analytics.twitter.com/1/i/adsct?bci=4&dv=Atlantic%2FReykjavik%26en-US%26Google%20Inc.%26Linux%20x86_64%26255%261440%26900%2612%2624%261440%26900%260%26na%261&eci=3&event=%7B%7D&event_id=e2331b8d-b432-4754-a2b5-7d4e23af7919&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=f44b7fc9-f1e2-48b5-8866-5609eaba4556&tw_ch_fvl=HeadlessChrome%2F159.0.8154.6%2CNot%2FA)Brand%2F8.0.0.0%2CChromium%2F159.0.8154.6&tw_document_href=https%3A%2F%2Fwww.supaste.com%2F&tw_engaged_ms=3&tw_iframe_status=0&t",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/53084f7d-136c-4dac-9dbf-f680ec42ddb1_new%201.7.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/d772435b-3788-4f4f-aa4a-6463adc8bc28_preview.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/325b6570-0e84-40b6-ab4e-1aa18e907554_compressed-video%20(7).mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/d2e53957-e0d0-448b-a414-ef59066c3577_screenshot%20ocr%20(1).mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/1c31626c-7d01-40a1-a324-622706eabea6_bulkcopy.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/6134c38d-5e5e-4481-96c5-90630b8db122_inline.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/a6758811-1a64-4daf-bf77-c49251ffd321_compressed-video%20(9).mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/db33fcad-ba31-4a9e-b8b2-f7601973d4b0_compressed-video%20(8).mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/0d187efa-ac5f-4d58-8bbe-e9993bf405b7_compressed-video%20(6).mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://offload-assets.framercoder.com/05f324f2-7151-4757-9ad7-485d306cad09/53555443-9854-4e4a-8a44-dc4b1e2f607a_compressed-video%20(5).mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.youtube.com/embed/d5MCtLhjWrA?v=d5MCtLhjWrA&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1&loop=1&playlist=d5MCtLhjWrA&color=white",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.youtube.com/embed/FMldm8ssH0o?v=FMldm8ssH0o&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1&loop=1&playlist=FMldm8ssH0o&color=white",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://framer.com/edit?framerSiteId=86259a07d9d6b21f3f235eb59a2e52be88e953219e7c19e87ce64e688ad357ef&source=www.supaste.com&features=%7B%22editorBarDisableFrameAncestorsSecurity%22%3Afalse%7D&loadStart=1796659718901",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 0 of 0 stylesheets retained. Page errors observed: 1.",
+  "digest": "2e7b80bd60dcb9e882b219ef2ad447315900d1fed824d5bcb1ad7add1b5ab574"
+}

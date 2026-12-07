@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-overmind",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://www.overmindlab.ai",
+    "finalUrl": "https://www.overmindlab.ai/",
+    "httpStatus": 200,
+    "pageTitle": "Your autonomous AI engineer | Overmind",
+    "retrievedAt": "2026-12-07T16:08:23.050Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 338195,
+      "sha256": "812f1b95f645a18adc1411b4b0aa530804c8472fbc192d6ac2e8d7acf6a42226"
+    },
+    {
+      "path": "source/styles/01.css",
+      "bytes": 6166,
+      "sha256": "454c2296e752927eeb9b0d605e7b5dc91044174c867f7f730ae65edde88cd183"
+    },
+    {
+      "path": "source/styles/02.css",
+      "bytes": 194363,
+      "sha256": "226bded3e6e662b5d93bb9f0f5a3b2c8665d25b56ebbe0bb9655315103bc4c6b"
+    },
+    {
+      "path": "source/styles/03.css",
+      "bytes": 359,
+      "sha256": "16a2e829413e2a6764c8ac45a71ebab0f56ab01102d5021769c11a2389ce574a"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://www.overmindlab.ai/icons/favicon/eye-1.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/images/homepage/splash-background.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/icons/pixelarticons/cloud.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/images/homepage/crt-desktop-wallpaper.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/images/homepage/crt-frame.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=640&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=750&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=828&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=1080&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=1200&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=2048&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Fhero-bg-a1.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/icons/server-rack.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/icons/shield-check.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/icons/target-shield-check.svg?dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=640&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=750&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=828&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=1080&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=1200&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=2048&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-pixel-gradient.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=640&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=750&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=828&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=1080&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=1200&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=2048&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b2.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=640&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=750&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=828&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=1080&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=1200&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=1920&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=2048&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/_next/image?url=%2Fimages%2Fhomepage%2Ffooter-bg-b1.webp&w=3840&q=75&dpl=dpl_DCWCHCicP4mMto2fLRAe6Q2cK85w",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/gv4t9qa3/production/2978561a326cfc3f8bde43a592442604bf55e2c5-32x32.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/gv4t9qa3/production/25b8fc0cdefdde04bc0f22eac5fdce24adad81d2-32x32.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/gv4t9qa3/production/f9d7da9c3abb8dae67cf5810c89878bddb7ed138-32x32.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/gv4t9qa3/production/70e8b22d78de3b550400abed195e34f0eedd1002-32x32.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/gv4t9qa3/production/e0c30bf974de6cc9d60e444c2d06c48d044745b4-32x32.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "/images/homepage/crt-frame.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/videos/homepage/launch/context.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/videos/homepage/launch/data-cells.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/videos/homepage/launch/evaluate.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://www.overmindlab.ai/videos/homepage/launch/train.webp",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 3 of 3 stylesheets retained.",
+  "digest": "52ee0dd8c1f92392fdc105deac41cdfcb6feae6257f4711ef2c298b2bcc376aa"
+}

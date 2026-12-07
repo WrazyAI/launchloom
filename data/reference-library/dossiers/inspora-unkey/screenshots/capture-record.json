@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.unkey.com/",
+  "captures": {
+    "desktop": {
+      "url": "https://www.unkey.com/",
+      "finalUrl": "https://www.unkey.com/",
+      "httpStatus": 200,
+      "title": "Unkey | The Developer Platform for Modern APIs",
+      "capturedAt": "2026-12-07T15:58:26.005Z",
+      "captureMethod": "playwright-scrolled-viewport-stitch-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 12126,
+        "format": "png"
+      },
+      "rawImageWidth": 1440,
+      "scrollRoot": "#page-scroll",
+      "customScrollRoot": true,
+      "scrollRootTop": 0,
+      "scrollHeight": 12126,
+      "documentWidth": 1440,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Fireworks AI logo",
+          "src": "/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Cal.com logo",
+          "src": "/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Mintlify logo",
+          "src": "/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Symbolica logo",
+          "src": "/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "BlindPay logo",
+          "src": "/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Magic Patterns logo",
+          "src": "/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdash.0ms5ny4_bh86n.png&w=3840&q=75",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fposter.1iawcdl6giix8.jpg&w=3840&q=95",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 16
+    },
+    "mobile": {
+      "url": "https://www.unkey.com/",
+      "finalUrl": "https://www.unkey.com/",
+      "httpStatus": 200,
+      "title": "Unkey | The Developer Platform for Modern APIs",
+      "capturedAt": "2026-12-07T15:58:47.469Z",
+      "captureMethod": "playwright-scrolled-viewport-stitch-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 14758,
+        "format": "png"
+      },
+      "rawImageWidth": 390,
+      "scrollRoot": "#page-scroll",
+      "customScrollRoot": true,
+      "scrollRootTop": 0,
+      "scrollHeight": 14758,
+      "documentWidth": 390,
+      "brokenImages": [],
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "src": "/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/blog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/case-studies.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/changelog.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "",
+          "src": "/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/icons/header/glossary.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "BlindPay logo",
+          "src": "/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Magic Patterns logo",
+          "src": "/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Fireworks AI logo",
+          "src": "/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/fireworks.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Cal.com logo",
+          "src": "/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/cal.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Mintlify logo",
+          "src": "/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/mintlify.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Symbolica logo",
+          "src": "/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "https://www.unkey.com/images/logos/portfolio/symbolica.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "reasons": [
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "BlindPay logo",
+          "src": "/images/logos/portfolio/blindpay.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        },
+        {
+          "alt": "Magic Patterns logo",
+          "src": "/images/logos/portfolio/magic-patterns.svg?dpl=dpl_91YmaBR6aAPRoCv8suC7A7gFgBCX",
+          "currentSrc": "",
+          "reasons": [
+            "empty-current-src",
+            "incomplete-load"
+          ]
+        }
+      ],
+      "iframeFailures": [],
+      "pageErrors": [],
+      "frames": 21
+    }
+  }
+}
