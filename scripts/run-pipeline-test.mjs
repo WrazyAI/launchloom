@@ -19,6 +19,8 @@ import {
 import { pagesDeploymentUrl } from "./pages-deployment.mjs";
 export { pagesDeploymentId, pagesDeploymentUrl } from "./pages-deployment.mjs";
 import { recordGenerationStage } from "./record-generation-stage.mjs";
+import { buildAgentRunEvidence } from "./build-agent-run-evidence.mjs";
+import { publishAgentRunEvidence } from "./publish-agent-run-evidence.mjs";
 import { summarizeGenerationCosts } from "./generation-cost-summary.mjs";
 import { missingRequiredHeroImagery } from "./creative-asset-readiness.mjs";
 import { collectEvidenceSamples, summarizeGateHealth } from "./gate-health.mjs";
@@ -1862,6 +1864,35 @@ if (
   });
   // Finish stage writes before posting the terminal attempt observation.
   await stageTracking;
+  if (
+    report.verdict !== "passed" &&
+    !report.previewDelivered &&
+    process.env.TRACK_ATTEMPT &&
+    process.env.REVISION_COORDINATOR_SECRET
+  ) {
+    try {
+      const failed = Object.entries(report.stages || {}).find(
+        ([, value]) => value?.status === "failed",
+      );
+      const runtimeExcerpt = String(failed?.[1]?.error || "").slice(0, 2_000);
+      const evidence = buildAgentRunEvidence({
+        report,
+        attemptId: process.env.TRACK_ATTEMPT,
+        repository:
+          process.env.GITHUB_REPOSITORY || "WrazyAI/launchloom",
+        runtimeExcerpt,
+      });
+      await publishAgentRunEvidence(evidence, {
+        apiUrl:
+          process.env.LAUNCHLOOM_API_URL ||
+          "https://api.launchloom.wrazyos.com",
+        secret: process.env.REVISION_COORDINATOR_SECRET,
+      });
+      console.log("failed_run_evidence=recorded");
+    } catch {
+      console.warn("failed_run_evidence=unavailable");
+    }
+  }
   try {
     const tracking = buildPipelineAttemptTracking(
       report,

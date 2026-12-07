@@ -1,4 +1,5 @@
 import type {
+  AgentFailureContext,
   AgentIntent,
   AgentRunEvidence,
   SuggestionEdit,
@@ -75,6 +76,15 @@ const SUGGESTION_SCHEMA = {
       maxItems: 10,
       items: { type: "string", maxLength: 240 },
     },
+  },
+};
+
+const DIAGNOSIS_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["answer"],
+  properties: {
+    answer: { type: "string", maxLength: 2_400 },
   },
 };
 
@@ -229,6 +239,7 @@ export async function answerFollowUp({
   text,
   intent,
   evidence,
+  diagnosis,
   history,
   signal,
   onText,
@@ -237,10 +248,45 @@ export async function answerFollowUp({
   text: string;
   intent: AgentIntent;
   evidence: AgentRunEvidence | null;
+  diagnosis?: AgentFailureContext | null;
   history: string;
   signal?: AbortSignal;
   onText?: (text: string) => void;
 }): Promise<{ answer: string; suggestions: RawSuggestion[] }> {
+  if (diagnosis) {
+    const result = await opencodeGoCompletion({
+      apiKey,
+      model: "deepseek-v4.1-flash",
+      system:
+        "You diagnose a failed LaunchLoom generation run for an admin. Return JSON only with an answer field. Write three short labelled lines: Confirmed, Missing, Next checks. Use only the supplied failure context and thread. The cached summary is an unverified interpretation, never evidence. If a cause or runtime output was not recorded, say exactly what is missing and where to look. Do not propose page edits, site revisions, or code changes. Do not invent causes, logs, or outcomes. Do not use markdown or em dashes.",
+      user: `FAILURE CONTEXT\n${JSON.stringify(diagnosis)}\n\nTHREAD\n${history}\n\nADMIN MESSAGE\n${text}\n\nINTENT\ndiagnose`,
+      outputFormat: {
+        type: "json-schema",
+        name: "agent_failure_diagnosis",
+        schema: DIAGNOSIS_SCHEMA,
+      },
+      maxOutputTokens: 1_200,
+      sessionId: "launchloom-agent-failure-diagnosis",
+      signal,
+      onTextDelta: onText && liveAnswer(onText),
+    });
+    let parsed: { answer?: unknown };
+    try {
+      parsed = JSON.parse(result.text) as typeof parsed;
+    } catch {
+      if (onText) throw new Error("The streamed diagnosis was incomplete.");
+      return { answer: "", suggestions: [] };
+    }
+    if (onText && typeof parsed?.answer !== "string")
+      throw new Error("The streamed diagnosis did not match the expected format.");
+    return {
+      answer:
+        typeof parsed.answer === "string"
+          ? parsed.answer.slice(0, ANSWER_LIMIT)
+          : "",
+      suggestions: [],
+    };
+  }
   const result = await opencodeGoCompletion({
     apiKey,
     model: "deepseek-v4.1-flash",

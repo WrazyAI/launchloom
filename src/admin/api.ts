@@ -410,7 +410,7 @@ export type AdminApi = {
     attemptId: string,
     stage: string,
     options?: AdminRequestOptions,
-  ): Promise<{ summary: string }>;
+  ): Promise<{ summary: string; evidenceHash: string; cached: boolean }>;
   submitAgentFollowUp(
     attemptId: string,
     input: AgentFollowUpSubmission,
@@ -1268,7 +1268,7 @@ export function createAdminApi(
       return payload.thread;
     },
     generateWorkflowFailureSummary(attemptId, stage, options) {
-      return fetcher<{ summary: string }>(
+      return fetcher<{ summary: string; evidenceHash: string; cached: boolean }>(
         `${WORKSPACE_PREFIX}/attempts/${encodeURIComponent(attemptId)}/workflow-failures/${encodeURIComponent(stage)}/summary`,
         { method: "POST", signal: options?.signal },
       );

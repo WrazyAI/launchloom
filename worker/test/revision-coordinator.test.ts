@@ -568,6 +568,7 @@ describe("agent follow-up thread", () => {
       failures: [],
       routeChecks: [],
       assets: null,
+      runtimeExcerpt: null,
       preview,
       recordedAt: 1_700_000_000_000,
     });
@@ -656,6 +657,7 @@ describe("agent follow-up apply", () => {
       failures: [],
       routeChecks: [],
       assets: null,
+      runtimeExcerpt: null,
       preview,
       recordedAt: 1,
     });
@@ -747,6 +749,7 @@ describe("agent follow-up completion atomicity", () => {
       failures: [],
       routeChecks: [],
       assets: null,
+      runtimeExcerpt: null,
       preview: basePreview,
       recordedAt: 1,
     });
