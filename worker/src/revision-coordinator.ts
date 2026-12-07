@@ -2114,6 +2114,7 @@ export class RevisionCoordinator extends DurableObject<RevisionCoordinatorEnv> {
           failures: [],
           routeChecks: [],
           assets: null,
+          runtimeExcerpt: null,
           preview: result.preview,
           recordedAt: Date.now(),
         });

@@ -1236,6 +1236,7 @@ export function GenerationActivity({
   visible: panelVisible = true,
   followUpsEnabled = false,
   workflowError,
+  failureStage = null,
   onWorkflowErrorConsumed,
   threaded = false,
   topBanner,
@@ -1248,6 +1249,7 @@ export function GenerationActivity({
   visible?: boolean;
   followUpsEnabled?: boolean;
   workflowError?: FollowUpError | null;
+  failureStage?: string | null;
   onWorkflowErrorConsumed?: () => void;
   threaded?: boolean;
   topBanner?: ReactNode;
@@ -1880,6 +1882,7 @@ export function GenerationActivity({
               visible={panelVisible && showConversation}
               active={active}
               topBanner={topBanner}
+              failureStage={failureStage}
               selectedError={
                 selectedError?.context.attemptId === identity.attemptId &&
                 selectedError.context.namespace === identity.namespace

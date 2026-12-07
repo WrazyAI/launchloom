@@ -1,6 +1,10 @@
 import { env as bindings } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { agentFollowUpsAdmin } from "../src/agent-follow-ups/http";
+import {
+  buildWorkflowFailureEvidence,
+  workflowFailureEvidenceHash,
+} from "../src/agent-follow-ups/workflow-summary";
 
 const path = "/api/admin/onboarding-invites/workspace/attempts/attempt-a/agent-follow-ups";
 const thread = {
@@ -73,6 +77,8 @@ import { network } from "./network";
 describe("Workflow AI summary", () => {
   const summaryPath = path.replace("agent-follow-ups", "workflow-failures/preview_deploy/summary");
   const attempt = {
+    attemptId: "attempt-a",
+    repository: "WrazyAI/site-a",
     executionStatus: "failed",
     failure: {
       stage: "preview_deploy",
@@ -81,18 +87,57 @@ describe("Workflow AI summary", () => {
     },
     events: [{ stage: "build", status: "completed", detail: "Unrelated build evidence" }],
   };
-  function summaryEnv(value: unknown) {
+  function summaryEnv(
+    value: unknown,
+    options: {
+      cached?: { evidenceHash: string; summary: string; createdAt: number } | null;
+      evidence?: unknown;
+    } = {},
+  ) {
+    const writes: Array<{
+      attemptId: string;
+      stage: string;
+      evidenceHash: string;
+      summary: string;
+    }> = [];
     return {
-      AGENT_FOLLOW_UPS_ENABLED: "true",
-      OPENCODE_GO_API_KEY: "test-key",
-      GENERATION_LEDGER: { getByName: () => ({ getAttempt: async () => value }) },
-    } as never;
+      writes,
+      bindings: {
+        AGENT_FOLLOW_UPS_ENABLED: "true",
+        OPENCODE_GO_API_KEY: "test-key",
+        GENERATION_LEDGER: {
+          getByName: () => ({
+            getAttempt: async () => value,
+            issueRepository: async () => "WrazyAI/site-a",
+            readWorkflowFailureSummary: async () => options.cached ?? null,
+            recordWorkflowFailureSummary: async (input: {
+              attemptId: string;
+              stage: string;
+              evidenceHash: string;
+              summary: string;
+            }) => {
+              writes.push(input);
+            },
+          }),
+        },
+        REVISION_COORDINATOR: {
+          getByName: () => ({
+            agentRunEvidence: async () => options.evidence ?? null,
+          }),
+        },
+      } as never,
+    };
   }
 
-  async function request(role = "admin", target = summaryPath, value: unknown = attempt) {
+  async function request(
+    role = "admin",
+    target = summaryPath,
+    value: unknown = attempt,
+    options: Parameters<typeof summaryEnv>[1] = {},
+  ) {
     return agentFollowUpsAdmin(
       new Request(`https://api.test${target}`, { method: "POST" }),
-      summaryEnv(value),
+      summaryEnv(value, options).bindings,
       { role },
       target,
     );
@@ -110,11 +155,161 @@ describe("Workflow AI summary", () => {
     }));
     const response = await request();
     expect(response?.status).toBe(200);
-    await expect(response?.json()).resolves.toEqual({ summary });
+    await expect(response?.json()).resolves.toMatchObject({
+      summary,
+      cached: false,
+      evidenceHash: expect.stringMatching(/^[a-f0-9]{64}$/u),
+    });
     expect(prompt).toContain("Upload returned 503.");
     expect(prompt).toContain("LL_PREVIEW_UPLOAD_FAILED");
     expect(prompt).not.toContain("private.example.test");
     expect(prompt).not.toContain("Unrelated build evidence");
+  });
+
+  it("keeps another stage's gates out of the selected stage summary", async () => {
+    let prompt = "";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+      prompt = body.input[1].content[0].text;
+      return HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "The upload failed." }] }],
+      });
+    }));
+    const response = await request("admin", summaryPath, {
+      ...attempt,
+      repository: "WrazyAI/site-a",
+      issueNumber: 9,
+    }, {
+      evidence: {
+        attemptId: "attempt-a",
+        repository: "WrazyAI/site-a",
+        siteId: "site-a",
+        issueNumber: 9,
+        profile: "full-preview",
+        renderer: "creative",
+        verdict: "failed",
+        selectedCandidateId: null,
+        candidates: [],
+        gates: [
+          { name: "preview_deploy", status: "failed", summary: "Upload returned 503." },
+          { name: "technical", status: "failed", summary: "Contrast 2.8:1." },
+        ],
+        failures: [{ stage: "preview_deploy", code: null, summary: "Upload returned 503." }],
+        routeChecks: [],
+        assets: null,
+        runtimeExcerpt: "Upload returned 503.",
+        preview: null,
+        recordedAt: 1,
+      },
+    });
+    expect(response?.status).toBe(200);
+    expect(prompt).toContain("Upload returned 503.");
+    expect(prompt).not.toContain("Contrast 2.8:1.");
+  });
+
+  it("keeps gate evidence scoped to the selected stage", async () => {
+    let prompt = "";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+      prompt = body.input[1].content[0].text;
+      return HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "The upload failed." }] }],
+      });
+    }));
+    const response = await request("admin", summaryPath, {
+      ...attempt,
+      repository: "WrazyAI/site-a",
+      issueNumber: 9,
+    }, {
+      evidence: {
+        attemptId: "attempt-a",
+        repository: "WrazyAI/site-a",
+        siteId: "site-a",
+        issueNumber: 9,
+        profile: "full-preview",
+        renderer: "creative",
+        verdict: "failed",
+        selectedCandidateId: null,
+        candidates: [],
+        gates: [
+          { name: "preview_deploy", status: "failed", summary: "Upload failed." },
+          { name: "technical", status: "failed", summary: "Unrelated technical gate." },
+        ],
+        failures: [],
+        routeChecks: [],
+        assets: null,
+        runtimeExcerpt: null,
+        preview: null,
+        recordedAt: 1,
+      },
+    });
+    expect(response?.status).toBe(200);
+    expect(prompt).toContain("Upload failed.");
+    expect(prompt).not.toContain("Unrelated technical gate.");
+  });
+
+  it("uses the terminal failure when the stage event stopped at started", async () => {
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "The stage failed." }] }],
+      }),
+    ));
+    const response = await request("admin", summaryPath, {
+      ...attempt,
+      events: [{
+        stage: "preview_deploy",
+        status: "started",
+        eventKey: "stage:preview_deploy:started",
+      }],
+    });
+    expect(response?.status).toBe(200);
+  });
+
+  it("reuses a cached summary for the same evidence", async () => {
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "First explanation." }] }],
+      }),
+    ));
+    const first = summaryEnv(attempt);
+    const firstResponse = await agentFollowUpsAdmin(
+      new Request(`https://api.test${summaryPath}`, { method: "POST" }),
+      first.bindings,
+      { role: "admin" },
+      summaryPath,
+    );
+    expect(firstResponse?.status).toBe(200);
+    const written = first.writes[0];
+    expect(written?.evidenceHash).toMatch(/^[a-f0-9]{64}$/u);
+    let calls = 0;
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () => {
+      calls += 1;
+      return HttpResponse.json({ status: "failed" });
+    }));
+    const second = summaryEnv(attempt, {
+      cached: {
+        evidenceHash: written.evidenceHash,
+        summary: "Cached explanation.",
+        createdAt: 1,
+      },
+    });
+    const secondResponse = await agentFollowUpsAdmin(
+      new Request(`https://api.test${summaryPath}`, { method: "POST" }),
+      second.bindings,
+      { role: "admin" },
+      summaryPath,
+    );
+    expect(secondResponse?.status).toBe(200);
+    await expect(secondResponse?.json()).resolves.toEqual({
+      summary: "Cached explanation.",
+      evidenceHash: written.evidenceHash,
+      cached: true,
+    });
+    expect(calls).toBe(0);
   });
 
   it("rejects unauthorized requests and completed stages", async () => {
@@ -159,10 +354,11 @@ describe("Workflow AI summary", () => {
       });
     }));
     expect((await request("admin", summaryPath, ledger))?.status).toBe(200);
-    expect(JSON.parse(evidence)).toEqual({
+    expect(JSON.parse(evidence)).toMatchObject({
       stage: "preview_deploy",
       code: detail.startsWith("{") ? "LL_STAGE_PREVIEW_DEPLOY_FAILED" : null,
-      excerpts: ["Deployment gateway returned 503."],
+      excerpts: expect.arrayContaining(["Deployment gateway returned 503."]),
+      runtimeExcerpt: "Deployment gateway returned 503.",
     });
 
     expect((await request("admin", summaryPath, {
@@ -170,6 +366,220 @@ describe("Workflow AI summary", () => {
       workflowEvents: [{ ...gateway, status: "completed" }],
     }))?.status).toBe(404);
     expect(calls).toBe(1);
+  });
+});
+
+describe("failed-run diagnosis", () => {
+  const failedAttempt = {
+    attemptId: "attempt-a",
+    repository: "WrazyAI/site-a",
+    runId: "123456",
+    runAttempt: 1,
+    profile: "full-preview",
+    executionStatus: "failed",
+    deliveryStatus: "none",
+    failure: {
+      stage: "technical",
+      code: null,
+      detail: "Rendered quality checks did not pass.",
+      summary: "The technical stage failed.",
+      nextStep: "Inspect the rendered gate findings.",
+      category: "pipeline",
+      evidenceUrl: null,
+    },
+    events: [{
+      stage: "technical",
+      status: "failed",
+      eventKey: "stage:technical:failed",
+      source: "callback",
+      detail: "Rendered quality checks did not pass.",
+    }],
+    workflowEvents: [],
+  };
+  const diagnosisThread = {
+    ...thread,
+    latestPreview: null,
+    writable: false,
+  };
+
+  const diagnosisEvidence = {
+    attemptId: "attempt-a",
+    repository: "WrazyAI/site-a",
+    siteId: "site-a",
+    issueNumber: 9,
+    profile: "full-preview",
+    renderer: "creative",
+    verdict: "failed",
+    selectedCandidateId: null,
+    candidates: [],
+    gates: [{ name: "rendered", status: "failed", summary: "Contrast failed." }],
+    failures: [{ stage: "technical", code: null, summary: "Rendered quality checks did not pass." }],
+    routeChecks: [],
+    assets: null,
+    runtimeExcerpt: "Rendered quality checks did not pass: contrast 2.8:1.",
+    preview: null,
+    recordedAt: 1,
+  };
+
+  function diagnosisEnv(
+    appended: Array<Record<string, unknown>>,
+    cachedHash = "hash",
+    evidence: unknown = diagnosisEvidence,
+  ) {
+    return {
+      AGENT_FOLLOW_UPS_ENABLED: "true",
+      OPENCODE_GO_API_KEY: "test-key",
+      GENERATION_LEDGER: {
+        getByName: () => ({
+          getAttempt: async () => failedAttempt,
+          issueRepository: async () => "WrazyAI/site-a",
+          readWorkflowFailureSummary: async () => ({
+            evidenceHash: cachedHash,
+            summary: "Cached explanation from the failed run.",
+            createdAt: 1,
+          }),
+          recordWorkflowFailureSummary: async () => {},
+        }),
+      },
+      REVISION_COORDINATOR: {
+        getByName: () => ({
+          readAgentThread: async () => diagnosisThread,
+          agentRunEvidence: async () => evidence,
+          reserveAgentCommand: async () => ({ duplicate: false, reservedAt: 1 }),
+          releaseAgentCommand: async () => {},
+          appendAgentExchange: async (input: Record<string, unknown>) => {
+            appended.push(input);
+            return { message: { id: "agent-1" } };
+          },
+        }),
+      },
+    } as never;
+  }
+
+  it("uses the cached summary and runtime evidence for a diagnosis", async () => {
+    const appended: Array<Record<string, unknown>> = [];
+    const hash = await workflowFailureEvidenceHash(
+      buildWorkflowFailureEvidence({
+        attempt: failedAttempt as never,
+        stage: "technical",
+        evidence: diagnosisEvidence as never,
+      })!,
+    );
+    let prompt = "";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+      prompt = body.input[1].content[0].text;
+      return HttpResponse.json({
+        status: "completed",
+        output: [{
+          content: [{
+            type: "output_text",
+            text: JSON.stringify({
+              answer: "Confirmed: the technical gate failed. Missing: the exact gate output. Next checks: inspect the rendered gate findings.",
+            }),
+          }],
+        }],
+      });
+    }));
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000004",
+          text: "Diagnose this failed run.",
+          mode: "diagnose",
+          stage: "technical",
+        }),
+      }),
+      diagnosisEnv(appended, hash),
+      { role: "admin" },
+      path,
+    );
+    expect(response?.status).toBe(200);
+    expect(prompt).toContain("Cached explanation from the failed run.");
+    expect(prompt).toContain("Rendered quality checks did not pass: contrast 2.8:1.");
+    expect(prompt).toContain('"stage":"technical"');
+    expect(appended[0]).toMatchObject({ intent: "diagnose", suggestions: [] });
+  });
+
+  it("forces automatic requests on a failed run into diagnosis", async () => {
+    const appended: Array<Record<string, unknown>> = [];
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      HttpResponse.json({
+        status: "completed",
+        output: [{
+          content: [{
+            type: "output_text",
+            text: JSON.stringify({
+              answer: "Confirmed: the run failed. Missing: the exact cause. Next checks: inspect the stage.",
+            }),
+          }],
+        }],
+      }),
+    ));
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000006",
+          text: "What happened?",
+          mode: "auto",
+        }),
+      }),
+      diagnosisEnv(appended),
+      { role: "admin" },
+      path,
+    );
+    expect(response?.status).toBe(200);
+    expect(appended[0]).toMatchObject({
+      intent: "diagnose",
+      suggestions: [],
+    });
+  });
+
+  it("drops page suggestions when the attempt has no verified preview", async () => {
+    const appended: Array<Record<string, unknown>> = [];
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", () =>
+      HttpResponse.json({
+        status: "completed",
+        output: [{
+          content: [{
+            type: "output_text",
+            text: JSON.stringify({
+              answer: "The run failed before a preview.",
+              suggestions: [{
+                issue: "Invented page issue",
+                probableCause: "Unknown",
+                causeStatus: "not_recorded",
+                suggestedFix: "Change the hero.",
+                edits: [{ page: "Home", section: "Hero", instruction: "Change it." }],
+                checks: [],
+                evidence: [],
+                guardrails: [],
+              }],
+            }),
+          }],
+        }],
+      }),
+    ));
+    const response = await agentFollowUpsAdmin(
+      new Request(`https://api.test${path}`, {
+        method: "POST",
+        body: JSON.stringify({
+          requestId: "00000000-0000-4000-8000-000000000005",
+          text: "What should I change?",
+          mode: "question",
+        }),
+      }),
+      diagnosisEnv(appended),
+      { role: "admin" },
+      path,
+    );
+    expect(response?.status).toBe(200);
+    expect(appended[0]).toMatchObject({
+      intent: "question",
+      suggestions: [],
+    });
   });
 });
 
@@ -201,6 +611,7 @@ function modelThread() {
       failures: [],
       routeChecks: [],
       assets: null,
+      runtimeExcerpt: null,
       preview: null,
       recordedAt: 1,
     },
