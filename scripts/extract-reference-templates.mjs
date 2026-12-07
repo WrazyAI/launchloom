@@ -288,7 +288,7 @@ function attestationMarkdown(
     `- Source URL: ${redactSensitiveUrl(source.url)}`,
     `- Rights basis: ${source.rights}`,
     `- Extraction method: ${method}`,
-    `- Recorded: 2026-10-08`,
+    `- Recorded: ${new Date().toISOString().slice(0, 10)}`,
     "",
   ];
   if (source.rights === "licensed") {

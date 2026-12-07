@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "dossierId": "inspora-money-in-check",
+  "status": "extracted",
+  "method": "live-site",
+  "source": {
+    "url": "https://moneyincheck.org",
+    "finalUrl": "https://moneyincheck.org/",
+    "httpStatus": 200,
+    "pageTitle": "Money in Check — A novel by Óscar Pérez",
+    "retrievedAt": "2026-12-02T16:31:59.750Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "attestationPath": "rights/template-extraction.md",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "licenseEvidencePath": null
+  },
+  "entrypoint": "source/index.html",
+  "files": [
+    {
+      "path": "source/index.html",
+      "bytes": 56759,
+      "sha256": "0a8658cf24521278481516679038e6339c1e56c4bd16e394654688cb8e5e0dab"
+    },
+    {
+      "path": "source/styles/01.css",
+      "bytes": 52488,
+      "sha256": "3239ca614bbf9bdd68ef0ad01ca458cb85320d85e7ba68196266c2a0c4133d3f"
+    }
+  ],
+  "excludedMedia": [
+    {
+      "url": "https://moneyincheck.org/img/coin.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/bill-1.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/bill-2.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/horse.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/book-cover-green-EN.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/book-1-EN.png",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/book-2-EN.png",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/Oscar-photo.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/signature.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/author-images-1.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/author-images-2.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/author-images-3.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/author-images-4.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/author-images-5.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/author-images-6.webp",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/subline.png",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/close-x.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/flag-us.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/flag-es.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/flag-de.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/flag-fr.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/flag-it.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/flag-pt.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/img/lightbox/flag-in.svg",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/video/doodle-1.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/video/doodle-2.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/video/doodle-3.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/video/doodle-4.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/video/doodle-5.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/video/doodle-6.mp4",
+      "reason": "remote-media-not-retained"
+    },
+    {
+      "url": "https://moneyincheck.org/video/footer.mp4",
+      "reason": "remote-media-not-retained"
+    }
+  ],
+  "notes": "Rendered DOM captured after script execution and lazy-load scrolling. Scripts and inline event handlers were stripped; 1 of 1 stylesheets retained.",
+  "digest": "5f0297b64a6434c9a3782c36e1594d3278e84f5ec14dac360c682cfda26715de"
+}
