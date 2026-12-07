@@ -643,6 +643,7 @@ export function WorkflowRunPanel({
                           stage: selectedStage.stage,
                           code: code?.kind === "text" ? code.text : null,
                           scope: "stage",
+                          diagnose: true,
                           summary:
                             summary?.status === "ready" ? summary.text : null,
                           message: message
