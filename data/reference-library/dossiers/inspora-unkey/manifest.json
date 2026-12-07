@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "inspora-unkey",
-  "productionEligible": false,
-  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "productionEligible": true,
   "referenceName": "Unkey dark API console proof",
   "familyId": "inspora-dark-api-console",
   "source": {
@@ -11,7 +10,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=unkey",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that this Inspora-derived dossier may be promoted from archive-only to production-eligible reference use. The retained screenshots, mechanics prompt, and extracted source remain internal reference material; source branding, copy, imagery, fonts, and code must still not transfer into client sites. This is a requester attestation, not an independently verified owner grant.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -21,13 +20,15 @@
   "businessKinds": [
     "developer-tools",
     "api-security",
-    "technology"
+    "technology",
+    "software"
   ],
   "tags": {
     "business": [
       "developer-tools",
       "api-security",
-      "technology"
+      "technology",
+      "software"
     ],
     "style": [
       "dark-console",
@@ -47,11 +48,10 @@
       "view-docs",
       "pricing-link"
     ],
-    "motion": {
-      "primitive": "quiet node pulse restrained to the background field",
-      "library": "CSS transforms with low-amplitude reveals",
-      "reducedMotion": "nodes settle and no continuous pulse remains"
-    },
+    "motion": [
+      "quiet node pulse restrained to the background field",
+      "nodes settle and no continuous pulse remains"
+    ],
     "imagery": [
       "network-node-graphic",
       "interface-previews",
@@ -448,12 +448,22 @@
       "feature lanes prove verified capabilities",
       "text stays readable over the field",
       "mobile keeps lanes and labels legible"
-    ]
+    ],
+    "compositionTopology": {
+      "hero": "image-led-stage",
+      "mobileHero": "editorial-stack",
+      "mediaRelation": "network-field-behind-copy",
+      "mobileMediaRelation": "stacked-network-behind-copy",
+      "basis": "curated-screenshots",
+      "confidence": "medium",
+      "secondaryPatterns": [],
+      "mobileTreatmentChanged": true
+    }
   },
   "review": {
     "status": "reviewed",
     "curator": "LaunchLoom reference curation",
     "reviewedAt": "2026-12-07",
-    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+    "scope": "Production-eligible visual mechanics reference for business-matched non-core kinds; client facts and assets remain sealed and verified."
   }
 }
