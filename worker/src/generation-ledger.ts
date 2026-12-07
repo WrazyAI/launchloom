@@ -269,6 +269,19 @@ export class GenerationLedger extends DurableObject<GenerationLedgerEnvironment>
           created_at INTEGER NOT NULL,
           PRIMARY KEY (attempt_id, stage)
         );
+        CREATE TABLE IF NOT EXISTS workflow_failure_logs (
+          attempt_id TEXT NOT NULL,
+          stage TEXT NOT NULL,
+          run_attempt INTEGER NOT NULL DEFAULT 1,
+          status TEXT NOT NULL,
+          source TEXT,
+          job TEXT,
+          step TEXT,
+          excerpt TEXT,
+          message TEXT,
+          fetched_at INTEGER NOT NULL,
+          PRIMARY KEY (attempt_id, stage)
+        );
       `);
     });
   }
@@ -533,6 +546,74 @@ export class GenerationLedger extends DurableObject<GenerationLedgerEnvironment>
       input.stage,
       input.evidenceHash,
       input.summary.slice(0, 2_400),
+      Date.now(),
+    );
+  }
+
+  async readWorkflowFailureLog(attemptId: string, stage: string) {
+    const row = this.ctx.storage.sql
+      .exec<{
+        run_attempt: number;
+        status: string;
+        source: string | null;
+        job: string | null;
+        step: string | null;
+        excerpt: string | null;
+        message: string | null;
+        fetched_at: number;
+      }>(
+        "SELECT run_attempt, status, source, job, step, excerpt, message, fetched_at FROM workflow_failure_logs WHERE attempt_id=? AND stage=? LIMIT 1",
+        attemptId,
+        stage,
+      )
+      .toArray()[0];
+    return row
+      ? {
+          status: row.status as "fetched" | "unavailable" | "skipped",
+          source: row.source,
+          job: row.job,
+          step: row.step,
+          excerpt: row.excerpt,
+          message: row.message,
+          runAttempt: row.run_attempt,
+          fetchedAt: row.fetched_at,
+        }
+      : null;
+  }
+
+  async recordWorkflowFailureLog(input: {
+    attemptId: string;
+    stage: string;
+    runAttempt: number;
+    status: "fetched" | "unavailable" | "skipped";
+    source: string | null;
+    job: string | null;
+    step: string | null;
+    excerpt: string | null;
+    message: string | null;
+  }) {
+    this.ctx.storage.sql.exec(
+      `INSERT INTO workflow_failure_logs
+       (attempt_id, stage, run_attempt, status, source, job, step, excerpt, message, fetched_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(attempt_id, stage) DO UPDATE SET
+         run_attempt=excluded.run_attempt,
+         status=excluded.status,
+         source=excluded.source,
+         job=excluded.job,
+         step=excluded.step,
+         excerpt=excluded.excerpt,
+         message=excluded.message,
+         fetched_at=excluded.fetched_at`,
+      input.attemptId,
+      input.stage,
+      input.runAttempt,
+      input.status,
+      input.source,
+      input.job,
+      input.step,
+      input.excerpt,
+      input.message,
       Date.now(),
     );
   }
