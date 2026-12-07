@@ -1182,6 +1182,72 @@
           }
         ]
       }
+    },
+    {
+      "id": "inspora-money-in-check",
+      "dossierPath": "data/reference-library/dossiers/inspora-money-in-check",
+      "referenceName": "Money in Check editorial chessboard narrative",
+      "sourceUrl": "https://moneyincheck.org",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspora-greptile",
+      "dossierPath": "data/reference-library/dossiers/inspora-greptile",
+      "referenceName": "Greptile developer proof sequence",
+      "sourceUrl": "https://www.greptile.com",
+      "rights": "permission-cleared",
+      "status": "reviewed",
+      "productionEligible": false,
+      "coreNicheFit": "outside-core-niche",
+      "sourceKind": "direct-site",
+      "rightsBasis": {
+        "kind": "requester-attestation",
+        "evidencePath": "rights/requester-attestation.md",
+        "sourceOwnerGrantAttached": false,
+        "independentlyVerified": false
+      },
+      "exclusion": {
+        "codes": [
+          "cross-industry-study"
+        ],
+        "summary": "Requester-attested visual-mechanics study from Inspora outside the current production niches.",
+        "evidence": [
+          {
+            "path": "manifest.json",
+            "field": "review.scope"
+          },
+          {
+            "path": "manifest.json",
+            "field": "businessKinds"
+          }
+        ]
+      }
     }
   ]
 }
