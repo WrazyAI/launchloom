@@ -29,9 +29,9 @@ HTML/CSS under `template/source`. None is production-eligible, and neither
 source nor captures may be transferred into client sites.
 
 The 2026-12-07 captures for `money-in-check` and `greptile` were refreshed and
-their manifest digests updated. Publishing those PNGs and the six new sets to
-R2 is pending a valid Cloudflare API token; the token in the local environment
-returned 401 for both listing and uploading objects.
+their manifest digests updated. All 16 new or refreshed PNGs were published to
+R2 after the owner created a valid Cloudflare API token in the browser; the
+reference asset manifest now has 323 verified entries.
 
 ## Rights and use limits
 
