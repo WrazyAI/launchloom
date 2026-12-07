@@ -435,16 +435,6 @@ async function applyAgentSuggestion(
   const attempt = await ledger.getAttempt(attemptId);
   if (!attempt)
     return json({ error: { code: "not_found", message: "Attempt not found." } }, 404);
-  if (attempt.executionStatus === "failed")
-    return json(
-      {
-        error: {
-          code: "diagnosis_only",
-          message: "A failed run can only be diagnosed until a verified preview exists.",
-        },
-      },
-      409,
-    );
   const siteRepository =
     (attempt.issueNumber
       ? await ledger.issueRepository(attempt.issueNumber)
@@ -454,7 +444,10 @@ async function applyAgentSuggestion(
       { error: { code: "unavailable", message: "This attempt has no client site." } },
       409,
     );
-  if (!["preview_ready", "published"].includes(String(attempt.deliveryStatus)))
+  if (
+    attempt.executionStatus !== "failed" &&
+    !["preview_ready", "published"].includes(String(attempt.deliveryStatus))
+  )
     return json(
       {
         error: {
@@ -468,8 +461,22 @@ async function applyAgentSuggestion(
     siteRepository.toLowerCase(),
   );
   const thread = await coordinator.readAgentThread(siteRepository);
+  if (attempt.executionStatus === "failed" && !thread.latestPreview)
+    return json(
+      {
+        error: {
+          code: "preview_not_writable",
+          message: "A verified preview is required before a fix can be applied.",
+        },
+      },
+      409,
+    );
   const ownerId = thread.latestPreview?.attemptId;
-  if (ownerId && !ownerId.startsWith("agent:") && ownerId !== attemptId) {
+  if (
+    ownerId &&
+    !ownerId.startsWith("agent:") &&
+    (ownerId !== attemptId || attempt.executionStatus === "failed")
+  ) {
     const owner = await env.GENERATION_LEDGER.getByName(
       "launchloom-generations",
     ).getAttempt(ownerId);
@@ -814,11 +821,8 @@ export async function agentFollowUpsAdmin(
     await release();
     throw error;
   }
-  // A failed run can only be diagnosed unless the admin is asking a question.
-  if (attempt.executionStatus === "failed" && mode !== "question") {
-    mode = "diagnose";
-  }
-  if (!current.writable && mode === "improvement") {
+  const failedRun = attempt.executionStatus === "failed";
+  if (!current.writable && mode === "improvement" && !failedRun) {
     await release();
     return json(
       {
@@ -831,7 +835,7 @@ export async function agentFollowUpsAdmin(
     );
   }
   const diagnosisStage =
-    mode === "diagnose"
+    failedRun || mode === "diagnose"
       ? requestedStage || attempt.failure.stage || ""
       : "";
   if (mode === "diagnose" && !/^[a-z0-9_]{1,80}$/u.test(diagnosisStage)) {
@@ -850,9 +854,10 @@ export async function agentFollowUpsAdmin(
   let cachedSummary: Awaited<
     ReturnType<typeof ledger.readWorkflowFailureSummary>
   > = null;
+  const wantsFailureContext = mode === "diagnose" || failedRun;
   try {
     const diagnosisEvidence =
-      mode === "diagnose"
+      wantsFailureContext && diagnosisStage
         ? buildWorkflowFailureEvidence({
             attempt,
             stage: diagnosisStage,
@@ -864,7 +869,7 @@ export async function agentFollowUpsAdmin(
       ? await workflowFailureEvidenceHash(diagnosisEvidence)
       : null;
     cachedSummary =
-      mode === "diagnose"
+      wantsFailureContext && diagnosisStage
         ? await ledger.readWorkflowFailureSummary(attemptId, diagnosisStage)
         : null;
   } catch (error) {
@@ -872,7 +877,7 @@ export async function agentFollowUpsAdmin(
     throw error;
   }
   const diagnosis =
-    mode === "diagnose"
+    wantsFailureContext && diagnosisStage
       ? buildAgentFailureContext({
           attempt,
           repository: siteRepository,
@@ -947,7 +952,9 @@ export async function agentFollowUpsAdmin(
           repo: siteRepository,
           attemptId,
           adminText: text,
-          agentText: "Please choose Ask about this run or Request an improvement.",
+          agentText: failedRun
+            ? "Please choose Diagnose failure, Ask about this run, or Suggest a fix."
+            : "Please choose Ask about this run or Request an improvement.",
           intent: "unsupported",
           suggestions: [],
           command: { ...command, chooseMode: true },
@@ -955,7 +962,8 @@ export async function agentFollowUpsAdmin(
         return { ok: true, fallback: "choose_mode" };
       }
     }
-    if (!current.writable && mode !== "diagnose") intent = "question";
+    if (!current.writable && mode !== "diagnose" && !failedRun)
+      intent = "question";
     let answer: string;
     let rawSuggestions: Awaited<ReturnType<typeof answerFollowUp>>["suggestions"];
     try {
@@ -965,6 +973,7 @@ export async function agentFollowUpsAdmin(
         intent,
         evidence: selectedEvidence,
         diagnosis,
+        previewAvailable: Boolean(current.latestPreview),
         history,
         signal: timeout(45_000),
         onText,
@@ -979,9 +988,11 @@ export async function agentFollowUpsAdmin(
     const preview = current.latestPreview;
     const canSuggest =
       mode !== "diagnose" &&
-      current.writable &&
       Boolean(preview) &&
-      ["preview_ready", "published"].includes(attempt.deliveryStatus);
+      (failedRun
+        ? intent === "improvement" || intent === "mixed"
+        : current.writable &&
+          ["preview_ready", "published"].includes(attempt.deliveryStatus));
     const suggestions = (canSuggest ? rawSuggestions : []).map((suggestion) => ({
       ...suggestion,
       baseDeploymentId: preview?.deploymentId || null,
