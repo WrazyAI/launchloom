@@ -11,24 +11,33 @@ async function readJson(path) {
   }
 }
 
+/**
+ * @param {{ report?: any; creativeSummary?: any; assets?: any; routeReport?: any; preview?: any; attemptId?: string; repository?: string; runtimeExcerpt?: string | null; recordedAt?: number }} [input]
+ */
 export function buildRunEvidencePayload({
-  report,
-  creativeSummary,
-  assets,
-  routeReport,
-  preview,
-  recordedAt,
-}) {
-  if (!preview?.attemptId || !preview?.repository)
-    throw new Error("A preview receipt is required for run evidence.");
+  report = {},
+  creativeSummary = null,
+  assets = null,
+  routeReport = null,
+  preview = null,
+  attemptId = "",
+  repository = "",
+  runtimeExcerpt = null,
+  recordedAt = Date.now(),
+} = {}) {
+  const resolvedAttempt = preview?.attemptId || attemptId;
+  const resolvedRepository = preview?.repository || repository;
+  if (!resolvedAttempt || !resolvedRepository)
+    throw new Error("An attempt and repository are required for run evidence.");
   return buildAgentRunEvidence({
     report,
     creativeSummary,
     assets,
     routeReport,
     preview,
-    attemptId: preview.attemptId,
-    repository: preview.repository,
+    attemptId: resolvedAttempt,
+    repository: resolvedRepository,
+    runtimeExcerpt,
     recordedAt,
   });
 }
@@ -72,12 +81,31 @@ async function main() {
       readJson(args["route-report"]),
       readJson(args.preview),
     ]);
+  const failureStage = args["failure-stage"] || null;
+  const failureDetail = args["failure-detail"] || null;
+  const failedReport =
+    report ||
+    (failureStage
+      ? {
+          profile: args.profile || "full",
+          verdict: "failed",
+          stages: {
+            [failureStage]: {
+              status: "failed",
+              error: failureDetail || "Recorded stage failed.",
+            },
+          },
+        }
+      : {});
   const evidence = buildRunEvidencePayload({
-    report,
+    report: failedReport,
     creativeSummary,
     assets,
     routeReport,
     preview,
+    attemptId: args.attempt,
+    repository: args.repo,
+    runtimeExcerpt: args["runtime-excerpt"] || failureDetail,
   });
   await publishAgentRunEvidence(evidence, {
     apiUrl: args["api-url"] || process.env.LAUNCHLOOM_API_URL,

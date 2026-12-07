@@ -36,7 +36,7 @@ const workflowFailurePrivacy = createPrivacyPolicy();
 
 type SummaryState =
   | { status: "loading" | "error" }
-  | { status: "ready"; text: string };
+  | { status: "ready"; text: string; evidenceHash: string; evidenceKey: string };
 
 /**
  * One plain-language line in the directory. The full graph lives in the
@@ -356,9 +356,8 @@ export function WorkflowRunPanel({
     matchingEvidence.findLast((event) => structuredFailure(event)) ??
     matchingEvidence.at(-1);
   const selectedFailure = selected === attributed ? attempt?.failure : undefined;
-  const summaryKey = JSON.stringify([
-    attemptId,
-    selected,
+  const summaryKey = selected ? `${attemptId}:${selected}` : "";
+  const summaryEvidenceKey = JSON.stringify([
     shownEvent?.eventKey,
     shownEvent?.detail,
     selectedFailure?.code,
@@ -368,7 +367,8 @@ export function WorkflowRunPanel({
   ]);
   const summary = summaries[summaryKey];
 
-  async function generateSummary(stage: string) {
+  async function generateSummary(stage: string, evidenceKey: string) {
+    if (!summaryKey) return;
     const requests = summaryRequests.current;
     if (requests.has(summaryKey)) return;
     const request = new AbortController();
@@ -381,7 +381,12 @@ export function WorkflowRunPanel({
       if (!request.signal.aborted)
         setSummaries((current) => ({
           ...current,
-          [summaryKey]: { status: "ready", text: result.summary },
+          [summaryKey]: {
+            status: "ready",
+            text: result.summary,
+            evidenceHash: result.evidenceHash,
+            evidenceKey,
+          },
         }));
     } catch {
       if (!request.signal.aborted)
@@ -390,6 +395,29 @@ export function WorkflowRunPanel({
       if (requests.get(summaryKey) === request) requests.delete(summaryKey);
     }
   }
+
+  useEffect(() => {
+    if (!attempt || !selectedStage || !summaryKey) return;
+    if (stageStatus(
+      selectedStage.status,
+      active,
+      selectedStage.stage,
+      attempt.deliveryStatus,
+    ).tone !== "failure")
+      return;
+    const current = summaries[summaryKey];
+    if (current?.status === "loading" || current?.status === "error") return;
+    if (current?.status === "ready" && current.evidenceKey === summaryEvidenceKey)
+      return;
+    void generateSummary(selectedStage.stage, summaryEvidenceKey);
+  }, [
+    attemptId,
+    selected,
+    selectedStage?.stage,
+    selectedStage?.status,
+    summaryEvidenceKey,
+    summaries,
+  ]);
 
   return (
     <section className="workflow-panel" aria-label={heading} data-workflow-view>
@@ -568,66 +596,88 @@ export function WorkflowRunPanel({
                   No additional detail was recorded for this stage.
                 </p>
               ) : null}
-              {selectedStage.status === "failed" && onFailureHandoff ? (
+              {stageStatus(
+                selectedStage.status,
+                active,
+                selectedStage.stage,
+                attempt.deliveryStatus,
+              ).tone === "failure" ? (
                 <>
-                  {summary?.status !== "ready" ? (
-                    <button
-                      type="button"
-                      className="admin-button admin-button--quiet flow-focus__handoff"
-                      disabled={summary?.status === "loading"}
-                      onClick={() => void generateSummary(selectedStage.stage)}
-                    >
-                      {summary?.status === "loading"
-                        ? "Generating AI summary…"
-                        : "Generate AI summary"}
-                    </button>
+                  {summary?.status === "loading" ? (
+                    <p className="flow-muted" role="status">
+                      Analyzing failure...
+                    </p>
                   ) : null}
-                  <div className="flow-failure" role="status">
-                    {summary?.status === "ready" ? (
+                  {summary?.status === "ready" ? (
+                    <div className="flow-failure" role="status">
                       <p>
                         <strong>AI summary:</strong> <span>{summary.text}</span>
                       </p>
-                    ) : summary?.status === "error" ? (
-                      <p>AI summary unavailable. Try again.</p>
-                    ) : null}
-                  </div>
-                  <button
-                    type="button"
-                    className="admin-button admin-button--quiet flow-focus__handoff"
-                    onClick={() => {
-                      const diagnostic = structuredFailure(shownEvent);
-                      const evidence = [
-                        diagnostic?.diagnosticExcerpt ?? shownEvent?.detail,
-                        selectedFailure?.detail,
-                        selectedFailure?.summary,
-                        summary?.status === "ready"
-                          ? `AI summary (unverified): ${summary.text}`
-                          : null,
-                      ]
-                        .map((detail) => detail?.trim())
-                        .filter(Boolean);
-                      const message = [...new Set(evidence)].join("\n\n");
-                      const rawCode =
-                        diagnostic?.errorCode ?? selectedFailure?.code ?? null;
-                      const code = rawCode
-                        ? projectTraceText(rawCode, workflowFailurePrivacy, {
-                            mode: "error",
-                          })
-                        : null;
-                      onFailureHandoff({
-                        stage: selectedStage.stage,
-                        code: code?.kind === "text" ? code.text : null,
-                        scope: "stage",
-                        message: message
-                          ? projectTraceText(message, workflowFailurePrivacy, {
+                    </div>
+                  ) : null}
+                  {summary?.status === "error" ? (
+                    <div className="flow-failure" role="alert">
+                      <p>AI summary unavailable. Recorded evidence is still available.</p>
+                      <button
+                        type="button"
+                        className="admin-button admin-button--quiet flow-focus__handoff"
+                        onClick={() =>
+                          void generateSummary(
+                            selectedStage.stage,
+                            summaryEvidenceKey,
+                          )
+                        }
+                      >
+                        Retry summary
+                      </button>
+                    </div>
+                  ) : null}
+                  {(summary?.status === "ready" ||
+                    summary?.status === "error") &&
+                  onFailureHandoff ? (
+                    <button
+                      type="button"
+                      className="admin-button admin-button--quiet flow-focus__handoff"
+                      onClick={() => {
+                        const diagnostic = structuredFailure(shownEvent);
+                        const evidence = [
+                          diagnostic?.diagnosticExcerpt ?? shownEvent?.detail,
+                          selectedFailure?.detail,
+                          selectedFailure?.summary,
+                          summary?.status === "ready"
+                            ? `AI summary (unverified): ${summary.text}`
+                            : null,
+                        ]
+                          .map((detail) => detail?.trim())
+                          .filter(Boolean);
+                        const message = [...new Set(evidence)].join("\n\n");
+                        const rawCode =
+                          diagnostic?.errorCode ?? selectedFailure?.code ?? null;
+                        const code = rawCode
+                          ? projectTraceText(rawCode, workflowFailurePrivacy, {
                               mode: "error",
                             })
-                          : null,
-                      });
-                    }}
-                  >
-                    Send to Agent runs
-                  </button>
+                          : null;
+                        onFailureHandoff({
+                          stage: selectedStage.stage,
+                          code: code?.kind === "text" ? code.text : null,
+                          scope: "stage",
+                          diagnose: true,
+                          summary:
+                            summary?.status === "ready" ? summary.text : null,
+                          message: message
+                            ? projectTraceText(message, workflowFailurePrivacy, {
+                                mode: "error",
+                              })
+                            : null,
+                        });
+                      }}
+                    >
+                      {summary?.status === "ready"
+                        ? "Diagnose in Agent runs"
+                        : "Send recorded evidence"}
+                    </button>
+                  ) : null}
                 </>
               ) : null}
             </article>

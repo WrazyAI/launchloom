@@ -98,7 +98,7 @@ function assetSummary(value) {
 }
 
 /**
- * @param {{ report?: any; creativeSummary?: any; assets?: any; routeReport?: any; preview?: any; attemptId?: string; repository?: string; recordedAt?: number }} [input]
+ * @param {{ report?: any; creativeSummary?: any; assets?: any; routeReport?: any; preview?: any; attemptId?: string; repository?: string; runtimeExcerpt?: string | null; recordedAt?: number }} [input]
  */
 export function buildAgentRunEvidence({
   report = {},
@@ -108,6 +108,7 @@ export function buildAgentRunEvidence({
   preview = null,
   attemptId = preview?.attemptId || "",
   repository = preview?.repository || "",
+  runtimeExcerpt = null,
   recordedAt = Date.now(),
 } = {}) {
   const safeReport =
@@ -146,6 +147,7 @@ export function buildAgentRunEvidence({
     failures,
     routeChecks: routeChecks(routeReport),
     assets: assetSummary(assets),
+    runtimeExcerpt: text(runtimeExcerpt, 2_000),
     preview,
     recordedAt,
   };
