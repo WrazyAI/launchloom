@@ -627,6 +627,20 @@
       "contentType": "image/png"
     },
     {
+      "path": "data/reference-library/dossiers/inspora-anime-js/screenshots/desktop.png",
+      "sha256": "be6a699d8635f4366e89dec381b46fa079f6eceb1339294c16ac537342aa4d4c",
+      "bytes": 947451,
+      "key": "v1/sha256/be6a699d8635f4366e89dec381b46fa079f6eceb1339294c16ac537342aa4d4c.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-anime-js/screenshots/mobile.png",
+      "sha256": "aa6ba4d33a6161fc8547352e907135b5c8205dfe99fb515247a998a666b40820",
+      "bytes": 305267,
+      "key": "v1/sha256/aa6ba4d33a6161fc8547352e907135b5c8205dfe99fb515247a998a666b40820.png",
+      "contentType": "image/png"
+    },
+    {
       "path": "data/reference-library/dossiers/inspora-caractere-bois/screenshots/desktop.png",
       "sha256": "193755a8e736428d6e101fc40f6d3a08c52da4572f5c438e081fcc66a0ed0f18",
       "bytes": 3548938,
@@ -694,6 +708,76 @@
       "sha256": "31f0341483ada1f128f13a7a1f4cd561898ed316911aea360a6ebb46d5d6c9bf",
       "bytes": 593278,
       "key": "v1/sha256/31f0341483ada1f128f13a7a1f4cd561898ed316911aea360a6ebb46d5d6c9bf.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-overmind/screenshots/desktop.png",
+      "sha256": "1ed73cbb1b4f7c81e61e2caba73909712aeeafebe8733b4a5e4a95aa0e31eecf",
+      "bytes": 2298899,
+      "key": "v1/sha256/1ed73cbb1b4f7c81e61e2caba73909712aeeafebe8733b4a5e4a95aa0e31eecf.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-overmind/screenshots/mobile.png",
+      "sha256": "96aed60be81997f7e2b269eb74d7916893709a70ccd8e45b772d57334d988d13",
+      "bytes": 624054,
+      "key": "v1/sha256/96aed60be81997f7e2b269eb74d7916893709a70ccd8e45b772d57334d988d13.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-relace/screenshots/desktop.png",
+      "sha256": "4fd62fde7c7207d654c7c7dd1e4e2dc3c84a4c4d5102271df95d6c8ffb326b1d",
+      "bytes": 4135712,
+      "key": "v1/sha256/4fd62fde7c7207d654c7c7dd1e4e2dc3c84a4c4d5102271df95d6c8ffb326b1d.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-relace/screenshots/mobile.png",
+      "sha256": "fbc246ea7d35be34d9c410dd3dfae315e1e4161323e7e3398186ddf696a8ef55",
+      "bytes": 987025,
+      "key": "v1/sha256/fbc246ea7d35be34d9c410dd3dfae315e1e4161323e7e3398186ddf696a8ef55.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-supaste/screenshots/desktop.png",
+      "sha256": "b3d1b44a1e31e3c8683dbcd3d471911fe72d6dcc23a7afdef078aa1b302ace29",
+      "bytes": 4443697,
+      "key": "v1/sha256/b3d1b44a1e31e3c8683dbcd3d471911fe72d6dcc23a7afdef078aa1b302ace29.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-supaste/screenshots/mobile.png",
+      "sha256": "81591fe9ab14a30ded4ed4c028e72608e3eaf02cb88ad6b5001e7fbd755f78ff",
+      "bytes": 1267520,
+      "key": "v1/sha256/81591fe9ab14a30ded4ed4c028e72608e3eaf02cb88ad6b5001e7fbd755f78ff.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-the-content-architecture/screenshots/desktop.png",
+      "sha256": "7bddb5f816f5ac60c02d3789d948a5038c850265182f87b994467d59d1a393cd",
+      "bytes": 1223222,
+      "key": "v1/sha256/7bddb5f816f5ac60c02d3789d948a5038c850265182f87b994467d59d1a393cd.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-the-content-architecture/screenshots/mobile.png",
+      "sha256": "e44a4b8ed3c4f82c6e365101e4a76a98dc283705f6d1fe7d07fc760112a262b1",
+      "bytes": 607528,
+      "key": "v1/sha256/e44a4b8ed3c4f82c6e365101e4a76a98dc283705f6d1fe7d07fc760112a262b1.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-unkey/screenshots/desktop.png",
+      "sha256": "eca5e1a119be916badfa8979a44d211a0b26a3046859195b8c94b1f18eb791ff",
+      "bytes": 2660224,
+      "key": "v1/sha256/eca5e1a119be916badfa8979a44d211a0b26a3046859195b8c94b1f18eb791ff.png",
+      "contentType": "image/png"
+    },
+    {
+      "path": "data/reference-library/dossiers/inspora-unkey/screenshots/mobile.png",
+      "sha256": "be4e727eb940e053769ffa6556bf6aade809125531432f13ef3b8b596b4b0850",
+      "bytes": 1305531,
+      "key": "v1/sha256/be4e727eb940e053769ffa6556bf6aade809125531432f13ef3b8b596b4b0850.png",
       "contentType": "image/png"
     },
     {
