@@ -5896,7 +5896,7 @@ it("hands off only the selected error and waits for an explicit follow-up send",
     expect(draft).not.toContain("unrelated_error");
     expect(draft).not.toContain("render_error");
     const mode = drawer.getByRole("combobox", { name: "Request type" });
-    expect(await mode.inputValue()).toBe("diagnose");
+    expect(await mode.inputValue()).toBe("question");
     expect(writes).toEqual([]);
 
     const reviewed = `${draft}\nWhat would you check first?`;
@@ -5909,8 +5909,7 @@ it("hands off only the selected error and waits for an explicit follow-up send",
     expect(writes[0].body).toEqual({
       requestId: expect.any(String),
       text: reviewed,
-      mode: "diagnose",
-      stage: "preview_deploy",
+      mode: "question",
     });
     await expect.poll(() => composer.inputValue()).toBe("");
     expect(writes).toHaveLength(1);
@@ -6028,7 +6027,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
     await drawer.getByRole("button", { name: "Conversation", exact: true }).click();
     await composer.fill("My existing edit request.  ");
-    await mode.selectOption("diagnose");
+    await mode.selectOption("improvement");
     await drawer.getByRole("button", { name: "Run activity", exact: true }).click();
     await drawer.getByRole("button", { name: /Upload failed/u }).click();
     await handoff.click();
@@ -6039,7 +6038,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     expect(bounded).toContain("long_recorded_error");
     expect(bounded).toMatch(/excerpt/iu);
     expect(bounded).not.toContain("never copied");
-    expect(await mode.inputValue()).toBe("diagnose");
+    expect(await mode.inputValue()).toBe("improvement");
 
     const full = "d".repeat(2_000);
     await composer.fill(full);
@@ -6067,7 +6066,7 @@ it("bounds error handoff evidence, preserves draft and mode, and isolates attemp
     await drawer.getByRole("button", { name: "Agent runs", exact: true }).click();
     await visible(composer);
     expect(await composer.inputValue()).toBe("");
-    expect(await mode.inputValue()).toBe("diagnose");
+    expect(await mode.inputValue()).toBe("auto");
     autoErrors(errors);
   } finally {
     await page.close();

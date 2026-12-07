@@ -148,6 +148,7 @@ export function AgentFollowUpThread({
   active,
   topBanner,
   selectedError,
+  failureStage = null,
   onErrorConsumed,
 }: {
   api: AdminApi;
@@ -156,6 +157,7 @@ export function AgentFollowUpThread({
   active: boolean;
   topBanner?: ReactNode;
   selectedError: FollowUpError | null;
+  failureStage?: string | null;
   onErrorConsumed: () => void;
 }) {
   const [thread, setThread] = useState<AgentThreadPage | null>(null);
@@ -243,9 +245,9 @@ export function AgentFollowUpThread({
   }, [thread?.latestPreview?.deploymentId]);
 
   useEffect(() => {
-    if (!thread || thread.writable) return;
+    if (!failureStage) return;
     setMode("diagnose");
-  }, [thread]);
+  }, [failureStage]);
 
   useLayoutEffect(() => {
     if (!visible || !selectedError) return;
@@ -258,7 +260,7 @@ export function AgentFollowUpThread({
       return;
     }
     const empty = !draft.trim();
-    const diagnose = selectedError.diagnose === true || !thread?.writable;
+    const diagnose = selectedError.diagnose === true;
     const prefix = `${empty ? (diagnose ? DIAGNOSIS_REQUEST : RECORDED_ERROR_REQUEST) : draft}\n\n`;
     const evidence = formatRecordedError(
       selectedError,
@@ -393,8 +395,11 @@ export function AgentFollowUpThread({
     }
   }
 
-  const diagnosisOnly = Boolean(thread && !thread.writable);
-  const showDiagnosis = diagnosisOnly || Boolean(diagnosisStage);
+  const failedRun = Boolean(failureStage);
+  const diagnosisOnly =
+    Boolean(diagnosisStage) || (failedRun && mode === "diagnose");
+  const showDiagnosis = failedRun || Boolean(diagnosisStage);
+  const hideSuggestions = failedRun || diagnosisOnly;
   return (
     <section
       className="admin-follow-ups"
@@ -422,7 +427,7 @@ export function AgentFollowUpThread({
                   {message.role === "admin" ? "You" : "Agent"}
                 </span>
                 <p>{message.text}</p>
-                {diagnosisOnly
+                {hideSuggestions
                   ? null
                   : message.suggestions.map((suggestion) => (
                   <Card
@@ -518,9 +523,13 @@ export function AgentFollowUpThread({
               ) : null}
               {diagnosisOnly ? null : (
                 <>
-                  <option value="auto">Decide automatically</option>
+                  {failedRun ? null : (
+                    <option value="auto">Decide automatically</option>
+                  )}
                   <option value="question">Ask about this run</option>
-                  <option value="improvement">Request an improvement</option>
+                  {!failedRun && thread?.writable ? (
+                    <option value="improvement">Request an improvement</option>
+                  ) : null}
                 </>
               )}
             </select>

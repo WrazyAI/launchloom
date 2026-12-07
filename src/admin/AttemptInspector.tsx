@@ -516,6 +516,11 @@ export function AttemptInspector({
                   ? workflowError.error
                   : null
               }
+              failureStage={
+                attempt.executionStatus === "failed"
+                  ? attempt.failure.stage
+                  : null
+              }
               onWorkflowErrorConsumed={consumeWorkflowError}
               threaded
               topBanner={statusNotices}

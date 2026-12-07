@@ -57,9 +57,7 @@ export function buildWorkflowFailureEvidence({
       : null;
   const failed = verified
     ? isFailureStatus(verified.status)
-    : latest
-      ? isFailureStatus(latest.status)
-      : Boolean(failure);
+    : Boolean(failure) || isFailureStatus(latest?.status ?? "");
   if (!failed) return null;
 
   const event = verified ?? (latest && isFailureStatus(latest.status) ? latest : undefined);
