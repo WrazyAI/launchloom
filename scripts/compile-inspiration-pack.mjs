@@ -117,6 +117,16 @@ const args = parseArgs(process.argv.slice(2));
 const selectionMode = args.selection || "strict";
 if (!["strict", "allow-shortage", "skip"].includes(selectionMode))
   throw new Error("Invalid dossier selection mode.");
+const referenceDossierIds = String(
+  args["reference-dossier-ids"] ||
+    process.env.LAUNCHLOOM_REFERENCE_DOSSIER_IDS ||
+    "",
+)
+  .split(",")
+  .map((id) => id.trim().toLowerCase())
+  .filter(Boolean);
+if (referenceDossierIds.length && selectionMode === "skip")
+  throw new Error("Reference dossier pins require dossier selection.");
 const repository = path.resolve(import.meta.dirname, "..");
 const configPath = path.resolve(args.config || "src/site.config.json");
 const registryPath = path.resolve(
@@ -195,6 +205,7 @@ const request = {
     "launchloom-intake",
   industry,
   businessFocusTerms,
+  referenceDossierIds,
   styleTerms,
   styleText,
   recentLaunches: recent,
@@ -236,6 +247,9 @@ pack.referenceLibrary = {
   source: "data/reference-library/core-collection.json",
   status,
   ...(eligibleDossierCount === undefined ? {} : { eligibleDossierCount }),
+  ...(referenceDossierIds.length
+    ? { pinnedDossierIds: referenceDossierIds }
+    : {}),
   selectedDossierCount: pack.routes.filter((route) => route.referenceDossier)
     .length,
   recordIds: pack.routes

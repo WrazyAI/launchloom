@@ -85,6 +85,10 @@ on:
         description: Experience pack variant ID (optional; defaults to the pack's primary variant)
         required: false
         type: string
+      reference_dossier_ids:
+        description: Comma-separated production reference dossier IDs to pin (creative renderer only)
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -189,6 +193,7 @@ jobs:
       foundation_policy: ${{ steps.policy.outputs.foundation_policy }}
       pack_id: ${{ steps.policy.outputs.pack_id }}
       pack_variant: ${{ steps.policy.outputs.pack_variant }}
+      reference_dossier_ids: ${{ steps.policy.outputs.reference_dossier_ids }}
     steps:
       - name: Resolve generation renderer
         id: policy
@@ -198,6 +203,7 @@ jobs:
           REQUESTED_POLICY: ${{ github.event.client_payload.foundation_policy || inputs.foundation_policy || 'renderable-only' }}
           REQUESTED_PACK: ${{ github.event.client_payload.pack_id || inputs.pack_id || '' }}
           REQUESTED_VARIANT: ${{ github.event.client_payload.pack_variant || inputs.pack_variant || '' }}
+          REQUESTED_REFERENCE_DOSSIER_IDS: ${{ github.event.client_payload.reference_dossier_ids || inputs.reference_dossier_ids || '' }}
           PROFILE: ${{ needs.profile_policy.outputs.profile }}
         run: |
           RENDERER=creative
@@ -235,11 +241,29 @@ jobs:
               *) echo "Unsupported pack_variant" >&2; exit 1 ;;
             esac
           fi
+          REFERENCE_DOSSIER_IDS=""
+          if [ -n "$REQUESTED_REFERENCE_DOSSIER_IDS" ]; then
+            test "$RENDERER" = "creative" || { echo "reference_dossier_ids only apply to the creative renderer" >&2; exit 1; }
+            IFS=',' read -r -a REQUESTED_PINS <<< "$REQUESTED_REFERENCE_DOSSIER_IDS"
+            test "${#REQUESTED_PINS[@]}" -le 3 || { echo "At most three reference dossier IDs may be pinned" >&2; exit 1; }
+            NORMALIZED_PINS=()
+            for PIN_ID in "${REQUESTED_PINS[@]}"; do
+              PIN_ID="$(printf '%s' "$PIN_ID" | tr -d '[:space:]')"
+              test -n "$PIN_ID" || { echo "reference_dossier_ids contains an empty ID" >&2; exit 1; }
+              printf '%s' "$PIN_ID" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$' || { echo "reference_dossier_ids must be comma-separated lowercase dossier slugs" >&2; exit 1; }
+              test "${#PIN_ID}" -le 80 || { echo "reference_dossier_ids contains an ID longer than 80 characters" >&2; exit 1; }
+              NORMALIZED_PINS+=("$PIN_ID")
+            done
+            UNIQUE_PIN_COUNT="$(printf '%s\n' "${NORMALIZED_PINS[@]}" | sort -u | wc -l | tr -d '[:space:]')"
+            test "$UNIQUE_PIN_COUNT" -eq "${#NORMALIZED_PINS[@]}" || { echo "reference_dossier_ids must be unique" >&2; exit 1; }
+            REFERENCE_DOSSIER_IDS="$(IFS=,; printf '%s' "${NORMALIZED_PINS[*]}")"
+          fi
           printf '%s\n' "renderer=$RENDERER" >> "$GITHUB_OUTPUT"
           printf '%s\n' "foundation_id=$FOUNDATION_ID" >> "$GITHUB_OUTPUT"
           printf '%s\n' "foundation_policy=$REQUESTED_POLICY" >> "$GITHUB_OUTPUT"
           printf '%s\n' "pack_id=$PACK_ID" >> "$GITHUB_OUTPUT"
           printf '%s\n' "pack_variant=$PACK_VARIANT" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "reference_dossier_ids=$REFERENCE_DOSSIER_IDS" >> "$GITHUB_OUTPUT"
 
   focused_test:
     needs: profile_policy
@@ -254,6 +278,7 @@ jobs:
       test_profile: ${{ needs.profile_policy.outputs.profile }}
       fast_lane: ${{ inputs.fast_lane || false }}
       candidate_repository: ${{ inputs.candidate_repository || '' }}
+      reference_dossier_ids: ${{ needs.renderer_policy.outputs.reference_dossier_ids }}
     secrets: inherit
 
   private_preview_access_smoke:
@@ -435,6 +460,7 @@ jobs:
       FOUNDATION_POLICY: ${{ needs.renderer_policy.outputs.foundation_policy }}
       PACK_ID: ${{ needs.renderer_policy.outputs.pack_id }}
       PACK_VARIANT: ${{ needs.renderer_policy.outputs.pack_variant }}
+      REFERENCE_DOSSIER_IDS: ${{ needs.renderer_policy.outputs.reference_dossier_ids }}
     steps:
       - uses: actions/checkout@v5
       # New-mode authorization is deliberately the first run step after checkout
@@ -646,6 +672,10 @@ jobs:
           HISTORY_DIR="$RUNNER_TEMP/launchloom-history-main"
           HISTORY_READY=false
           RESERVED=false
+          PIN_ARGS=()
+          if [ -n "$REFERENCE_DOSSIER_IDS" ]; then
+            PIN_ARGS=(--reference-dossier-ids "$REFERENCE_DOSSIER_IDS")
+          fi
           for HISTORY_ATTEMPT in 1 2 3; do
             git worktree remove --force "$HISTORY_DIR" >/dev/null 2>&1 || true
             if ! git fetch origin main; then
@@ -664,6 +694,7 @@ jobs:
               --config /tmp/site.config.json \
               --intake /tmp/canonical-site-brief.json \
               --history "$HISTORY_FILE" \
+              "${PIN_ARGS[@]}" \
               --out /tmp/inspiration-pack.json
             if jq -e '.referenceLibrary.status == "reference-shortage"' /tmp/inspiration-pack.json >/dev/null; then
               HISTORY_READY=true

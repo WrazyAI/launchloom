@@ -105,4 +105,46 @@ describe("workflow dossier selection", () => {
     expect(result.pack.referenceLibrary.status).toBe("skipped");
     expect(result.pack.routes).toEqual([]);
   });
+
+  it("pins a specific production dossier through the compiler flag", () => {
+    const pinned = "web-architecture-indie-interiors";
+    const result = compile({ businessKind: "home-care" }, "strict", [
+      "--reference-dossier-ids",
+      pinned,
+    ]);
+    expect(result.status).toBe(0);
+    expect(
+      result.pack.routes.map((route: any) => route.referenceDossier.id),
+    ).toContain(pinned);
+    expect(result.pack.request.pinnedReferenceIds).toEqual([pinned]);
+    expect(result.pack.referenceLibrary.pinnedDossierIds).toEqual([pinned]);
+  });
+
+  it("compiles an exact pinned trio", () => {
+    const pinned = [
+      "web-architecture-indie-interiors",
+      "lapa-mesh-architects-editorial",
+      "web-architecture-simpson-studio",
+    ];
+    const result = compile({ businessKind: "home-care" }, "strict", [
+      "--reference-dossier-ids",
+      pinned.join(","),
+    ]);
+    expect(result.status).toBe(0);
+    expect(
+      result.pack.routes
+        .map((route: any) => route.referenceDossier.id)
+        .sort(),
+    ).toEqual([...pinned].sort());
+    expect(result.pack.referenceLibrary.pinnedDossierIds).toEqual(pinned);
+  });
+
+  it("fails a pinned run instead of downgrading it to a reference shortage", () => {
+    const result = compile({ businessKind: "home-care" }, "allow-shortage", [
+      "--reference-dossier-ids",
+      "not-a-real-dossier",
+    ]);
+    expect(result.status).toBe(1);
+    expect(result.error).toContain("Unknown reference dossier ID(s)");
+  });
 });

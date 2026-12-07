@@ -9,13 +9,14 @@ import { buildInspirationPack, ReferenceShortageError } from "./inspiration-regi
  * for this business kind. Only the known eligibility-shortage error is treated
  * as a fallback signal; registry corruption or an unsupported kind still fails.
  *
- * @param {{industry: string, registry: Record<string, any>, repositoryRoot?: string, requiredRoutes?: number}} input
+ * @param {{industry: string, registry: Record<string, any>, repositoryRoot?: string, requiredRoutes?: number, referenceDossierIds?: string[]}} input
  */
 export function probeCreativeReferences({
   industry,
   registry,
   repositoryRoot = process.cwd(),
   requiredRoutes = 3,
+  referenceDossierIds = [],
 } = {}) {
   if (typeof industry !== "string" || !industry.trim())
     throw new Error("A business kind is required.");
@@ -23,7 +24,7 @@ export function probeCreativeReferences({
     throw new Error("A reference registry is required.");
   try {
     const pack = buildInspirationPack(
-      { seed: "preflight", industry: industry.trim() },
+      { seed: "preflight", industry: industry.trim(), referenceDossierIds },
       registry,
       { repositoryRoot },
     );
@@ -53,7 +54,15 @@ function parseArgs(argv) {
     const token = String(argv[index] || "");
     if (!token.startsWith("--")) throw new Error(`Unexpected argument: ${token}`);
     const key = token.slice(2);
-    if (!["industry", "registry", "root", "required-routes"].includes(key))
+    if (
+      ![
+        "industry",
+        "registry",
+        "root",
+        "required-routes",
+        "reference-dossier-ids",
+      ].includes(key)
+    )
       throw new Error(`Unknown option: ${token}`);
     const value = String(argv[index + 1] || "");
     if (!value || value.startsWith("--"))
@@ -77,6 +86,10 @@ function main() {
     registry,
     repositoryRoot: root,
     requiredRoutes: Number.parseInt(args["required-routes"] || "3", 10) || 3,
+    referenceDossierIds: String(args["reference-dossier-ids"] || "")
+      .split(",")
+      .map((id) => id.trim().toLowerCase())
+      .filter(Boolean),
   });
   console.log(JSON.stringify(result, null, 2));
 }
