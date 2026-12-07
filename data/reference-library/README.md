@@ -15,6 +15,13 @@ Preview the production opening compositions in
 It is a thumbnail index only; each dossier's full-page desktop/mobile captures
 and `design-prompt.md` are the authoritative references.
 
+A separate, non-production lead list lives in
+[`inspora-inventory.json`](inspora-inventory.json). It records metadata that
+the public Inspora archive publishes about showcased websites. Those records
+are not dossiers, are not loaded into generation, and require a separate
+rights decision and capture/promotion task before they can be used. See
+[`docs/inspora-reference-sources.md`](../docs/inspora-reference-sources.md).
+
 ## Current inventory
 
 Every dossier has:
