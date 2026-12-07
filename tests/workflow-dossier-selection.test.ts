@@ -156,4 +156,13 @@ describe("workflow dossier selection", () => {
     expect(result.status).toBe(1);
     expect(result.error).toContain("require dossier selection");
   });
+
+  it("rejects a trailing empty pin element", () => {
+    const result = compile({ businessKind: "home-care" }, "strict", [
+      "--reference-dossier-ids",
+      "web-architecture-indie-interiors,",
+    ]);
+    expect(result.status).toBe(1);
+    expect(result.error).toContain("must not be empty");
+  });
 });

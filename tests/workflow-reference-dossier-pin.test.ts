@@ -105,6 +105,19 @@ describe("workflow reference dossier pin", () => {
       /lowercase dossier slugs/u,
     ],
     [
+      "a trailing comma",
+      { REQUESTED_REFERENCE_DOSSIER_IDS: "web-architecture-indie-interiors," },
+      /contains an empty ID/u,
+    ],
+    [
+      "an embedded newline",
+      {
+        REQUESTED_REFERENCE_DOSSIER_IDS:
+          "web-architecture-indie-interiors\nlapa-mesh-architects-editorial",
+      },
+      /must be a single line/u,
+    ],
+    [
       "a non-creative renderer",
       {
         REQUESTED_RENDERER: "pack",
