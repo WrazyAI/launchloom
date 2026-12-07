@@ -1,11 +1,14 @@
 import type { AttemptDetail } from "../../../src/lib/admin-contracts";
 import type {
   AgentFailureContext,
+  AgentGithubLogs,
   AgentRunEvidence,
 } from "../../../src/lib/agent-follow-ups";
 import {
   createPrivacyPolicy,
   projectTraceText,
+  scrubContactText,
+  scrubTraceText,
 } from "../../../src/lib/generation-activity-contract.mjs";
 import { buildWorkflowFailureEvidence } from "./workflow-summary";
 
@@ -36,6 +39,7 @@ export function buildAgentFailureContext({
   stage,
   evidence,
   cachedSummary,
+  githubLogs = null,
   apiKey,
 }: {
   attempt: FailureAttempt;
@@ -43,6 +47,7 @@ export function buildAgentFailureContext({
   stage: string;
   evidence: AgentRunEvidence | null;
   cachedSummary: string | null;
+  githubLogs?: AgentGithubLogs | null;
   apiKey?: string;
 }): AgentFailureContext | null {
   const policy = createPrivacyPolicy({
@@ -51,6 +56,14 @@ export function buildAgentFailureContext({
   const scrub = (value: unknown) => {
     const projected = projectTraceText(value, policy, { mode: "error" });
     return projected.kind === "text" ? projected.text : null;
+  };
+  const scrubLogExcerpt = (value: string | null) => {
+    if (!value) return null;
+    return scrubContactText(
+      scrubTraceText(value, policy, 12_000, { preserveWhitespace: true }),
+    )
+      .trim()
+      .slice(0, 12_000);
   };
   const failure = buildWorkflowFailureEvidence({
     attempt,
@@ -115,6 +128,15 @@ export function buildAgentFailureContext({
       assets: evidence?.assets ?? null,
       excerpt: failure.runtimeExcerpt,
     },
+    githubLogs: githubLogs
+      ? {
+          ...githubLogs,
+          job: githubLogs.job ? scrub(githubLogs.job) : null,
+          step: githubLogs.step ? scrub(githubLogs.step) : null,
+          excerpt: scrubLogExcerpt(githubLogs.excerpt),
+          message: githubLogs.message ? scrub(githubLogs.message) : null,
+        }
+      : null,
     cachedSummary: scrub(cachedSummary),
   };
 }
