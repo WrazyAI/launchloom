@@ -133,3 +133,4 @@
 2026-12-02T18:02:26Z | branch=codex/launchloom-agent-error-handoff-receipt | sha=497affe3 | PR #401 merged after green CI; production error-to-draft verified without sending
 2026-12-04T18:07:05Z | branch=codex/launchloom-record-workflow-handoff-2 | sha=3cec1ecd | Shipped Workflow failure handoff in PR #402 (953586b2); recovered the expired Cloudflare deploy token; verified Pages commit 953586b22, Worker deploy, and the live admin bundle.
 2026-12-04T18:59:38Z | branch=codex/launchloom-record-follow-up-chat | sha=4f2a6b20 | Shipped the conversation-first streamed Agent runs in PR #403 (4f2a6b20); deploy 47402791188 succeeded; live Conversation/activity toggle verified read-only.
+2026-12-07T15:46:54Z | branch=codex/launchloom-inspora-integration | sha=a32e59b5 | Inspora reference library expansion merged to main and deployed on commit 996afd0e; final doc commit a32e59b5, deployment workflow run 47857219990 succeeded and live platform/API responded 200.

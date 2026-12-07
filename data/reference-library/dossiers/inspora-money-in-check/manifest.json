@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "id": "inspora-money-in-check",
+  "productionEligible": false,
+  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "referenceName": "Money in Check editorial chessboard narrative",
+  "familyId": "inspora-editorial-book-stage",
+  "source": {
+    "name": "Money in Check website",
+    "url": "https://moneyincheck.org",
+    "discoverySource": "Inspora websites archive",
+    "discoveryUrl": "https://www.inspora.design/websites?website=money-in-check",
+    "rights": "permission-cleared",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidencePath": "rights/requester-attestation.md",
+    "provenanceEvidencePaths": [
+      "capture-record.json",
+      "rights/gallery-preview-provenance.md"
+    ]
+  },
+  "businessKinds": [
+    "publishing",
+    "authors",
+    "education"
+  ],
+  "tags": {
+    "business": [
+      "publishing",
+      "authors",
+      "education"
+    ],
+    "style": [
+      "editorial-book-stage",
+      "green-serif-display",
+      "paper-grid",
+      "chessboard-metaphor"
+    ],
+    "composition": [
+      "oversized-split-title",
+      "object-over-type",
+      "metadata-rule-row",
+      "book-spread-gallery",
+      "format-table-close"
+    ],
+    "conversion": [
+      "buy-link",
+      "chapter-sample-email",
+      "format-selection"
+    ],
+    "motion": {
+      "primitive": "quiet letter fade and floating object drift",
+      "library": "CSS transforms and low-amplitude scroll reveals",
+      "reducedMotion": "all title lines settle at full contrast and the chess object stays in place"
+    },
+    "imagery": [
+      "chess-object",
+      "illustrated-figures",
+      "book-cover-panel",
+      "book-spread-pages"
+    ]
+  },
+  "evidence": {
+    "desktop": {
+      "path": "screenshots/desktop.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshotHeight": 7191,
+      "width": 1440,
+      "height": 7191,
+      "sha256": "095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8"
+    },
+    "mobile": {
+      "path": "screenshots/mobile.png",
+      "capture": "full-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshotHeight": 6572,
+      "width": 390,
+      "height": 6572,
+      "sha256": "342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79"
+    }
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-02",
+    "captureMethod": "playwright-native-full-page-v1",
+    "discoveryPage": "https://www.inspora.design/websites?website=money-in-check",
+    "desktopCapture": {
+      "url": "https://moneyincheck.org",
+      "finalUrl": "https://moneyincheck.org",
+      "httpStatus": 200,
+      "title": "Money in Check",
+      "capturedAt": "2026-12-02T15:19:00.000Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "image": {
+        "width": 1440,
+        "height": 7191,
+        "format": "png"
+      },
+      "brokenImages": [],
+      "unresolvedImages": 8,
+      "pageErrors": [],
+      "frames": 1
+    },
+    "mobileCapture": {
+      "url": "https://moneyincheck.org",
+      "finalUrl": "https://moneyincheck.org",
+      "httpStatus": 200,
+      "title": "Money in Check",
+      "capturedAt": "2026-12-02T15:19:00.000Z",
+      "captureMethod": "playwright-native-full-page-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "image": {
+        "width": 390,
+        "height": 6572,
+        "format": "png"
+      },
+      "brokenImages": [],
+      "unresolvedImages": 9,
+      "pageErrors": [],
+      "frames": 1
+    },
+    "desktopScreenshotSha256": "095dabbb1c1f74065926c3a06e135bcbbee14ff179aa0709cac2d368b3925df8",
+    "mobileScreenshotSha256": "342d4bc9a629cd37c9357cb3e5aa826da2add0b38ec72fb0137f056b94f62f79",
+    "notes": "Screenshots are direct source-page captures at declared desktop and mobile viewports. Inspora metadata informed taxonomy and visual annotation only. Gallery video and remote media were not retained. Direct source HTML/CSS was extracted on 2026-12-02 under the separate owner approval and is stored under template/source with its own extraction and rights records."
+  },
+  "referenceDna": {
+    "annotatedDescription": "A thin editorial navigation sits above a fine grid on warm paper. The opening gives over most of the viewport to a very large two-line green serif title, with a dark chess object centered over the letterforms and a small illustrated figure at the lower left. A centered author line and a four-part metadata row beneath the title establish scale contrast. A long pale serif passage then tells the story in centered lines. Later chapters alternate a solid green book-cover panel with book-spread photographs carrying dense small serif text and a chart. A compact format-and-price table with one green purchase button leads into a two-column editorial close with a short chapter-sample email form. Mobile keeps the grid and title but stacks the metadata row and paragraphs into a narrow vertical column.",
+    "heroGeometry": {
+      "mode": "full-width oversized two-line serif title on a fine grid, with a centered three-dimensional object",
+      "alignment": "thin top navigation, small category label, giant centered title, one centered author line, four-part metadata row",
+      "viewport": "title, object, author attribution, and first lines of the story are visible in the opening view"
+    },
+    "navigationGeometry": {
+      "mode": "thin editorial navigation with small serif section links and one underlined purchase action",
+      "placement": "single quiet row at the very top of the paper surface",
+      "mobile": "reduce to a compact identity and purchase link while keeping the section list reachable"
+    },
+    "typography": {
+      "display": "high-contrast editorial serif at monumental scale",
+      "body": "small readable serif for story and interface labels",
+      "scale": "very large two-line title, medium centered statements, compact metadata and table text"
+    },
+    "palette": {
+      "surfaces": [
+        "warm off-white paper",
+        "deep green",
+        "pale gray text passages"
+      ],
+      "ink": "near-black for titles and labels, muted gray for long reading passages",
+      "accents": [
+        "deep green display and buttons"
+      ],
+      "contrastIntent": "titles and controls stay on warm paper or solid green with readable foregrounds; pale body copy remains a deliberate secondary layer"
+    },
+    "imageTreatment": {
+      "mode": "one symbolic object over type, then book cover and book-spread documentation",
+      "crop": "centered object in the opening, wide editorial panels and page spreads later",
+      "focalPoint": "the chess object in the hero and the book spread proving the product"
+    },
+    "sectionSequence": [
+      "thin editorial navigation",
+      "oversized chessboard title stage",
+      "metadata rule row",
+      "centered story passage",
+      "green book cover panel",
+      "book spread with chart",
+      "format and price table",
+      "two-column editorial explanation",
+      "chapter sample email close",
+      "compact footer"
+    ],
+    "servicePresentation": {
+      "pattern": "a single product is explained through story passages, page spreads, and a plain format table rather than uniform feature cards",
+      "interaction": "format rows and the buy action lead to verified purchase links; the sample form is a visible secondary path"
+    },
+    "ctaPlacement": {
+      "primary": "buy link in the top navigation and the green purchase button in the format table",
+      "secondary": "chapter sample email form near the close",
+      "early": "underlined buy action in the opening navigation row"
+    },
+    "motion": {
+      "primitive": "quiet letter fade and restrained object drift",
+      "library": "CSS transforms and low-amplitude scroll reveals",
+      "reducedMotion": "show every title line at full contrast and keep the object static"
+    },
+    "mobileRecomposition": {
+      "strategy": "single-column editorial narrative that keeps the monumental title and the grid",
+      "rules": [
+        "keep the purchase link in the first screen",
+        "scale the two-line title to fit without shrinking the object into illegibility",
+        "stack the metadata row into readable pairs",
+        "let book spreads become full-width horizontal lanes rather than tiny thumbnails",
+        "preserve the format table as stacked labeled rows",
+        "avoid horizontal page overflow from oversized type"
+      ]
+    },
+    "prohibitedPatterns": [
+      "copying the book title, author identity, cover art, page spreads, prices, or source copy",
+      "using a chess object to imply financial returns or guarantees",
+      "faded title lines that never settle at a readable contrast",
+      "fake reviews, credentials, or numerical claims",
+      "generic service-card wall replacing the editorial narrative",
+      "hover-only disclosure of formats or purchase details"
+    ],
+    "requiredSignatureElements": [
+      {
+        "id": "oversized-grid-title",
+        "selector": "[data-reference-signature=oversized-grid-title]",
+        "description": "a monumental two-line serif title occupying most of the opening viewport over a fine grid"
+      },
+      {
+        "id": "object-over-type",
+        "selector": "[data-reference-signature=object-over-type]",
+        "description": "one symbolic object centered over the title letterforms"
+      },
+      {
+        "id": "format-table-close",
+        "selector": "[data-reference-signature=format-table-close]",
+        "description": "a plain labeled format and price table with one high-contrast purchase action"
+      }
+    ],
+    "acceptanceChecks": [
+      "the opening shows a title, one symbolic object, a short attribution, and a purchase action",
+      "long passages remain readable at both viewport widths",
+      "the format table uses verified client facts and no invented prices",
+      "mobile keeps the title and object without horizontal overflow"
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "curator": "LaunchLoom reference curation",
+    "reviewedAt": "2026-12-02",
+    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+  }
+}

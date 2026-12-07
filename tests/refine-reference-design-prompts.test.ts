@@ -151,8 +151,8 @@ describe("reference design prompt refinements", () => {
     expect(archive).not.toContain("desktop: split-media");
   });
 
-  it("keeps the 153-dossier inventory and 115 production eligibility decisions", () => {
-    expect(dossierIds).toHaveLength(153);
+  it("keeps the 155-dossier inventory and 115 production eligibility decisions", () => {
+    expect(dossierIds).toHaveLength(155);
     expect(
       dossierIds.filter((id) => manifestFor(id).productionEligible),
     ).toHaveLength(115);
