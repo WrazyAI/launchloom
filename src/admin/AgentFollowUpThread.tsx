@@ -21,12 +21,16 @@ export type FollowUpError = {
   code: string | null;
   scope: TracePayloads["error"]["scope"];
   summary?: string | null;
+  /** A Workflow handoff uses the diagnosis-only path. */
+  diagnose?: boolean;
   message: TraceText | null;
 };
 
 const DRAFT_LIMIT = 2_000;
 const DIAGNOSIS_REQUEST =
   "Diagnose this failed run. State what is confirmed, what evidence is missing, and the exact next checks. Do not propose page edits.";
+const RECORDED_ERROR_REQUEST =
+  "What caused this recorded error, and what is needed to finish the run?";
 
 function formatRecordedError(error: FollowUpError, limit: number) {
   const { stage, code, scope, summary, message } = error;
@@ -238,7 +242,7 @@ export function AgentFollowUpThread({
   }, [thread?.latestPreview?.deploymentId]);
 
   useEffect(() => {
-    if (!thread || thread.latestPreview) return;
+    if (!thread || thread.writable) return;
     setMode("diagnose");
   }, [thread]);
 
@@ -253,13 +257,14 @@ export function AgentFollowUpThread({
       return;
     }
     const empty = !draft.trim();
-    const prefix = `${empty ? DIAGNOSIS_REQUEST : draft}\n\n`;
+    const diagnose = selectedError.diagnose === true || !thread?.writable;
+    const prefix = `${empty ? (diagnose ? DIAGNOSIS_REQUEST : RECORDED_ERROR_REQUEST) : draft}\n\n`;
     const evidence = formatRecordedError(
       selectedError,
       DRAFT_LIMIT - prefix.length,
     );
-    setDiagnosisStage(selectedError.stage);
-    setMode("diagnose");
+    setDiagnosisStage(diagnose ? selectedError.stage : null);
+    if (empty) setMode(diagnose ? "diagnose" : "question");
     if (evidence) {
       setDraft(prefix + evidence.text);
       setNotice(
@@ -387,7 +392,7 @@ export function AgentFollowUpThread({
     }
   }
 
-  const diagnosisOnly = Boolean(thread && !thread.latestPreview);
+  const diagnosisOnly = Boolean(thread && !thread.writable);
   const showDiagnosis = diagnosisOnly || Boolean(diagnosisStage);
   return (
     <section
