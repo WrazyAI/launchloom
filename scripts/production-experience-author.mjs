@@ -583,7 +583,7 @@ export function buildCreativeContentManifest(site, route) {
   return { ...manifest, digest: digest(manifest) };
 }
 
-function assertInspirationPack(pack) {
+export function assertInspirationPack(pack) {
   if (!pack || !Array.isArray(pack.routes) || pack.routes.length !== 3)
     throw new Error(
       "Creative authorship requires exactly three inspiration routes.",
@@ -595,6 +595,8 @@ function assertInspirationPack(pack) {
           `Inspiration route ${route.id || "unknown"} is missing ${key}.`,
         );
   }
+  // Only a server-generated pack with explicit operator pins may relax layout
+  // vocabulary. Source identity and fingerprint uniqueness still apply.
   const contracts = assertIndependentRoutes(pack.routes, 3, {
     allowSharedLayoutVocabulary:
       Array.isArray(pack.request?.pinnedReferenceIds) &&
