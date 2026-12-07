@@ -313,6 +313,23 @@ function explicitlyRequested(record, request) {
   );
 }
 
+function normalizedPinnedReferenceIds(request) {
+  const raw = Array.isArray(request?.referenceDossierIds)
+    ? request.referenceDossierIds
+    : String(request?.referenceDossierIds || "").split(",");
+  const ids = raw
+    .map((value) => cleanText(value, 80).toLowerCase())
+    .filter(Boolean);
+  if (ids.length > 3)
+    throw new Error("At most three reference dossier IDs may be pinned.");
+  if (new Set(ids).size !== ids.length)
+    throw new Error("Pinned reference dossier IDs must be unique.");
+  for (const id of ids)
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id))
+      throw new Error(`Invalid pinned reference dossier ID '${id}'.`);
+  return ids;
+}
+
 function scoreRecord(record, request) {
   const industry = cleanText(request.industry, 80).toLowerCase();
   const terms = [
@@ -638,21 +655,37 @@ function plumbingLikeRequest(request) {
  * subject is a technician or a service van. For plumbing requests, prefer the
  * people-free utility references when at least three remain.
  */
-export function preferPeopleFreeReferences(ranked, request) {
+export function preferPeopleFreeReferences(ranked, request, pinnedIds = []) {
   if (!plumbingLikeRequest(request)) return ranked;
+  const pinnedIdSet = new Set(
+    (Array.isArray(pinnedIds) ? pinnedIds : []).map((id) =>
+      String(id).toLowerCase(),
+    ),
+  );
   const peopleFree = ranked.filter(
-    (candidate) => !referenceLeadsWithPeople(candidate.record),
+    (candidate) =>
+      pinnedIdSet.has(candidate.record.id.toLowerCase()) ||
+      !referenceLeadsWithPeople(candidate.record),
   );
   return peopleFree.length >= 3 ? peopleFree : ranked;
 }
 
-function rankedRecords(registry, request) {
+function rankedRecords(registry, request, pinnedIds = []) {
+  const pinnedIdSet = new Set(
+    (Array.isArray(pinnedIds) ? pinnedIds : []).map((id) =>
+      String(id).toLowerCase(),
+    ),
+  );
   return registry.records
-    .map((record) => ({
-      record,
-      score: scoreRecord(record, request),
-      explicit: explicitlyRequested(record, request),
-    }))
+    .map((record) => {
+      const pinned = pinnedIdSet.has(record.id.toLowerCase());
+      return {
+        record,
+        score: scoreRecord(record, request),
+        explicit: pinned || explicitlyRequested(record, request),
+        pinned,
+      };
+    })
     .sort(
       (left, right) =>
         right.score - left.score ||
@@ -660,8 +693,9 @@ function rankedRecords(registry, request) {
     );
 }
 
-function independentAnchors(ranked, request, history) {
+function independentAnchors(ranked, request, history, pinnedIds = []) {
   const candidates = [];
+  const pinnedCount = pinnedIds.length;
   const topologyFrequency = new Map();
   for (const candidate of ranked) {
     const topology = compositionTopologyFor(candidate.record).hero;
@@ -677,6 +711,10 @@ function independentAnchors(ranked, request, history) {
     for (let second = first + 1; second < ranked.length; second += 1) {
       for (let third = second + 1; third < ranked.length; third += 1) {
         const trio = [ranked[first], ranked[second], ranked[third]];
+        const trioPinnedCount = trio.filter(
+          (candidate) => candidate.pinned,
+        ).length;
+        if (pinnedCount && trioPinnedCount !== pinnedCount) continue;
         const anchors = trio.map((candidate) => candidate.record);
         const heroTopologies = anchors.map(
           (anchor) => compositionTopologyFor(anchor).hero,
@@ -687,10 +725,11 @@ function independentAnchors(ranked, request, history) {
           ),
         );
         if (
-          (requireHeroVariety && selectedClassifiedTopologies.size < 2) ||
-          !structurallyIndependent(anchors[0], []) ||
-          !structurallyIndependent(anchors[1], [anchors[0]]) ||
-          !structurallyIndependent(anchors[2], anchors.slice(0, 2))
+          !pinnedCount &&
+          ((requireHeroVariety && selectedClassifiedTopologies.size < 2) ||
+            !structurallyIndependent(anchors[0], []) ||
+            !structurallyIndependent(anchors[1], [anchors[0]]) ||
+            !structurallyIndependent(anchors[2], anchors.slice(0, 2)))
         )
           continue;
         const distances = [
@@ -704,6 +743,7 @@ function independentAnchors(ranked, request, history) {
         );
         candidates.push({
           anchors,
+          pinnedCount: trioPinnedCount,
           routeFamilyIds,
           distinctFamilyCount: new Set(routeFamilyIds.filter(Boolean)).size,
           heroArchetypes,
@@ -724,6 +764,10 @@ function independentAnchors(ranked, request, history) {
       }
     }
   }
+  if (pinnedCount && !candidates.length)
+    throw new Error(
+      "Pinned reference dossiers could not form a three-route pack.",
+    );
   const latestTrio = history.recentTrios.at(-1) || new Set();
   for (const candidate of candidates) {
     const ids = candidate.anchors.map((anchor) => anchor.id.toLowerCase());
@@ -771,9 +815,9 @@ function independentAnchors(ranked, request, history) {
   // A repeated exact trio is never retained merely because a style-fit or
   // family filter later makes it convenient. Explicit intent still ranks
   // within the non-repeating, business-matched, structurally valid choices.
-  const nonRepeatedCandidates = candidates.filter(
-    (candidate) => !candidate.repeatedRecentTrio,
-  );
+  const nonRepeatedCandidates = pinnedCount
+    ? candidates
+    : candidates.filter((candidate) => !candidate.repeatedRecentTrio);
   const repeatSafeCandidates = nonRepeatedCandidates.length
     ? nonRepeatedCandidates
     : candidates;
@@ -1076,6 +1120,19 @@ export function buildInspirationPack(
   );
   if (!seed || !industry)
     throw new Error("Inspiration selection requires a seed and industry.");
+  const pinnedIds = normalizedPinnedReferenceIds(request);
+  const pinnedIdSet = new Set(pinnedIds);
+  const pinnedRecordsById = new Map(
+    pinnedIds.map((id) => [
+      id,
+      registry.records.find((record) => record.id.toLowerCase() === id),
+    ]),
+  );
+  const unknownPinnedIds = pinnedIds.filter((id) => !pinnedRecordsById.get(id));
+  if (unknownPinnedIds.length)
+    throw new Error(
+      `Unknown reference dossier ID(s): ${unknownPinnedIds.join(", ")}.`,
+    );
   const { matchedCoreIds: canonicalReferenceIds, allCoreIds } =
     referenceIdsForBusinessKind(repositoryRoot, industry);
   const canonicalPoolSize = registry.records.filter((record) =>
@@ -1085,6 +1142,7 @@ export function buildInspirationPack(
     ...registry,
     records: registry.records.filter(
       (record) =>
+        pinnedIdSet.has(record.id.toLowerCase()) ||
         canonicalReferenceIds.has(record.id) ||
         (requireDossiers &&
           !allCoreIds.has(record.id) &&
@@ -1163,15 +1221,34 @@ export function buildInspirationPack(
           ),
         };
       });
+    const pinnedEligibleRecords = pinnedIds.map((id) =>
+      eligibleRecords.find((record) => record.id.toLowerCase() === id),
+    );
+    const ineligiblePinnedIds = pinnedIds.filter(
+      (_id, index) => !pinnedEligibleRecords[index],
+    );
+    if (ineligiblePinnedIds.length)
+      throw new Error(
+        `Pinned reference dossier(s) are not production eligible or have no validated dossier: ${ineligiblePinnedIds.join(", ")}.`,
+      );
     const businessMatchedRecords = eligibleRecords.filter((record) =>
       businessKindMatches(record, industry),
     );
-    if (businessMatchedRecords.length < 6)
+    if (!pinnedIds.length && businessMatchedRecords.length < 6)
       throw new ReferenceShortageError(
         industry,
         businessMatchedRecords.length,
         eligibleRecords.length,
       );
+    if (pinnedIds.length) {
+      const pinnedOutsideBusinessCount = pinnedEligibleRecords.filter(
+        (record) => !businessMatchedRecords.includes(record),
+      ).length;
+      if (businessMatchedRecords.length + pinnedOutsideBusinessCount < 3)
+        throw new Error(
+          `Pinned reference selection needs three distinct eligible dossiers; found ${businessMatchedRecords.length + pinnedOutsideBusinessCount}.`,
+        );
+    }
     // Apply the people-free preference before the narrow business-focus
     // filter. The focus tags can omit a valid utility reference, and filtering
     // first would leave a plumbing run with only technician-led references.
@@ -1187,6 +1264,17 @@ export function buildInspirationPack(
         : plumbingRecords.length >= 3
           ? plumbingRecords
           : businessMatchedRecords;
+    const includePinnedRecords = (records) => {
+      const includedIds = new Set(
+        records.map((record) => record.id.toLowerCase()),
+      );
+      return [
+        ...records,
+        ...pinnedEligibleRecords
+          .filter(Boolean)
+          .filter((record) => !includedIds.has(record.id.toLowerCase())),
+      ];
+    };
     if (businessFocusTerms.length) {
       const focusedRecords = basePool.filter((record) =>
         (record.referenceTags?.business || []).some((tag) =>
@@ -1195,11 +1283,15 @@ export function buildInspirationPack(
       );
       registry = {
         ...registry,
-        records:
+        records: includePinnedRecords(
           focusedRecords.length >= 3 ? focusedRecords : basePool,
+        ),
       };
     } else {
-      registry = { ...registry, records: basePool };
+      registry = {
+        ...registry,
+        records: includePinnedRecords(basePool),
+      };
     }
   } else {
     registry = {
@@ -1291,13 +1383,15 @@ export function buildInspirationPack(
   history.recentRouteSignatures = recentRouteSignatures;
   history.recentHeroArchetypes = recentHeroArchetypes;
   const ranked = preferPeopleFreeReferences(
-    rankedRecords(registry, { ...request, seed, industry }),
+    rankedRecords(registry, { ...request, seed, industry }, pinnedIds),
     { ...request, seed, industry },
+    pinnedIds,
   );
   const selection = independentAnchors(
     ranked,
     { ...request, seed, industry },
     history,
+    pinnedIds,
   );
   if (!selection.chosen)
     throw new Error(
@@ -1408,6 +1502,7 @@ export function buildInspirationPack(
     businessFocusTerms,
     styleTerms: cleanList(request.styleTerms, 48),
     styleText: cleanText(request.styleText, 1200),
+    pinnedReferenceIds: [...pinnedIds],
     explicitReferenceIds: registry.records
       .filter((record) => explicitlyRequested(record, request))
       .map((record) => record.id)
@@ -1423,6 +1518,8 @@ export function buildInspirationPack(
     selectedHeroArchetypes,
     heroInventory,
     selectionHistory: {
+      pinnedCount: pinnedIds.length,
+      pinnedTrio: pinnedIds.length === 3,
       heroVarietyEnforced: selection.heroVarietyEnforced,
       fitPoolCount: selection.fitPoolCount,
       fitReferenceCoverage: selection.fitReferenceCoverage,
@@ -1455,13 +1552,15 @@ export function buildInspirationPack(
       selectedRecentSignatureOverlap: selection.chosen.recentSignatureOverlap,
       availableHeroArchetypeCount: distinctHeroArchetypeCount,
       heroArchetypeShortageToSix: heroInventory.shortageToSix,
-      rationale: history.recentTrios.length
-        ? `${selection.chosen.repeatedRecentTrio ? "Repeated" : "Avoided"} a recent trio; latest trio overlap ${selection.chosen.latestTrioOverlap} of 3; selected exposure ${selection.chosen.exposure} across ${selection.validTrioCount} structurally independent trios. Explicit reference intent ranks first, followed by history, prompt fit, and seeded rotation.`
-        : recentReferenceIds.size
-          ? `${recentReferenceIds.size} recent reference IDs influenced exposure ranking across ${selection.validTrioCount} structurally independent trios; ${recentRouteSignatures.size} matched route signatures and ${recentFamilyIds.size} matched families were also considered. Explicit reference intent ranks first, followed by prompt fit and seeded rotation.`
-          : recentRouteSignatures.size || recentFamilyIds.size
-            ? `${recentRouteSignatures.size} matched route signatures and ${recentFamilyIds.size} matched families influenced history ranking across ${selection.validTrioCount} structurally independent trios. Explicit reference intent ranks first, followed by prompt fit and seeded rotation.`
-            : `No recent matching trio or pattern; selected across ${selection.validTrioCount} structurally independent trios using prompt fit and seeded rotation.`,
+      rationale: pinnedIds.length
+        ? `Pinned reference dossier(s) ${pinnedIds.join(", ")} were forced into the pack; remaining routes used prompt fit, history, and seeded rotation.`
+        : history.recentTrios.length
+          ? `${selection.chosen.repeatedRecentTrio ? "Repeated" : "Avoided"} a recent trio; latest trio overlap ${selection.chosen.latestTrioOverlap} of 3; selected exposure ${selection.chosen.exposure} across ${selection.validTrioCount} structurally independent trios. Explicit reference intent ranks first, followed by history, prompt fit, and seeded rotation.`
+          : recentReferenceIds.size
+            ? `${recentReferenceIds.size} recent reference IDs influenced exposure ranking across ${selection.validTrioCount} structurally independent trios; ${recentRouteSignatures.size} matched route signatures and ${recentFamilyIds.size} matched families were also considered. Explicit reference intent ranks first, followed by prompt fit and seeded rotation.`
+            : recentRouteSignatures.size || recentFamilyIds.size
+              ? `${recentRouteSignatures.size} matched route signatures and ${recentFamilyIds.size} matched families influenced history ranking across ${selection.validTrioCount} structurally independent trios. Explicit reference intent ranks first, followed by prompt fit and seeded rotation.`
+              : `No recent matching trio or pattern; selected across ${selection.validTrioCount} structurally independent trios using prompt fit and seeded rotation.`,
     },
     freshnessFallback: anchors.every((anchor) =>
       recentReferenceIds.has(anchor.id.toLowerCase()),

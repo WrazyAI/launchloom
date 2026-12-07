@@ -101,6 +101,21 @@ describe("people-free plumbing references", () => {
       }),
     ).toHaveLength(4);
   });
+
+  it("keeps pinned people-led references in the pool", () => {
+    const filtered = preferPeopleFreeReferences(
+      ranked,
+      {
+        industry: "home-services",
+        seed: "Alder & Iron Plumbing Co.",
+        businessFocusTerms: ["plumbing"],
+      },
+      ["web-homeservices-roto-rooter"],
+    );
+    expect(filtered.map((candidate: any) => candidate.record.id)).toContain(
+      "web-homeservices-roto-rooter",
+    );
+  });
 });
 
 describe("inspiration registry", () => {
