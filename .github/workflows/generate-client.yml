@@ -204,6 +204,7 @@ jobs:
           REQUESTED_PACK: ${{ github.event.client_payload.pack_id || inputs.pack_id || '' }}
           REQUESTED_VARIANT: ${{ github.event.client_payload.pack_variant || inputs.pack_variant || '' }}
           REQUESTED_REFERENCE_DOSSIER_IDS: ${{ github.event.client_payload.reference_dossier_ids || inputs.reference_dossier_ids || '' }}
+          REQUESTED_FAST_LANE: ${{ github.event.client_payload.fast_lane || inputs.fast_lane || false }}
           REUSE_AUTHORED_CANDIDATES: ${{ github.event_name == 'workflow_dispatch' && inputs.reuse_authored_candidates || false }}
           PROFILE: ${{ needs.profile_policy.outputs.profile }}
         run: |
@@ -252,6 +253,7 @@ jobs:
             test "$REUSE_AUTHORED_CANDIDATES" != "true" || { echo "reference_dossier_ids cannot be combined with reuse_authored_candidates" >&2; exit 1; }
             REFERENCE_DOSSIER_IDS="$(node -e '
             const raw = process.argv[1] ?? "";
+            const fastLane = process.argv[2] === "true";
             if (/[\r\n]/u.test(raw)) {
               console.error("reference_dossier_ids must be a single line");
               process.exit(1);
@@ -281,8 +283,14 @@ jobs:
               console.error("reference_dossier_ids must be unique");
               process.exit(1);
             }
+            if (fastLane && ids.length > 1) {
+              console.error(
+                "fast_lane supports at most one pinned reference dossier",
+              );
+              process.exit(1);
+            }
             process.stdout.write(ids.join(","));
-            ' "$REQUESTED_REFERENCE_DOSSIER_IDS")" || exit 1
+            ' -- "$REQUESTED_REFERENCE_DOSSIER_IDS" "$REQUESTED_FAST_LANE")" || exit 1
           fi
           printf '%s\n' "renderer=$RENDERER" >> "$GITHUB_OUTPUT"
           printf '%s\n' "foundation_id=$FOUNDATION_ID" >> "$GITHUB_OUTPUT"

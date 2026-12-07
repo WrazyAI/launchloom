@@ -30,6 +30,7 @@ function runRendererPolicy(overrides: Record<string, string>) {
         REQUESTED_PACK: "",
         REQUESTED_VARIANT: "",
         REQUESTED_REFERENCE_DOSSIER_IDS: "",
+        REQUESTED_FAST_LANE: "false",
         REUSE_AUTHORED_CANDIDATES: "false",
         PROFILE: "full",
         ...overrides,
@@ -82,6 +83,18 @@ describe("workflow reference dossier pin", () => {
     );
   });
 
+  it("allows one pin with the fast lane", () => {
+    const result = runRendererPolicy({
+      REQUESTED_FAST_LANE: "true",
+      REQUESTED_REFERENCE_DOSSIER_IDS: "web-architecture-indie-interiors",
+    });
+
+    expect(result.status).toBe(0);
+    expect(result.outputs).toContain(
+      "reference_dossier_ids=web-architecture-indie-interiors\n",
+    );
+  });
+
   it.each([
     [
       "more than three IDs",
@@ -116,6 +129,23 @@ describe("workflow reference dossier pin", () => {
           "web-architecture-indie-interiors\nlapa-mesh-architects-editorial",
       },
       /must be a single line/u,
+    ],
+    [
+      "an option-like ID",
+      {
+        REQUESTED_REFERENCE_DOSSIER_IDS:
+          '--eval=process.stdout.write("marker")',
+      },
+      /lowercase dossier slugs/u,
+    ],
+    [
+      "fast lane with multiple pins",
+      {
+        REQUESTED_FAST_LANE: "true",
+        REQUESTED_REFERENCE_DOSSIER_IDS:
+          "web-architecture-indie-interiors,lapa-mesh-architects-editorial",
+      },
+      /fast_lane supports at most one pinned reference dossier/u,
     ],
     [
       "a non-creative renderer",
