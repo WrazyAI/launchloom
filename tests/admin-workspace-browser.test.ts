@@ -5623,6 +5623,8 @@ it.each([390, 1440])(
       expect(draft).toContain("Diagnose this failed run.");
       expect(draft).not.toContain("private.example.test");
       expect(await drawer.getByRole("combobox", { name: "Request type" }).inputValue()).toBe("diagnose");
+      expect(await drawer.getByRole("option", { name: "Suggest a fix" }).count()).toBe(1);
+      expect(await drawer.getByRole("option", { name: "Ask about this run" }).count()).toBe(1);
       expect(await drawer.getByRole("option", { name: "Request an improvement" }).count()).toBe(0);
       expect(writes).toEqual([]);
 
@@ -5637,6 +5639,20 @@ it.each([390, 1440])(
         },
       }]);
       await expect.poll(() => composer.inputValue()).toBe("");
+
+      await drawer
+        .getByRole("combobox", { name: "Request type" })
+        .selectOption("improvement");
+      await composer.fill("Recommend a fix for this failure.");
+      await drawer.getByRole("button", { name: "Send", exact: true }).click();
+      await expect.poll(() => writes.length).toBe(2);
+      expect(writes[1]).toMatchObject({
+        body: {
+          text: "Recommend a fix for this failure.",
+          mode: "improvement",
+          baseDeploymentId: "",
+        },
+      });
       autoErrors(errors);
     } finally {
       await page.close();
@@ -6138,6 +6154,8 @@ it("renders a validated suggestion and starts one revision", async () => {
     evidence: [{ label: "Mobile check", source: "route-report" }],
     guardrails: ["Preserve verified facts."],
     brief: "brief",
+    baseDeploymentId: "4c1e9a2b",
+    baseSha: "a".repeat(40),
     status: "suggested",
     requestId: null,
   };
