@@ -77,8 +77,16 @@ for (const entry of archive.entries || []) {
 for (const id of promoted) {
   if (!registry.records?.some((record) => record.id === id))
     problems.push(`${id} is attested but missing from the inspiration registry.`);
-  if (!archive.entries?.some((entry) => entry.id === id))
-    problems.push(`${id} is attested but missing from the archive index.`);
+  const production = JSON.parse(
+    fs.readFileSync(
+      path.join(root, "data/reference-library/dossiers", id, "manifest.json"),
+      "utf8",
+    ),
+  ).productionEligible;
+  if (production && archive.entries?.some((entry) => entry.id === id))
+    problems.push(`${id} is production-eligible but still listed in the archive index.`);
+  if (!production && !archive.entries?.some((entry) => entry.id === id))
+    problems.push(`${id} is archive-only but missing from the archive index.`);
 }
 
 if (problems.length) {

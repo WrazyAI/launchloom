@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "inspora-money-in-check",
-  "productionEligible": false,
-  "archiveOnlyReason": "Curated cross-industry design mechanics from the Inspora websites archive. Not a business-verified production reference in a Local SEO Core niche.",
+  "productionEligible": true,
   "referenceName": "Money in Check editorial chessboard narrative",
   "familyId": "inspora-editorial-book-stage",
   "source": {
@@ -11,7 +10,7 @@
     "discoverySource": "Inspora websites archive",
     "discoveryUrl": "https://www.inspora.design/websites?website=money-in-check",
     "rights": "permission-cleared",
-    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-02 that exact browser-captured desktop and mobile screenshots, derived mechanics prompts, and the direct source HTML/CSS of this site may be retained internally as visual and mechanics reference. This requester-attested clearance covers internal design-mechanics study and renderer development; no source-owner grant was attached or independently verified. Source branding, copy, imagery, fonts and code must not transfer into client sites.",
+    "rightsEvidence": "The LaunchLoom owner authorized on 2026-12-07 that this Inspora-derived dossier may be promoted from archive-only to production-eligible reference use. The retained screenshots, mechanics prompt, and extracted source remain internal reference material; source branding, copy, imagery, fonts, and code must still not transfer into client sites. This is a requester attestation, not an independently verified owner grant.",
     "rightsEvidencePath": "rights/requester-attestation.md",
     "provenanceEvidencePaths": [
       "capture-record.json",
@@ -47,11 +46,10 @@
       "chapter-sample-email",
       "format-selection"
     ],
-    "motion": {
-      "primitive": "quiet letter fade and floating object drift",
-      "library": "CSS transforms and low-amplitude scroll reveals",
-      "reducedMotion": "all title lines settle at full contrast and the chess object stays in place"
-    },
+    "motion": [
+      "quiet letter fade and restrained object drift",
+      "show every title line at full contrast and keep the object static"
+    ],
     "imagery": [
       "chess-object",
       "illustrated-figures",
@@ -401,12 +399,22 @@
       "long passages remain readable at both viewport widths",
       "the format table uses verified client facts and no invented prices",
       "mobile keeps the title and object without horizontal overflow"
-    ]
+    ],
+    "compositionTopology": {
+      "hero": "type-led-statement",
+      "mobileHero": "editorial-stack",
+      "mediaRelation": "object-over-type",
+      "mobileMediaRelation": "stacked-copy-and-object",
+      "basis": "curated-screenshots",
+      "confidence": "medium",
+      "secondaryPatterns": [],
+      "mobileTreatmentChanged": true
+    }
   },
   "review": {
     "status": "reviewed",
     "curator": "LaunchLoom reference curation",
     "reviewedAt": "2026-12-02",
-    "scope": "Visual mechanics archive. productionEligible=false and excluded from every current production niche."
+    "scope": "Production-eligible visual mechanics reference for business-matched non-core kinds; client facts and assets remain sealed and verified."
   }
 }

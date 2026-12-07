@@ -9,24 +9,25 @@ and the category, theme, colour and technology filters shown on the page.
 
 ## What this is
 
-This is a discovery inventory, not a set of dossiers. A production dossier in
+This file began as a discovery inventory. A production dossier in
 `data/reference-library/dossiers/` requires full-page desktop and mobile
 captures, a structured Reference DNA contract, a design prompt, rights
-evidence, extracted foundation material, and registry/index entries. None of
-those artifacts were created for these sites.
+evidence, extracted source material, and registry/index entries. Those
+artifacts now exist for eleven promoted sites; the remaining records are still
+only metadata published by Inspora and act as leads, not approved model input.
 
-The records deliberately contain only metadata that Inspora publishes about
-each site. They are a lead list for deciding which sites are worth studying,
-not evidence of visual quality and not approved model input.
-
-Eight records are now promoted into archive-only dossiers. `money-in-check`
+Eight records are now promoted into production-eligible dossiers. `money-in-check`
 and `greptile` were promoted on 2026-12-02; `anime-js`, `supaste`,
 `the-content-architecture`, `overmind`, `relace` and `unkey` were promoted on
 2026-12-07 after the owner approved the same requester-attested treatment and
 source extraction for the batch. Each retains screenshots, Reference DNA, a
 design prompt, a requester attestation, provenance, and extracted source
-HTML/CSS under `template/source`. None is production-eligible, and neither
-source nor captures may be transferred into client sites.
+HTML/CSS under `template/source`. On 2026-12-07 the owner authorized promoting
+these eight from archive-only to production-eligible reference use. They carry
+curated desktop and mobile composition topology and can be selected for
+business-matched non-core requests such as software and technology. Source
+branding, copy, imagery, fonts, and code still must not transfer into client
+sites.
 
 The 2026-12-07 captures for `money-in-check` and `greptile` were refreshed and
 their manifest digests updated. All 16 new or refreshed PNGs were published to
@@ -35,19 +36,17 @@ reference asset manifest now has 323 verified entries.
 
 ## Rights and use limits
 
-These are third-party showcase sites. No source code, copy, logos,
-photography, fonts, trade dress, or client claims were extracted or retained.
-No site owner grant is attached. The library already contains three archive
-dossiers built from this archive (`inspora-huge`, `inspora-caractere-bois` and
-`inspora-floema`); each carries a separate requester attestation in which the
-LaunchLoom owner authorized retaining captures of that specific site on
-2026-12-01. That attestation does not extend to the other sites in this
-inventory. The inventory therefore:
-
-- is not `productionEligible` and is not added to the inspiration registry;
-- is not loaded into the reference pack, prompts, or rendered candidates;
-- must not be used as client assets or as proof of business facts;
-- may only support a later, separately authorized mechanics study.
+These are third-party showcase sites. Source HTML/CSS was extracted for the
+promoted dossiers under owner authorization, but no source copy, logos,
+photography, fonts, trade dress, or client claims were transferred into client
+work, and no client claims were invented. No site owner grant is attached. The library still contains three archive-only
+dossiers from this archive (`inspora-huge`, `inspora-caractere-bois` and
+`inspora-floema`) with their original 2026-12-01 attestations. The eight
+promoted dossiers carry updated attestations that explicitly authorize
+production-eligible reference use. The remaining inventory records stay
+discovery-only: they are not `productionEligible`, are not loaded into packs,
+must not be used as client assets or proof of business facts, and need a
+separate authorization before promotion.
 
 The repository's website-source-extraction rule requires a requester-stated
 owner permission before capturing or extracting a site. Being listed on
