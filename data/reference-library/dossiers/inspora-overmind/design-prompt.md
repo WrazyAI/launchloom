@@ -28,18 +28,34 @@ This refinement translates the existing dossier and manifest into an implementat
 
 ### Reference reading and priority
 
-- Assigned reference: **Overmind retro terminal stage**; family: `inspora-retro-terminal-stage`; subject fit: ai-platform, software, technology. Archive-only: this refinement does not authorize production selection.
+- Assigned reference: **Overmind retro terminal stage**; family: `inspora-retro-terminal-stage`; subject fit: ai-platform, software, technology. Production eligibility is unchanged.
 - Open the paired full-page captures: desktop: `screenshots/desktop.png`, captured viewport 1440 x 900; mobile: `screenshots/mobile.png`, captured viewport 390 x 844. Read the opening at its captured viewport and then inspect the whole page. A full-page image's total height is not CSS vh.
 - Use this dossier alone for its route, not an average of the other candidates. Verified client facts, sealed content, accessibility, client font/palette choices and host runtime rules constrain the adaptation. Preserve the assigned composition, section order and signatures; if evidence and prose disagree, identify the conflict rather than silently rewriting the curated contract.
 - Separate observed design from proposed client treatment. Do not claim an exact font, hex value, spacing measurement, interaction or animation was observed unless retained evidence supports it. Static captures do not prove scroll, hover or click behavior.
 
 ### Opening layout contract
 
-**desktop:** no normalized opening topology is recorded. Read the paired capture and the original hierarchy/mobile notes before drawing this viewport's wireframe. Do not infer a split hero from the absence of a label.
+**desktop: image-led-stage / device-below-copy**
 
-**mobile:** no normalized opening topology is recorded. Read the paired capture and the original hierarchy/mobile notes before drawing this viewport's wireframe. Do not infer a split hero from the absence of a label.
+```text
+[ navigation ]
+[ dominant media stage ]
+[ supporting promise + action ]
+```
 
-These are relationship diagrams, not pixel specifications. Resolve alignment, proportions, whitespace and focal crop from the paired captures and original Visual hierarchy. Desktop header plus complete hero must fit 1536 x 864 at normal zoom, even if the source was captured at a taller viewport. Mobile may be content-height driven.
+Let the media lead the opening. Keep supporting copy subordinate and maintain the source's visual pause before the next chapter; do not substitute equal-weight text/image columns.
+
+**mobile: editorial-stack / stacked-device-below-copy**
+
+```text
+[ navigation ]
+[ copy + action ]
+[ distinct media chapter ]
+```
+
+Keep the vertical copy/media relationship and chapter boundaries. Do not collapse the stacked narrative into a conventional split hero.
+
+These are relationship diagrams, not pixel specifications. Resolve alignment, proportions, whitespace and focal crop from the paired captures and original Visual hierarchy. Desktop header plus complete hero must fit 1536 x 864 at normal zoom, even if the source was captured at a taller viewport. Mobile may be content-height driven. The existing topology is medium-confidence: inspect the documented hybrid composition before applying the label rigidly.
 
 ### Page rhythm and content mapping
 
