@@ -71,6 +71,7 @@ jobs:
       LAUNCHLOOM_ADMIN_ORIGIN: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyos.com' }}
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       GENERATION_TRACKING_SECRET: ${{ secrets.GENERATION_TRACKING_SECRET }}
+      REVISION_COORDINATOR_SECRET: ${{ secrets.REVISION_COORDINATOR_SECRET }}
       # uploadLiveCandidatePreview needs the API URL and the focused attempt
       # identity. The run id and attempt come from GitHub; these values bind
       # the live thumbnail to this exact focused run.

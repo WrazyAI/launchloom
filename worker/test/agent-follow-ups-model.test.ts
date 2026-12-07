@@ -29,6 +29,7 @@ const evidence = {
   failures: [],
   routeChecks: [],
   assets: null,
+  runtimeExcerpt: null,
   preview,
   recordedAt: 1_700_000_000_000,
 };

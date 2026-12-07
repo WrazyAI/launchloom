@@ -261,6 +261,14 @@ export class GenerationLedger extends DurableObject<GenerationLedgerEnvironment>
           bytes BLOB NOT NULL,
           updated_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS workflow_failure_summaries (
+          attempt_id TEXT NOT NULL,
+          stage TEXT NOT NULL,
+          evidence_hash TEXT NOT NULL,
+          summary TEXT NOT NULL,
+          created_at INTEGER NOT NULL,
+          PRIMARY KEY (attempt_id, stage)
+        );
       `);
     });
   }
@@ -488,6 +496,45 @@ export class GenerationLedger extends DurableObject<GenerationLedgerEnvironment>
 
   async getAttemptEvents(id: string, cursor?: string, limit?: number) {
     return this.attempts.getAttemptEvents(id, cursor, limit);
+  }
+
+  async readWorkflowFailureSummary(attemptId: string, stage: string) {
+    const row = this.ctx.storage.sql
+      .exec<{ evidence_hash: string; summary: string; created_at: number }>(
+        "SELECT evidence_hash, summary, created_at FROM workflow_failure_summaries WHERE attempt_id=? AND stage=? LIMIT 1",
+        attemptId,
+        stage,
+      )
+      .toArray()[0];
+    return row
+      ? {
+          evidenceHash: row.evidence_hash,
+          summary: row.summary,
+          createdAt: row.created_at,
+        }
+      : null;
+  }
+
+  async recordWorkflowFailureSummary(input: {
+    attemptId: string;
+    stage: string;
+    evidenceHash: string;
+    summary: string;
+  }) {
+    this.ctx.storage.sql.exec(
+      `INSERT INTO workflow_failure_summaries
+       (attempt_id, stage, evidence_hash, summary, created_at)
+       VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(attempt_id, stage) DO UPDATE SET
+         evidence_hash=excluded.evidence_hash,
+         summary=excluded.summary,
+         created_at=excluded.created_at`,
+      input.attemptId,
+      input.stage,
+      input.evidenceHash,
+      input.summary.slice(0, 2_400),
+      Date.now(),
+    );
   }
 
   /** Run binding only; diagnostic ingest never reads attempt payloads. */
