@@ -101,7 +101,11 @@ export function buildWorkflowFailureEvidence({
     code: scrub(code),
     excerpts: [...new Set(excerpts)].slice(0, 6),
     gates: (evidence?.gates ?? [])
-      .filter((gate) => gate.status === "failed" || gate.summary)
+      .filter(
+        (gate) =>
+          gate.name === stage ||
+          (stage === "technical" && gate.status === "failed"),
+      )
       .slice(0, 8)
       .map((gate) => ({
         name: gate.name,

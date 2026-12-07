@@ -77,6 +77,8 @@ import { network } from "./network";
 describe("Workflow AI summary", () => {
   const summaryPath = path.replace("agent-follow-ups", "workflow-failures/preview_deploy/summary");
   const attempt = {
+    attemptId: "attempt-a",
+    repository: "WrazyAI/site-a",
     executionStatus: "failed",
     failure: {
       stage: "preview_deploy",
@@ -162,6 +164,90 @@ describe("Workflow AI summary", () => {
     expect(prompt).toContain("LL_PREVIEW_UPLOAD_FAILED");
     expect(prompt).not.toContain("private.example.test");
     expect(prompt).not.toContain("Unrelated build evidence");
+  });
+
+  it("keeps another stage's gates out of the selected stage summary", async () => {
+    let prompt = "";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+      prompt = body.input[1].content[0].text;
+      return HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "The upload failed." }] }],
+      });
+    }));
+    const response = await request("admin", summaryPath, {
+      ...attempt,
+      repository: "WrazyAI/site-a",
+      issueNumber: 9,
+    }, {
+      evidence: {
+        attemptId: "attempt-a",
+        repository: "WrazyAI/site-a",
+        siteId: "site-a",
+        issueNumber: 9,
+        profile: "full-preview",
+        renderer: "creative",
+        verdict: "failed",
+        selectedCandidateId: null,
+        candidates: [],
+        gates: [
+          { name: "preview_deploy", status: "failed", summary: "Upload returned 503." },
+          { name: "technical", status: "failed", summary: "Contrast 2.8:1." },
+        ],
+        failures: [{ stage: "preview_deploy", code: null, summary: "Upload returned 503." }],
+        routeChecks: [],
+        assets: null,
+        runtimeExcerpt: "Upload returned 503.",
+        preview: null,
+        recordedAt: 1,
+      },
+    });
+    expect(response?.status).toBe(200);
+    expect(prompt).toContain("Upload returned 503.");
+    expect(prompt).not.toContain("Contrast 2.8:1.");
+  });
+
+  it("keeps gate evidence scoped to the selected stage", async () => {
+    let prompt = "";
+    network.use(http.post("https://opencode.ai/inference/go/v1/responses", async ({ request }) => {
+      const body = await request.json() as { input: Array<{ content: Array<{ text: string }> }> };
+      prompt = body.input[1].content[0].text;
+      return HttpResponse.json({
+        status: "completed",
+        output: [{ content: [{ type: "output_text", text: "The upload failed." }] }],
+      });
+    }));
+    const response = await request("admin", summaryPath, {
+      ...attempt,
+      repository: "WrazyAI/site-a",
+      issueNumber: 9,
+    }, {
+      evidence: {
+        attemptId: "attempt-a",
+        repository: "WrazyAI/site-a",
+        siteId: "site-a",
+        issueNumber: 9,
+        profile: "full-preview",
+        renderer: "creative",
+        verdict: "failed",
+        selectedCandidateId: null,
+        candidates: [],
+        gates: [
+          { name: "preview_deploy", status: "failed", summary: "Upload failed." },
+          { name: "technical", status: "failed", summary: "Unrelated technical gate." },
+        ],
+        failures: [],
+        routeChecks: [],
+        assets: null,
+        runtimeExcerpt: null,
+        preview: null,
+        recordedAt: 1,
+      },
+    });
+    expect(response?.status).toBe(200);
+    expect(prompt).toContain("Upload failed.");
+    expect(prompt).not.toContain("Unrelated technical gate.");
   });
 
   it("reuses a cached summary for the same evidence", async () => {
@@ -437,7 +523,10 @@ describe("failed-run diagnosis", () => {
       path,
     );
     expect(response?.status).toBe(200);
-    expect(appended[0]).toMatchObject({ suggestions: [] });
+    expect(appended[0]).toMatchObject({
+      intent: "diagnose",
+      suggestions: [],
+    });
   });
 });
 
