@@ -62,6 +62,16 @@ export type AgentRunEvidence = {
   recordedAt: number;
 };
 
+export type AgentGithubLogs = {
+  status: "fetched" | "unavailable" | "skipped";
+  source: string | null;
+  job: string | null;
+  step: string | null;
+  /** Bounded, scrubbed excerpt from the failed GitHub Actions job log. */
+  excerpt: string | null;
+  message: string | null;
+};
+
 export type AgentFailureContext = {
   attemptId: string;
   repository: string | null;
@@ -87,6 +97,8 @@ export type AgentFailureContext = {
     assets: AgentAssetSummary | null;
     excerpt: string | null;
   };
+  /** Read-only GitHub Actions evidence fetched for this stage. */
+  githubLogs: AgentGithubLogs | null;
   /** Cached AI interpretation. Never authoritative evidence. */
   cachedSummary: string | null;
 };

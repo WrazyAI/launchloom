@@ -40,6 +40,35 @@ function event(
 }
 
 describe("GenerationLedger", () => {
+  it("round-trips a failed-stage log excerpt", async () => {
+    const ledger = env.GENERATION_LEDGER.getByName(
+      `ledger-log-${crypto.randomUUID()}`,
+    );
+    await ledger.recordWorkflowFailureLog({
+      attemptId: "attempt-log",
+      stage: "creative",
+      runAttempt: 1,
+      status: "fetched",
+      source: "https://github.com/WrazyAI/launchloom/actions/runs/123/attempts/1",
+      job: "focused_test / focused",
+      step: "Run focused profile",
+      excerpt: "GitHub Actions log excerpt: creative failed.",
+      message: "Fetched focused_test / focused.",
+    });
+    await expect(
+      ledger.readWorkflowFailureLog("attempt-log", "creative"),
+    ).resolves.toMatchObject({
+      status: "fetched",
+      source: "https://github.com/WrazyAI/launchloom/actions/runs/123/attempts/1",
+      job: "focused_test / focused",
+      step: "Run focused profile",
+      excerpt: "GitHub Actions log excerpt: creative failed.",
+      message: "Fetched focused_test / focused.",
+      runAttempt: 1,
+      fetchedAt: expect.any(Number),
+    });
+  }, 15_000);
+
   it("upserts a generation and merges later workflow fields", async () => {
     const ledger = env.GENERATION_LEDGER.getByName(
       `ledger-upsert-${crypto.randomUUID()}`,
