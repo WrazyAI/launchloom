@@ -5462,6 +5462,60 @@ it.each([1512, 390])(
 );
 
 it.each([390, 1440])(
+  "explains a failed Workflow stage and retains its Agent runs handoff at %ipx",
+  async (width) => {
+    activityEnabled = true;
+    agentFollowUpsEnabled = true;
+    const attemptId = "attempt-0000";
+    workflowOverride = progressiveWorkflow("preview_deploy", "failed", attemptId);
+    workflowOverride.failure.detail = "Upload returned 503.";
+    const { page, errors } = await openPage({
+      viewport: { width, height: 850 },
+      path: `/admin/onboarding-invites?view=generations&attempt=${attemptId}`,
+    });
+    const summary = "The upload service returned 503. The cause was not recorded.";
+    let requested = 0;
+    try {
+      await page.route(`**/attempts/${attemptId}/workflow-failures/preview_deploy/summary`, (route) => {
+        requested += 1;
+        return requested === 1
+          ? route.fulfill({ status: 503, json: { error: { message: "AI summary unavailable." } } })
+          : route.fulfill({ json: { summary } });
+      });
+      const drawer = page.locator("#attempt-inspector");
+      await drawer.getByRole("button", { name: "Workflow", exact: true }).click();
+      const explain = drawer.getByRole("button", { name: "Generate AI summary" });
+      const handoff = drawer.getByRole("button", { name: "Send to Agent runs" });
+      await visible(explain);
+      expect(requested).toBe(0);
+      await explain.click();
+      await visible(drawer.getByText("AI summary unavailable. Try again."));
+      await visible(drawer.getByText("Upload returned 503.", { exact: true }));
+      await visible(handoff);
+      await explain.click();
+      await visible(drawer.getByText(summary, { exact: true }));
+      await drawer.locator('button[data-stage="creative_render"]').click();
+      expect(await drawer.getByText(summary, { exact: true }).count()).toBe(0);
+      expect(await explain.count()).toBe(0);
+      await drawer.locator('button[data-stage="preview_deploy"]').click();
+      await visible(drawer.getByText(summary, { exact: true }));
+      const card = drawer.locator(".flow-focus");
+      expect(await card.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      await handoff.click();
+      const composer = drawer.getByRole("textbox", { name: "Follow-up message" });
+      await visible(composer);
+      const draft = await composer.inputValue();
+      expect(draft).toContain("Upload returned 503.");
+      expect(draft).toContain(`AI summary (unverified): ${summary}`);
+      expect(requested).toBe(2);
+      autoErrors(errors, { allowResource503: true });
+    } finally {
+      await page.close();
+    }
+  },
+);
+
+it.each([390, 1440])(
   "sends Workflow failure evidence to an editable draft at %ipx",
   async (width) => {
     activityEnabled = true;

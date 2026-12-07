@@ -406,6 +406,11 @@ export type AdminApi = {
     attemptId: string,
     options?: AdminRequestOptions & { cursor?: string | null },
   ): Promise<AgentThreadPage>;
+  generateWorkflowFailureSummary(
+    attemptId: string,
+    stage: string,
+    options?: AdminRequestOptions,
+  ): Promise<{ summary: string }>;
   submitAgentFollowUp(
     attemptId: string,
     input: AgentFollowUpSubmission,
@@ -1261,6 +1266,12 @@ export function createAdminApi(
         { signal: options?.signal },
       );
       return payload.thread;
+    },
+    generateWorkflowFailureSummary(attemptId, stage, options) {
+      return fetcher<{ summary: string }>(
+        `${WORKSPACE_PREFIX}/attempts/${encodeURIComponent(attemptId)}/workflow-failures/${encodeURIComponent(stage)}/summary`,
+        { method: "POST", signal: options?.signal },
+      );
     },
     submitAgentFollowUp(attemptId, input, options) {
       const onText = options?.onText;

@@ -484,7 +484,7 @@ async function authenticatedWorkspace(
       403,
     );
   if (
-    /^\/attempts\/[^/]+\/agent-follow-ups$/u.test(suffix)
+    /^\/attempts\/[^/]+\/(?:agent-follow-ups|workflow-failures\/[^/]+\/summary)$/u.test(suffix)
   )
     return workspaceError(
       "forbidden",
