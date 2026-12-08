@@ -80,6 +80,18 @@
   border-bottom: 1px solid rgb(255 255 255 / 16%);
 }
 
+.xp-folio
+  :is(.xp-folio__header, .xp-folio__hero, .xp-folio__service-index, .xp-folio__faqs)
+  :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--folio-paper);
+  outline-offset: 3px;
+}
+
+.xp-folio .xp-folio__header :is(a, button):focus-visible {
+  box-shadow: 0 0 0 10px var(--folio-black);
+  outline-offset: 2px;
+}
+
 .xp-folio__mark {
   display: flex;
   align-items: center;
@@ -1058,6 +1070,15 @@
   color: #d4d0c7;
 }
 
+.inner-experience-cinematic-narrative .inner-hero :is(a, button):focus-visible {
+  outline: 2px solid #efece4;
+  outline-offset: 3px;
+}
+
+.inner-experience-cinematic-narrative .inner-band .process-grid span {
+  color: #14201d;
+}
+
 .inner-experience-cinematic-narrative .inner-hero h1,
 .inner-experience-cinematic-narrative .section-heading h2 {
   font-family: var(--font-heading, Georgia, serif);
@@ -1066,7 +1087,13 @@
 }
 
 .inner-experience-cinematic-narrative .inner-hero-grid {
-  grid-template-columns: minmax(18rem, 0.75fr) minmax(26rem, 1.25fr);
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+
+.inner-experience-cinematic-narrative .inner-hero-grid > div,
+.inner-experience-cinematic-narrative .inner-hero-grid img {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* The bold-utility inner routes keep the pack's fixed light polarity so a dark
@@ -1256,11 +1283,6 @@
   }
   .inner-experience-cinematic-narrative .inner-hero-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .inner-experience-cinematic-narrative .inner-hero-grid > div,
-  .inner-experience-cinematic-narrative .inner-hero-grid img {
-    min-width: 0;
-    max-width: 100%;
   }
   .xp-folio__hero {
     padding-top: 4rem;
