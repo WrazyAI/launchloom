@@ -197,8 +197,9 @@ describe("workflow reference dossier pin", () => {
   ])("authors enough full-profile candidates for pins %j", (pins, expected) => {
     const policy = runRendererPolicy({ REQUESTED_REFERENCE_DOSSIER_IDS: pins });
     expect(policy.status).toBe(0);
-    const validatedPins = policy.outputs.match(/^reference_dossier_ids=(.*)$/mu)?.[1];
-    expect(validatedPins).toBeDefined();
+    const candidateCount =
+      policy.outputs.match(/^authoring_candidate_count=(.*)$/mu)?.[1];
+    expect(candidateCount).toBe(expected);
 
     const step = parseWorkflow().jobs.generate.steps.find(
       ({ id }: { id?: string }) => id === "authoring",
@@ -211,7 +212,7 @@ describe("workflow reference dossier pin", () => {
         env: {
           ...process.env,
           REUSE_AUTHORED_CANDIDATES: "false",
-          REFERENCE_DOSSIER_IDS: validatedPins!,
+          AUTHORING_CANDIDATE_COUNT: candidateCount!,
         },
       },
     );
