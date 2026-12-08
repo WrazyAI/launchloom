@@ -235,7 +235,13 @@ falling back to another renderer. Pinned routes still need distinct dossier
 identities and structural fingerprints, but they may share navigation or other
 layout vocabulary when the operator explicitly selects them.
 The full profile authors one candidate per pin when pins are supplied, and
-one candidate by default. The fast lane accepts at most one pin.
+one candidate by default. If a pinned candidate fails to author, the run stops
+before rendering. The fast lane accepts at most one pin.
+
+For unpinned single-candidate requests, the compiler rotates the first slot
+using actual reservations and verified authored routes. Full shortlists stay
+in launch history, and a multi-candidate attempt is not counted as a
+single-route reservation.
 
 Authoring failures stop before rendering and deployment with the provider
 error attached to the run. The workflow never turns an empty candidate set into

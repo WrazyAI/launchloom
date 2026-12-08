@@ -139,6 +139,11 @@ const referenceDossierIds =
         .map((id) => id.trim().toLowerCase());
 if (referenceDossierIds.length && selectionMode === "skip")
   throw new Error("Reference dossier pins require dossier selection.");
+if (
+  authoringCandidateCount !== undefined &&
+  authoringCandidateCount < referenceDossierIds.filter(Boolean).length
+)
+  throw new Error("Fewer authoring candidates than pinned dossiers.");
 const repository = path.resolve(import.meta.dirname, "..");
 const configPath = path.resolve(args.config || "src/site.config.json");
 const registryPath = path.resolve(

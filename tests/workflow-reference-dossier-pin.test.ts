@@ -219,6 +219,33 @@ describe("workflow reference dossier pin", () => {
     expect(result.status, result.stderr).toBe(0);
     const args = result.stdout.trim().split("\n");
     expect(args[args.indexOf("--candidate-count") + 1]).toBe(expected);
+
+    const reserve = parseWorkflow().jobs.generate.steps.find(
+      ({ id }: { id?: string }) => id === "inspiration",
+    );
+    // Capture the real Reserve step's compiler arguments without creating a
+    // worktree, writing reservation history, or calling any provider.
+    const reserved = spawnSync(
+      "bash",
+      [
+        "-eo",
+        "pipefail",
+        "-c",
+        `git() { :; }\nnode() { printf '%s\\n' "$@"; exit 73; }\n${reserve.run}`,
+      ],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          GENERATION_RENDERER: "creative",
+          REFERENCE_DOSSIER_IDS: pins,
+          AUTHORING_CANDIDATE_COUNT: candidateCount!,
+        },
+      },
+    );
+    expect(reserved.status, reserved.stderr).toBe(73);
+    const compilerArgs = reserved.stdout.trim().split("\n");
+    expect(compilerArgs[compilerArgs.indexOf("--candidate-count") + 1]).toBe(expected);
   });
 
   it("passes the pins through the focused generation profile", () => {

@@ -196,8 +196,16 @@ export function launchRecordFrom({
       authoredRoute = pinnedId
         ? routes.find((route) => route.referenceDossier?.id === pinnedId)
         : routes[0];
-  } else if (experience.renderer === "creative-candidate" && experience.routeId) {
-    authoredRoute = routes.find((route) => route.id === experience.routeId);
+  } else if (
+    experience.renderer === "creative-candidate" &&
+    experience.routeId &&
+    experience.contractHash
+  ) {
+    authoredRoute = routes.find(
+      (route) =>
+        route.id === experience.routeId &&
+        route.fingerprint === experience.contractHash,
+    );
   }
   const authoredId = authoredRoute?.referenceDossier?.id;
   const baseId = `${launchedAt.slice(0, 10)}-${slug(config?.business?.name)}`;
