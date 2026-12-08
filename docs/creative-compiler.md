@@ -234,6 +234,8 @@ rotation rules. Unknown, duplicate or ineligible IDs fail the run instead of
 falling back to another renderer. Pinned routes still need distinct dossier
 identities and structural fingerprints, but they may share navigation or other
 layout vocabulary when the operator explicitly selects them.
+The full profile authors one candidate per pin when pins are supplied, and
+one candidate by default. The fast lane accepts at most one pin.
 
 Authoring failures stop before rendering and deployment with the provider
 error attached to the run. The workflow never turns an empty candidate set into
