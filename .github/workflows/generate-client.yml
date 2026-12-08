@@ -194,6 +194,7 @@ jobs:
       pack_id: ${{ steps.policy.outputs.pack_id }}
       pack_variant: ${{ steps.policy.outputs.pack_variant }}
       reference_dossier_ids: ${{ steps.policy.outputs.reference_dossier_ids }}
+      authoring_candidate_count: ${{ steps.policy.outputs.authoring_candidate_count }}
     steps:
       - name: Resolve generation renderer
         id: policy
@@ -244,6 +245,7 @@ jobs:
             esac
           fi
           REFERENCE_DOSSIER_IDS=""
+          AUTHORING_CANDIDATE_COUNT=1
           if [ -n "$REQUESTED_REFERENCE_DOSSIER_IDS" ]; then
             test "$RENDERER" = "creative" || { echo "reference_dossier_ids only apply to the creative renderer" >&2; exit 1; }
             case "$PROFILE" in
@@ -291,6 +293,10 @@ jobs:
             }
             process.stdout.write(ids.join(","));
             ' -- "$REQUESTED_REFERENCE_DOSSIER_IDS" "$REQUESTED_FAST_LANE")" || exit 1
+            if [ -n "$REFERENCE_DOSSIER_IDS" ]; then
+              IFS=',' read -r -a PINNED_DOSSIERS <<< "$REFERENCE_DOSSIER_IDS"
+              AUTHORING_CANDIDATE_COUNT="${#PINNED_DOSSIERS[@]}"
+            fi
           fi
           printf '%s\n' "renderer=$RENDERER" >> "$GITHUB_OUTPUT"
           printf '%s\n' "foundation_id=$FOUNDATION_ID" >> "$GITHUB_OUTPUT"
@@ -298,6 +304,7 @@ jobs:
           printf '%s\n' "pack_id=$PACK_ID" >> "$GITHUB_OUTPUT"
           printf '%s\n' "pack_variant=$PACK_VARIANT" >> "$GITHUB_OUTPUT"
           printf '%s\n' "reference_dossier_ids=$REFERENCE_DOSSIER_IDS" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "authoring_candidate_count=$AUTHORING_CANDIDATE_COUNT" >> "$GITHUB_OUTPUT"
 
   focused_test:
     needs: [profile_policy, renderer_policy]
@@ -495,6 +502,7 @@ jobs:
       PACK_ID: ${{ needs.renderer_policy.outputs.pack_id }}
       PACK_VARIANT: ${{ needs.renderer_policy.outputs.pack_variant }}
       REFERENCE_DOSSIER_IDS: ${{ needs.renderer_policy.outputs.reference_dossier_ids }}
+      AUTHORING_CANDIDATE_COUNT: ${{ needs.renderer_policy.outputs.authoring_candidate_count }}
     steps:
       - uses: actions/checkout@v5
       # New-mode authorization is deliberately the first run step after checkout
@@ -707,11 +715,8 @@ jobs:
           HISTORY_READY=false
           RESERVED=false
           PIN_ARGS=()
-          SELECTION_CANDIDATE_COUNT=1
           if [ -n "$REFERENCE_DOSSIER_IDS" ]; then
             PIN_ARGS=(--reference-dossier-ids "$REFERENCE_DOSSIER_IDS")
-            IFS=',' read -r -a PINNED_DOSSIERS <<< "$REFERENCE_DOSSIER_IDS"
-            SELECTION_CANDIDATE_COUNT="${#PINNED_DOSSIERS[@]}"
           fi
           for HISTORY_ATTEMPT in 1 2 3; do
             git worktree remove --force "$HISTORY_DIR" >/dev/null 2>&1 || true
@@ -731,7 +736,7 @@ jobs:
               --config /tmp/site.config.json \
               --intake /tmp/canonical-site-brief.json \
               --history "$HISTORY_FILE" \
-              --candidate-count "$SELECTION_CANDIDATE_COUNT" \
+              --candidate-count "$AUTHORING_CANDIDATE_COUNT" \
               "${PIN_ARGS[@]}" \
               --out /tmp/inspiration-pack.json
             if jq -e '.referenceLibrary.status == "reference-shortage"' /tmp/inspiration-pack.json >/dev/null; then
@@ -1143,17 +1148,12 @@ jobs:
               --session /tmp/reasoning-preflight.json \
               --model "$CREATIVE_EXPERIENCE_MODEL"
           else
-            AUTHORING_CANDIDATES=1
-            if [ -n "$REFERENCE_DOSSIER_IDS" ]; then
-              IFS=',' read -r -a PINNED_DOSSIERS <<< "$REFERENCE_DOSSIER_IDS"
-              AUTHORING_CANDIDATES="${#PINNED_DOSSIERS[@]}"
-            fi
             npm run author:experiences -- \
               --config /tmp/site.config.json \
               --inspiration /tmp/inspiration-pack.json \
               --out /tmp/generated-experiences \
               "${SESSION_ARGS[@]}" \
-              --candidate-count "$AUTHORING_CANDIDATES" \
+              --candidate-count "$AUTHORING_CANDIDATE_COUNT" \
               --failure-mode throw
           fi
       - name: Record authoring stage
