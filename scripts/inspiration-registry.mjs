@@ -1103,7 +1103,17 @@ function selectionHistory(request, eligibleIds, eligibleSignatures, industry) {
             heroArchetypes: [],
           },
     );
-    for (const id of ids) {
+    const authoredIds = cleanList(
+      launch.stage === "attempt"
+        ? launch.reservedReferenceIds
+        : launch.authoredReferenceIds,
+      3,
+    ).filter((id) => eligibleIds.has(id));
+    const exposureIds =
+      request.authoringCandidateCount === 1 && authoredIds.length
+        ? authoredIds
+        : ids;
+    for (const id of exposureIds) {
       recentReferenceIds.add(id);
       exposure.set(id, (exposure.get(id) || 0) + 1);
     }
@@ -1114,6 +1124,32 @@ function selectionHistory(request, eligibleIds, eligibleSignatures, industry) {
   if (!recentTrios.length && recentReferenceIds.size === 3)
     recentTrios.push(new Set(recentReferenceIds));
   return { recentReferenceIds, recentTrios, exposure, relevantLaunches };
+}
+
+function balanceFirstAuthoringSlot(anchors, request, launches) {
+  const referenceCounts = new Map();
+  const heroCounts = new Map();
+  for (const launch of launches) {
+    const reserved = launch.stage === "attempt";
+    const ids = reserved ? launch.reservedReferenceIds : launch.authoredReferenceIds;
+    const heroes = reserved ? launch.reservedHeroArchetypes : launch.authoredHeroArchetypes;
+    for (const id of cleanList(ids, 3))
+      referenceCounts.set(id, (referenceCounts.get(id) || 0) + 1);
+    if (launch.businessKind)
+      for (const hero of cleanList(heroes, 3))
+        heroCounts.set(hero, (heroCounts.get(hero) || 0) + 1);
+  }
+  const [first] = [...anchors].sort(
+    (left, right) =>
+      Number(explicitlyRequested(right, request)) -
+        Number(explicitlyRequested(left, request)) ||
+      (referenceCounts.get(left.id) || 0) - (referenceCounts.get(right.id) || 0) ||
+      (heroCounts.get(normalizedHeroArchetype(left)) || 0) -
+        (heroCounts.get(normalizedHeroArchetype(right)) || 0) ||
+      stableFraction(`${request.seed}|authored|${left.id}`) -
+        stableFraction(`${request.seed}|authored|${right.id}`),
+  );
+  return [first, ...anchors.filter((anchor) => anchor !== first)];
 }
 
 export class ReferenceShortageError extends Error {
@@ -1419,7 +1455,14 @@ export function buildInspirationPack(
     throw new Error(
       `The inspiration registry cannot supply three structurally independent creative routes for '${industry}'.`,
     );
-  const anchors = selection.chosen.anchors;
+  const anchors =
+    request.authoringCandidateCount === 1 && !pinnedIds.length
+      ? balanceFirstAuthoringSlot(
+          selection.chosen.anchors,
+          { ...request, seed },
+          history.relevantLaunches,
+        )
+      : selection.chosen.anchors;
   if (pinnedIds.length) {
     const selectedIds = new Set(anchors.map((anchor) => anchor.id.toLowerCase()));
     const missingPinnedIds = pinnedIds.filter((id) => !selectedIds.has(id));
@@ -1545,6 +1588,7 @@ export function buildInspirationPack(
     recentFamilyIds: [...recentFamilyIds].sort(),
     recentRouteSignatures: [...recentRouteSignatures].sort(),
     recentReferenceSets: history.recentTrios.map((trio) => [...trio].sort()),
+    ...(request.authoringCandidateCount === 1 ? { authoringCandidateCount: 1 } : {}),
     selectedReferenceIds: anchors.map((anchor) => anchor.id),
     selectedHeroTopologies: anchors.map(
       (anchor) => compositionTopologyFor(anchor).hero,

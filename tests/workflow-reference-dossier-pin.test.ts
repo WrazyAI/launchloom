@@ -189,6 +189,65 @@ describe("workflow reference dossier pin", () => {
     expect(reserve.run).toContain('"${PIN_ARGS[@]}"');
   });
 
+  it.each([
+    ["", "1"],
+    ["web-architecture-indie-interiors", "1"],
+    ["web-architecture-indie-interiors,lapa-mesh-architects-editorial", "2"],
+    ["web-architecture-indie-interiors,lapa-mesh-architects-editorial,web-architecture-simpson-studio", "3"],
+  ])("authors enough full-profile candidates for pins %j", (pins, expected) => {
+    const policy = runRendererPolicy({ REQUESTED_REFERENCE_DOSSIER_IDS: pins });
+    expect(policy.status).toBe(0);
+    const candidateCount =
+      policy.outputs.match(/^authoring_candidate_count=(.*)$/mu)?.[1];
+    expect(candidateCount).toBe(expected);
+
+    const step = parseWorkflow().jobs.generate.steps.find(
+      ({ id }: { id?: string }) => id === "authoring",
+    );
+    const result = spawnSync(
+      "bash",
+      ["-eo", "pipefail", "-c", `npm() { printf '%s\\n' "$@"; }\n${step.run}`],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          REUSE_AUTHORED_CANDIDATES: "false",
+          AUTHORING_CANDIDATE_COUNT: candidateCount!,
+        },
+      },
+    );
+    expect(result.status, result.stderr).toBe(0);
+    const args = result.stdout.trim().split("\n");
+    expect(args[args.indexOf("--candidate-count") + 1]).toBe(expected);
+
+    const reserve = parseWorkflow().jobs.generate.steps.find(
+      ({ id }: { id?: string }) => id === "inspiration",
+    );
+    // Capture the real Reserve step's compiler arguments without creating a
+    // worktree, writing reservation history, or calling any provider.
+    const reserved = spawnSync(
+      "bash",
+      [
+        "-eo",
+        "pipefail",
+        "-c",
+        `git() { :; }\nnode() { printf '%s\\n' "$@"; exit 73; }\n${reserve.run}`,
+      ],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          GENERATION_RENDERER: "creative",
+          REFERENCE_DOSSIER_IDS: pins,
+          AUTHORING_CANDIDATE_COUNT: candidateCount!,
+        },
+      },
+    );
+    expect(reserved.status, reserved.stderr).toBe(73);
+    const compilerArgs = reserved.stdout.trim().split("\n");
+    expect(compilerArgs[compilerArgs.indexOf("--candidate-count") + 1]).toBe(expected);
+  });
+
   it("passes the pins through the focused generation profile", () => {
     const focused = yaml.parse(
       fs.readFileSync(".github/workflows/test-generation.yml", "utf8"),

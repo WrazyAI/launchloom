@@ -919,7 +919,7 @@ export default function Experience`,
     expect([...routeIds]).toEqual(["route-01"]);
   });
 
-  it("keeps a pinned dossier when authoring a subset of candidates", async () => {
+  function pinnedDossierRoutes() {
     const dossierForRoute = (index: number) => ({
       id: `pinned-dossier-${index}`,
       referenceName: `Pinned reference ${index}`,
@@ -937,10 +937,14 @@ export default function Experience`,
       tags: { business: ["jewelry"], style: [`pinned-${index}`] },
       designPrompt: `# Reference implementation brief\n\nPinned ${index}: ${"Preserve this route's composition mechanics without copying its identity. ".repeat(16)}`,
     });
-    const routes = inspirationPack.routes.map((route, index) => ({
+    return inspirationPack.routes.map((route, index) => ({
       ...route,
       referenceDossier: dossierForRoute(index + 1),
     }));
+  }
+
+  it("keeps a pinned dossier when authoring a subset of candidates", async () => {
+    const routes = pinnedDossierRoutes();
     const pinnedRoute = routes[2];
     const authoredRouteIds: string[] = [];
     const result = await authorExperienceCandidates({
@@ -961,6 +965,29 @@ export default function Experience`,
     });
     expect(result.candidates).toHaveLength(1);
     expect(authoredRouteIds).toContain(pinnedRoute.id);
+  });
+
+  it("rejects partial authoring when one of two pinned dossiers fails", async () => {
+    const routes = pinnedDossierRoutes();
+    const failed = routes[2];
+    const good = routes[1];
+    await expect(
+      authorExperienceCandidates({
+        site,
+        inspirationPack: {
+          ...inspirationPack,
+          routes,
+          request: {
+            pinnedReferenceIds: [good.referenceDossier.id, failed.referenceDossier.id],
+          },
+        },
+        candidateCount: 2,
+        generate: async (request) => {
+          if (request.route.id === failed.id) throw new Error("Provider refused route");
+          return safeStage(request);
+        },
+      }),
+    ).rejects.toThrow(/Pinned reference.*pinned-dossier-3/iu);
   });
 
   it("skips visual fidelity repairs in SEO-only while retaining source-safety findings", async () => {

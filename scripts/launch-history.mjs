@@ -189,6 +189,25 @@ export function launchRecordFrom({
   if (normalizedStage !== "attempt" && (!packId || !fingerprint))
     throw new Error("A launch record needs a pack id and layout fingerprint.");
   const routes = Array.isArray(inspiration?.routes) ? inspiration.routes : [];
+  const pinnedId = inspiration?.request?.pinnedReferenceIds?.[0];
+  let authoredRoute;
+  if (normalizedStage === "attempt") {
+    if (inspiration?.request?.authoringCandidateCount === 1)
+      authoredRoute = pinnedId
+        ? routes.find((route) => route.referenceDossier?.id === pinnedId)
+        : routes[0];
+  } else if (
+    experience.renderer === "creative-candidate" &&
+    experience.routeId &&
+    experience.contractHash
+  ) {
+    authoredRoute = routes.find(
+      (route) =>
+        route.id === experience.routeId &&
+        route.fingerprint === experience.contractHash,
+    );
+  }
+  const authoredId = authoredRoute?.referenceDossier?.id;
   const baseId = `${launchedAt.slice(0, 10)}-${slug(config?.business?.name)}`;
   const reservationKey = String(recordKey || "").trim() ? slug(recordKey) : "";
   const attemptKey = slug(
@@ -227,6 +246,16 @@ export function launchRecordFrom({
       ]),
     ),
     heroArchetypes: cleanList(routes.map((route) => route.heroArchetype)),
+    ...(authoredId &&
+      (normalizedStage === "attempt"
+        ? {
+            reservedReferenceIds: [authoredId],
+            reservedHeroArchetypes: cleanList([authoredRoute.heroArchetype]),
+          }
+        : {
+            authoredReferenceIds: [authoredId],
+            authoredHeroArchetypes: cleanList([authoredRoute.heroArchetype]),
+          })),
     referenceIds: cleanList(
       routes.flatMap((route) => [
         ...(Array.isArray(route.referenceIds) ? route.referenceIds : []),

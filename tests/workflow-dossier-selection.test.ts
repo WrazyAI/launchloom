@@ -165,4 +165,15 @@ describe("workflow dossier selection", () => {
     expect(result.status).toBe(1);
     expect(result.error).toContain("must not be empty");
   });
+
+  it("rejects a compiler request that cannot author all of its pins", () => {
+    const result = compile({ businessKind: "home-care" }, "strict", [
+      "--reference-dossier-ids",
+      "web-architecture-indie-interiors,lapa-mesh-architects-editorial",
+      "--candidate-count",
+      "1",
+    ]);
+    expect(result.status).toBe(1);
+    expect(result.error).toMatch(/fewer authoring candidates than pinned dossiers/iu);
+  });
 });

@@ -817,6 +817,8 @@ export function createCloudDependencies(
       config,
       "--intake",
       path.join(evidence, "canonical-site-brief.json"),
+      "--candidate-count",
+      String(fastPolicy.candidateCount),
       ...(process.env.REFERENCE_DOSSIER_IDS
         ? ["--reference-dossier-ids", process.env.REFERENCE_DOSSIER_IDS]
         : []),

@@ -5062,13 +5062,17 @@ export async function authorExperienceCandidates({
 
   const candidates = [];
   const failures = [];
+  const failedPins = [];
   for (const [index, result] of authoredResults.entries()) {
     if (result.status === "fulfilled") {
       candidates.push(result.value);
       continue;
     }
+    const route = routes[index];
+    const dossierId = contractDossierId(route);
+    if (pinnedIds.has(dossierId)) failedPins.push(dossierId);
     const failure = {
-      routeId: routes[index].id,
+      routeId: route.id,
       candidateId: `candidate-${String.fromCharCode(97 + index)}`,
       error: safeAuthorFailureText(result.reason, 2000),
     };
@@ -5076,10 +5080,13 @@ export async function authorExperienceCandidates({
     if (stack) failure.stack = safeAuthorFailureText(stack, 2400);
     failures.push(failure);
   }
-  if (!candidates.length) {
+  if (!candidates.length || failedPins.length) {
+    const summary = failedPins.length
+      ? `Pinned reference dossiers failed: ${failedPins.join(", ")}`
+      : "All creative candidates failed";
     const error = new Error(
       safeAuthorFailureText(
-        `All creative candidates failed: ${failures.map((failure) => `${failure.routeId}: ${failure.error}`).join(" | ")}`,
+        `${summary}: ${failures.map((failure) => `${failure.routeId}: ${failure.error}`).join(" | ")}`,
       ),
     );
     error.failures = failures;

@@ -117,6 +117,15 @@ const args = parseArgs(process.argv.slice(2));
 const selectionMode = args.selection || "strict";
 if (!["strict", "allow-shortage", "skip"].includes(selectionMode))
   throw new Error("Invalid dossier selection mode.");
+const authoringCandidateCount =
+  args["candidate-count"] === undefined
+    ? undefined
+    : Number(args["candidate-count"]);
+if (
+  authoringCandidateCount !== undefined &&
+  ![1, 2, 3].includes(authoringCandidateCount)
+)
+  throw new Error("Candidate count must be 1, 2, or 3.");
 const rawReferenceDossierIds =
   args["reference-dossier-ids"] ??
   process.env.LAUNCHLOOM_REFERENCE_DOSSIER_IDS;
@@ -130,6 +139,11 @@ const referenceDossierIds =
         .map((id) => id.trim().toLowerCase());
 if (referenceDossierIds.length && selectionMode === "skip")
   throw new Error("Reference dossier pins require dossier selection.");
+if (
+  authoringCandidateCount !== undefined &&
+  authoringCandidateCount < referenceDossierIds.filter(Boolean).length
+)
+  throw new Error("Fewer authoring candidates than pinned dossiers.");
 const repository = path.resolve(import.meta.dirname, "..");
 const configPath = path.resolve(args.config || "src/site.config.json");
 const registryPath = path.resolve(
@@ -209,6 +223,7 @@ const request = {
   industry,
   businessFocusTerms,
   referenceDossierIds,
+  authoringCandidateCount,
   styleTerms,
   styleText,
   recentLaunches: recent,
