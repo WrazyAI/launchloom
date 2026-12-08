@@ -27,7 +27,8 @@ describe("single-candidate reference rotation", () => {
           },
           registry,
         );
-        const firstId = pack.routes[0].referenceDossier.id;
+        const firstId = pack.routes[0]?.referenceDossier?.id;
+        if (!firstId) throw new Error("First route has no reference dossier");
         const reservation = launchRecordFrom({
           config,
           inspiration: pack,
@@ -68,10 +69,8 @@ describe("single-candidate reference rotation", () => {
     expect(reservation).toMatchObject({ reservedReferenceIds: [pinnedId] });
     expect(reservation.referenceIds).toHaveLength(3);
 
-    const chosen = pack.routes.find(
-      (route: { referenceDossier: { id: string } }) =>
-        route.referenceDossier.id === pinnedId,
-    );
+    const chosen = pack.routes.find((route) => route.referenceDossier?.id === pinnedId);
+    if (!chosen) throw new Error("Pinned dossier was not selected");
     const preview = launchRecordFrom({
       config: {
         ...config,
