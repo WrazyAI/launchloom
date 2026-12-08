@@ -117,6 +117,15 @@ const args = parseArgs(process.argv.slice(2));
 const selectionMode = args.selection || "strict";
 if (!["strict", "allow-shortage", "skip"].includes(selectionMode))
   throw new Error("Invalid dossier selection mode.");
+const authoringCandidateCount =
+  args["candidate-count"] === undefined
+    ? undefined
+    : Number(args["candidate-count"]);
+if (
+  authoringCandidateCount !== undefined &&
+  ![1, 2, 3].includes(authoringCandidateCount)
+)
+  throw new Error("Candidate count must be 1, 2, or 3.");
 const rawReferenceDossierIds =
   args["reference-dossier-ids"] ??
   process.env.LAUNCHLOOM_REFERENCE_DOSSIER_IDS;
@@ -209,6 +218,7 @@ const request = {
   industry,
   businessFocusTerms,
   referenceDossierIds,
+  authoringCandidateCount,
   styleTerms,
   styleText,
   recentLaunches: recent,

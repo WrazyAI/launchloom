@@ -707,8 +707,11 @@ jobs:
           HISTORY_READY=false
           RESERVED=false
           PIN_ARGS=()
+          SELECTION_CANDIDATE_COUNT=1
           if [ -n "$REFERENCE_DOSSIER_IDS" ]; then
             PIN_ARGS=(--reference-dossier-ids "$REFERENCE_DOSSIER_IDS")
+            IFS=',' read -r -a PINNED_DOSSIERS <<< "$REFERENCE_DOSSIER_IDS"
+            SELECTION_CANDIDATE_COUNT="${#PINNED_DOSSIERS[@]}"
           fi
           for HISTORY_ATTEMPT in 1 2 3; do
             git worktree remove --force "$HISTORY_DIR" >/dev/null 2>&1 || true
@@ -728,6 +731,7 @@ jobs:
               --config /tmp/site.config.json \
               --intake /tmp/canonical-site-brief.json \
               --history "$HISTORY_FILE" \
+              --candidate-count "$SELECTION_CANDIDATE_COUNT" \
               "${PIN_ARGS[@]}" \
               --out /tmp/inspiration-pack.json
             if jq -e '.referenceLibrary.status == "reference-shortage"' /tmp/inspiration-pack.json >/dev/null; then
