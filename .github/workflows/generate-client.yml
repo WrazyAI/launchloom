@@ -1122,9 +1122,8 @@ jobs:
       - name: Author independent experience candidates
         if: env.GENERATION_RENDERER == 'creative'
         id: authoring
-        # Luna authors three independent candidates in separate stages, now
-        # including the authored service, location, and services-index pages
-        # per candidate. Keep the runner timeout above the author's internal
+        # Author one candidate by default and one per explicit dossier pin.
+        # Keep the runner timeout above the author's internal
         # fail-closed budget so Actions cannot terminate a valid creative run
         # early.
         timeout-minutes: 100
@@ -1144,12 +1143,17 @@ jobs:
               --session /tmp/reasoning-preflight.json \
               --model "$CREATIVE_EXPERIENCE_MODEL"
           else
+            AUTHORING_CANDIDATES=1
+            if [ -n "$REFERENCE_DOSSIER_IDS" ]; then
+              IFS=',' read -r -a PINNED_DOSSIERS <<< "$REFERENCE_DOSSIER_IDS"
+              AUTHORING_CANDIDATES="${#PINNED_DOSSIERS[@]}"
+            fi
             npm run author:experiences -- \
               --config /tmp/site.config.json \
               --inspiration /tmp/inspiration-pack.json \
               --out /tmp/generated-experiences \
               "${SESSION_ARGS[@]}" \
-              --candidate-count 1 \
+              --candidate-count "$AUTHORING_CANDIDATES" \
               --failure-mode throw
           fi
       - name: Record authoring stage
