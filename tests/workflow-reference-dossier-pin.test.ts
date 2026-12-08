@@ -189,6 +189,37 @@ describe("workflow reference dossier pin", () => {
     expect(reserve.run).toContain('"${PIN_ARGS[@]}"');
   });
 
+  it.each([
+    ["", "1"],
+    ["web-architecture-indie-interiors", "1"],
+    ["web-architecture-indie-interiors,lapa-mesh-architects-editorial", "2"],
+    ["web-architecture-indie-interiors,lapa-mesh-architects-editorial,web-architecture-simpson-studio", "3"],
+  ])("authors enough full-profile candidates for pins %j", (pins, expected) => {
+    const policy = runRendererPolicy({ REQUESTED_REFERENCE_DOSSIER_IDS: pins });
+    expect(policy.status).toBe(0);
+    const validatedPins = policy.outputs.match(/^reference_dossier_ids=(.*)$/mu)?.[1];
+    expect(validatedPins).toBeDefined();
+
+    const step = parseWorkflow().jobs.generate.steps.find(
+      ({ id }: { id?: string }) => id === "authoring",
+    );
+    const result = spawnSync(
+      "bash",
+      ["-eo", "pipefail", "-c", `npm() { printf '%s\\n' "$@"; }\n${step.run}`],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          REUSE_AUTHORED_CANDIDATES: "false",
+          REFERENCE_DOSSIER_IDS: validatedPins!,
+        },
+      },
+    );
+    expect(result.status, result.stderr).toBe(0);
+    const args = result.stdout.trim().split("\n");
+    expect(args[args.indexOf("--candidate-count") + 1]).toBe(expected);
+  });
+
   it("passes the pins through the focused generation profile", () => {
     const focused = yaml.parse(
       fs.readFileSync(".github/workflows/test-generation.yml", "utf8"),
