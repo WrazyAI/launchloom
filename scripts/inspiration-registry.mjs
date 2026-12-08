@@ -1135,8 +1135,9 @@ function balanceFirstAuthoringSlot(anchors, request, launches) {
     const heroes = reserved ? launch.reservedHeroArchetypes : launch.authoredHeroArchetypes;
     for (const id of cleanList(ids, 3))
       referenceCounts.set(id, (referenceCounts.get(id) || 0) + 1);
-    for (const hero of cleanList(heroes, 3))
-      heroCounts.set(hero, (heroCounts.get(hero) || 0) + 1);
+    if (launch.businessKind)
+      for (const hero of cleanList(heroes, 3))
+        heroCounts.set(hero, (heroCounts.get(hero) || 0) + 1);
   }
   const [first] = [...anchors].sort(
     (left, right) =>

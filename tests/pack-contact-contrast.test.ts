@@ -9,6 +9,10 @@ const site = fs.readFileSync(
   "templates/client-site/src/styles/site.css",
   "utf8",
 );
+const layout = fs.readFileSync(
+  "templates/client-site/src/layouts/SiteLayout.astro",
+  "utf8",
+);
 
 /**
  * The rendered acceptance gate rejected two real launches with a blanket
@@ -83,6 +87,12 @@ describe("faq disclosure marker contrast", () => {
     expect(rule).toContain("var(--brand-ink, var(--ink, #14201d))");
     expect(rule).not.toMatch(/color:\s*var\(--brand\);/u);
   });
+});
+
+it("uses the hero-surface accent on the cinematic folio map kicker", () => {
+  expect(layout).toMatch(
+    /\.xp-folio \.location-map-copy \.kicker\s*\{\s*color:\s*var\(--ll-accent-text-on-hero,/u,
+  );
 });
 
 describe("quick answers launcher focus ring", () => {

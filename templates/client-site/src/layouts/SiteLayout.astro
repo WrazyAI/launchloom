@@ -55,9 +55,9 @@ const colorRoles = semanticColorCss(palette) + `
 .recipe-local-trades .inner-hero:not(.service-hero) .breadcrumb {color:#bac9c4;}
 .recipe-local-trades .inner-hero:not(.service-hero) .call-link {color:#ffffff;}
 /* These bands use --hero-surface even when the rest of the folio is dark. */
-.inner-experience-cinematic-narrative .inner-band .section-heading h2,
-.xp-folio .location-map-copy .kicker {color:${palette.surfaces.hero.text};}
+.inner-experience-cinematic-narrative .inner-band .section-heading h2 {color:${palette.surfaces.hero.text};}
 .inner-experience-cinematic-narrative .inner-band .section-heading .kicker {color:var(--ll-accent-text-on-hero,${palette.surfaces.hero.link});}
+.xp-folio .location-map-copy .kicker {color:var(--ll-accent-text-on-hero,${palette.surfaces.hero.text});}
 .xp-folio .location-map-copy > p {color:${palette.surfaces.hero.mutedText};}
 .xp-folio .location-map-copy a:focus-visible {outline-color:${palette.surfaces.hero.focus};}
 /* The header logo sits over the generated header image, so its focus ring is

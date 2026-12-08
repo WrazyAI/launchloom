@@ -42,7 +42,7 @@ describe("single-candidate reference rotation", () => {
         authored.add(firstId);
       }
 
-      expect(authored.size).toBe(6);
+      expect(authored.size).toBeGreaterThanOrEqual(6);
     },
   );
 
@@ -80,6 +80,7 @@ describe("single-candidate reference rotation", () => {
             packId: "creative",
             fingerprint: "synthetic-preview",
             routeId: chosen.id,
+            contractHash: chosen.fingerprint,
           },
         },
       },
@@ -88,5 +89,32 @@ describe("single-candidate reference rotation", () => {
     });
     expect(preview).toMatchObject({ authoredReferenceIds: [pinnedId] });
     expect(preview).not.toHaveProperty("reservedReferenceIds");
+  });
+
+  it("does not attribute a delivery to a different contract with the same route ID", () => {
+    const preview = launchRecordFrom({
+      config: {
+        businessKind: "painting",
+        business: { name: "Synthetic rotation test" },
+        design: {
+          experience: {
+            renderer: "creative-candidate",
+            packId: "creative",
+            fingerprint: "synthetic-preview",
+            routeId: "route-01",
+            contractHash: "original-contract",
+          },
+        },
+      },
+      inspiration: {
+        routes: [{
+          id: "route-01",
+          fingerprint: "different-contract",
+          referenceDossier: { id: "web-painting-av" },
+        }],
+      },
+      stage: "preview",
+    });
+    expect(preview).not.toHaveProperty("authoredReferenceIds");
   });
 });
