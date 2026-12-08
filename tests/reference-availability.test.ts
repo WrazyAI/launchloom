@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -70,5 +71,46 @@ describe("creative reference availability", () => {
         repositoryRoot: root,
       }),
     ).toThrow(/core.*dossier path/iu);
+  });
+
+  it("uses pinned dossiers even when the business kind is short", () => {
+    const result = probeCreativeReferences({
+      industry: "coffee-roaster",
+      registry,
+      repositoryRoot: root,
+      referenceDossierIds: [
+        "web-architecture-indie-interiors",
+        "lapa-mesh-architects-editorial",
+        "web-architecture-simpson-studio",
+      ],
+    });
+    expect(result).toMatchObject({ available: true, routes: 3 });
+  });
+
+  it("fails an unknown pin instead of reporting a shortage", () => {
+    expect(() =>
+      probeCreativeReferences({
+        industry: "coffee-roaster",
+        registry,
+        repositoryRoot: root,
+        referenceDossierIds: ["not-a-real-dossier"],
+      }),
+    ).toThrow(/Unknown reference dossier ID/u);
+  });
+
+  it("rejects a trailing empty pin from the CLI", () => {
+    const result = spawnSync(
+      process.execPath,
+      [
+        "scripts/reference-availability.mjs",
+        "--industry",
+        "coffee-roaster",
+        "--reference-dossier-ids",
+        "web-architecture-indie-interiors,",
+      ],
+      { encoding: "utf8" },
+    );
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("must not be empty");
   });
 });

@@ -227,6 +227,14 @@ bootstrap and still runs the normal authoring, SEO, visual, and promotion gates.
 Only the review or diagnostic preview branches may receive generated site
 content in this mode.
 
+`workflow_dispatch` also accepts `reference_dossier_ids` with one to three
+comma-separated production dossier IDs. Pinned dossiers are forced into the
+three-route pack; any remaining routes follow the normal business-fit and
+rotation rules. Unknown, duplicate or ineligible IDs fail the run instead of
+falling back to another renderer. Pinned routes still need distinct dossier
+identities and structural fingerprints, but they may share navigation or other
+layout vocabulary when the operator explicitly selects them.
+
 Authoring failures stop before rendering and deployment with the provider
 error attached to the run. The workflow never turns an empty candidate set into
 a legacy preview.
