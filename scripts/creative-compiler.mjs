@@ -277,7 +277,15 @@ export function repairDuplicateFooterLabels(source) {
   );
 }
 
-export function assertIndependentRoutes(routes, expected = 3) {
+/**
+ * Pinned runs may deliberately reuse layout vocabulary across dossiers.
+ * Source identities and structural fingerprints must still be unique.
+ */
+export function assertIndependentRoutes(
+  routes,
+  expected = 3,
+  { allowSharedLayoutVocabulary = false } = {},
+) {
   if (!Array.isArray(routes) || routes.length !== expected)
     throw new Error(`Creative compilation requires exactly ${expected} routes.`);
   const contracts = routes.map(buildRouteContract);
@@ -293,16 +301,21 @@ export function assertIndependentRoutes(routes, expected = 3) {
     if (new Set(referenceIds).size !== contracts.length)
       throw new Error("Creative routes reuse the same reference source.");
   }
-  for (const field of [
-    // Family IDs are broad visual categories, not source identities. Several
-    // distinct references may share one while their structural contracts vary.
-    "navigation",
-    "heroGeometry",
-    "servicePresentation",
-    "typographyCategory",
-  ]) {
-    if (new Set(contracts.map((route) => route[field])).size !== contracts.length)
-      throw new Error(`Creative routes are not independent in ${field}.`);
+  if (!allowSharedLayoutVocabulary) {
+    for (const field of [
+      // Family IDs are broad visual categories, not source identities. Several
+      // distinct references may share one while their structural contracts vary.
+      "navigation",
+      "heroGeometry",
+      "servicePresentation",
+      "typographyCategory",
+    ]) {
+      if (
+        new Set(contracts.map((route) => route[field])).size !==
+        contracts.length
+      )
+        throw new Error(`Creative routes are not independent in ${field}.`);
+    }
   }
   if (new Set(contracts.map((route) => route.fingerprint)).size !== contracts.length)
     throw new Error("Creative routes contain duplicate structural fingerprints.");

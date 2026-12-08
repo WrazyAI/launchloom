@@ -583,7 +583,7 @@ export function buildCreativeContentManifest(site, route) {
   return { ...manifest, digest: digest(manifest) };
 }
 
-function assertInspirationPack(pack) {
+export function assertInspirationPack(pack) {
   if (!pack || !Array.isArray(pack.routes) || pack.routes.length !== 3)
     throw new Error(
       "Creative authorship requires exactly three inspiration routes.",
@@ -595,7 +595,13 @@ function assertInspirationPack(pack) {
           `Inspiration route ${route.id || "unknown"} is missing ${key}.`,
         );
   }
-  const contracts = assertIndependentRoutes(pack.routes);
+  // Only a server-generated pack with explicit operator pins may relax layout
+  // vocabulary. Source identity and fingerprint uniqueness still apply.
+  const contracts = assertIndependentRoutes(pack.routes, 3, {
+    allowSharedLayoutVocabulary:
+      Array.isArray(pack.request?.pinnedReferenceIds) &&
+      pack.request.pinnedReferenceIds.length > 0,
+  });
   if (pack.referenceEvidenceRequired || Number(pack.version || 1) >= 2) {
     for (const route of contracts)
       validateReferenceDna(route.referenceDna, { requireEvidence: true });
@@ -4619,10 +4625,33 @@ export async function authorExperienceCandidates({
     Number.isInteger(candidateCount) && candidateCount > 0
       ? Math.min(3, candidateCount)
       : policy.candidateCount;
-  const routes = assertInspirationPack(inspirationPack).slice(
-    0,
-    requestedCandidates,
+  const contracts = assertInspirationPack(inspirationPack);
+  /** @param {Record<string, any>} contract */
+  const contractDossierId = (contract) =>
+    String(contract.referenceDossier?.id || "").toLowerCase();
+  const pinnedIds = new Set(
+    (Array.isArray(inspirationPack.request?.pinnedReferenceIds)
+      ? inspirationPack.request.pinnedReferenceIds
+      : []
+    ).map((id) => String(id).toLowerCase()),
   );
+  const pinnedContracts = contracts.filter((contract) =>
+    pinnedIds.has(contractDossierId(contract)),
+  );
+  if (pinnedContracts.length !== pinnedIds.size)
+    throw new Error(
+      "Focused generation is missing a pinned reference dossier.",
+    );
+  if (pinnedIds.size > requestedCandidates)
+    throw new Error(
+      `Focused generation requests ${requestedCandidates} candidate(s) but ${pinnedIds.size} dossier(s) are pinned.`,
+    );
+  const routes = [
+    ...pinnedContracts,
+    ...contracts.filter(
+      (contract) => !pinnedIds.has(contractDossierId(contract)),
+    ),
+  ].slice(0, requestedCandidates);
   // Bound concurrent model stages to protect the provider in-flight budget
   // without stalling independent candidates. Default remains 2 unless the
   // workflow or caller explicitly raises CREATIVE_EXPERIENCE_MAX_IN_FLIGHT

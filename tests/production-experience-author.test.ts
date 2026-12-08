@@ -919,6 +919,50 @@ export default function Experience`,
     expect([...routeIds]).toEqual(["route-01"]);
   });
 
+  it("keeps a pinned dossier when authoring a subset of candidates", async () => {
+    const dossierForRoute = (index: number) => ({
+      id: `pinned-dossier-${index}`,
+      referenceName: `Pinned reference ${index}`,
+      familyId: `pinned-family-${index}`,
+      path: `data/reference-library/dossiers/pinned-${index}`,
+      digest: String(index).repeat(64),
+      source: {
+        name: "Pinned reference",
+        url: `https://example.test/pinned-${index}`,
+        rights: "permission-cleared",
+        rightsEvidence:
+          "Requester-attested permission covers reference retention and model use.",
+        rightsEvidencePath: "rights/clearance.md",
+      },
+      tags: { business: ["jewelry"], style: [`pinned-${index}`] },
+      designPrompt: `# Reference implementation brief\n\nPinned ${index}: ${"Preserve this route's composition mechanics without copying its identity. ".repeat(16)}`,
+    });
+    const routes = inspirationPack.routes.map((route, index) => ({
+      ...route,
+      referenceDossier: dossierForRoute(index + 1),
+    }));
+    const pinnedRoute = routes[2];
+    const authoredRouteIds: string[] = [];
+    const result = await authorExperienceCandidates({
+      site,
+      inspirationPack: {
+        ...inspirationPack,
+        routes,
+        request: {
+          pinnedReferenceIds: [pinnedRoute.referenceDossier.id],
+        },
+      },
+      candidateCount: 1,
+      generate: async (request) => {
+        if (request.stage === "contract")
+          authoredRouteIds.push(request.route.id);
+        return safeStage(request);
+      },
+    });
+    expect(result.candidates).toHaveLength(1);
+    expect(authoredRouteIds).toContain(pinnedRoute.id);
+  });
+
   it("skips visual fidelity repairs in SEO-only while retaining source-safety findings", async () => {
     const registry = JSON.parse(
       readFileSync("data/inspiration-registry.json", "utf8"),

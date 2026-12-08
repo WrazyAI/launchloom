@@ -817,6 +817,9 @@ export function createCloudDependencies(
       config,
       "--intake",
       path.join(evidence, "canonical-site-brief.json"),
+      ...(process.env.REFERENCE_DOSSIER_IDS
+        ? ["--reference-dossier-ids", process.env.REFERENCE_DOSSIER_IDS]
+        : []),
       "--out",
       inspiration,
     ]);
