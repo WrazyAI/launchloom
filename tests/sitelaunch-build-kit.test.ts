@@ -3,9 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  buildQuestionnaire,
   collectFacts,
   findWarnings,
   mapEmbedUrl,
+  officeArea,
   parseLaunchFile,
   parsePlaybook,
   runKit,
@@ -14,7 +16,8 @@ import {
 
 const FIX = join(__dirname, "fixtures", "sitelaunch-build-kit");
 const playbookPath = join(FIX, "playbook.example.md");
-const launchFilePath = join(FIX, "launch-file.example.ts");
+const launchFilePath = join(FIX, "launch-file.example.txt");
+const launch = () => parseLaunchFile(readFileSync(launchFilePath, "utf8"));
 
 describe("sitelaunch build kit", () => {
   it("parses the playbook export into rules and 20 prompts without builder notes", () => {
@@ -86,6 +89,43 @@ describe("sitelaunch build kit", () => {
     expect(sheet).toContain("# Build run sheet: Ridgeway Plumbing");
     expect(sheet).toContain("`13b-connect-crm-tracking.txt`");
     for (const m of r.messages) expect(m.text).not.toContain("\u2014");
+  });
+
+  it("refuses duplicate page slugs and asks for explicit ones", () => {
+    expect(() => collectFacts(launch(), { areas: "Kansas City, KS; Kansas City, MO" })).toThrow(/Duplicate page slugs.*--areas/);
+    expect(() => collectFacts(launch(), { services: "Repair (residential); Repair (commercial)" })).toThrow(/--services/);
+    expect(collectFacts(launch(), { areas: "Kansas City, KS|kansas-city-ks; Kansas City, MO|kansas-city-mo" }).areas).toHaveLength(2);
+  });
+
+  it("reads the state with or without a ZIP code, falling back to the primary city", () => {
+    const lf = launch();
+    lf.brief.questionnaire.business.address = "12 Mill St, Springfield, OR";
+    expect(buildQuestionnaire(lf, collectFacts(lf))).toContain("- State: OR");
+    lf.brief.questionnaire.business.address = "UNKNOWN";
+    expect(buildQuestionnaire(lf, collectFacts(lf))).toContain("- State: OR");
+  });
+
+  it("keeps service descriptions and the chosen towns when overrides are used", () => {
+    const lf = launch();
+    const facts = collectFacts(lf, { services: "Drain cleaning|drains", areas: "Springfield, OR|springfield; Eugene, OR|eugene" });
+    const q = buildQuestionnaire(lf, facts);
+    expect(q).toContain("  - Drain cleaning: Clearing kitchen, bath and main drains.");
+    expect(q).toContain("- Additional cities / areas served: Eugene, OR\n");
+    expect(q).not.toContain("Valley region");
+  });
+
+  it("labels intake brand values by their source", () => {
+    const lf = launch();
+    const q = buildQuestionnaire(lf, collectFacts(lf));
+    expect(q).toContain("- Primary brand color: #1d4ed8 (drafted from old site)");
+    expect(q).toContain("- Secondary brand color: #0f172a (from the intake, prefilled from the old site)");
+    expect(q).toContain("- Accent color: UNKNOWN\n");
+  });
+
+  it("places the office map on the office town's page, whatever the order", () => {
+    const facts = collectFacts(launch(), { areas: "Eugene, OR|eugene; Springfield, OR|springfield" });
+    expect(officeArea(facts)?.slug).toBe("springfield");
+    expect(officeArea(collectFacts(launch(), { areas: "Eugene, OR|eugene" }))).toBeUndefined();
   });
 
   it("slugifies names", () => {

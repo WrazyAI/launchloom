@@ -69,6 +69,7 @@ export function parsePlaybook(markdown) {
     return body;
   };
   const rules = unwrap(section(rulesStart + 1));
+  /** @type {Record<number, { title: string, text: string }>} */
   const prompts = {};
   for (const h of heads) {
     if (prompts[h.n]) continue;
@@ -144,7 +145,13 @@ export function slugify(text) {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Parse "Name|slug; Name|slug" overrides. */
+/** @typedef {{ name: string, slug: string }} Route */
+/**
+ * @typedef {{ name: string, phone: string, address: string, gbp: string, primaryCity: string,
+ *   services: Route[], areas: Route[], urls: string[], hours: string, oldSiteText: string }} Facts
+ */
+
+/** Parse "Name|slug; Name|slug" overrides. @returns {Route[]} */
 function parseList(spec) {
   return spec
     .split(";")
@@ -156,7 +163,31 @@ function parseList(spec) {
     });
 }
 
-/** Pull the facts the kit needs out of a parsed launch file. */
+/** Two pages cannot share a route: stop and ask for explicit slugs. @param {Route[]} list @param {string} flag */
+function assertUniqueSlugs(list, flag) {
+  /** @type {Record<string, string[]>} */
+  const seen = {};
+  for (const r of list) (seen[r.slug] ??= []).push(r.name);
+  const dupes = Object.entries(seen).filter(([, names]) => names.length > 1);
+  if (dupes.length) {
+    const desc = dupes.map(([slug, names]) => `"${slug}" (${names.join(" / ")})`).join(", ");
+    throw new Error(`Duplicate page slugs: ${desc}. Give each a distinct slug with ${flag} "Name|slug; ...".`);
+  }
+}
+
+/** City part of "City, ST" or of an address's second-to-last part. */
+function cityOf(text) {
+  if (!known(text)) return "";
+  const parts = String(text).split(",").map((x) => x.trim());
+  return /\d/.test(parts[0]) && parts.length > 2 ? parts[parts.length - 2] : parts[0];
+}
+
+/**
+ * Pull the facts the kit needs out of a parsed launch file.
+ * @param {{ site: any, notes: any, brief: any }} launch
+ * @param {{ services?: string, areas?: string, name?: string }} [overrides]
+ * @returns {Facts}
+ */
 export function collectFacts({ site, notes, brief }, overrides = {}) {
   const q = brief.questionnaire ?? {};
   const biz = q.business ?? {};
@@ -177,6 +208,8 @@ export function collectFacts({ site, notes, brief }, overrides = {}) {
     const cities = [primaryCity, ...(q.serviceAreas?.cities ?? [])].filter(known);
     areas = [...new Set(cities)].map((c) => ({ name: c, slug: slugify(c.split(",")[0]) }));
   }
+  assertUniqueSlugs(services, "--services");
+  assertUniqueSlugs(areas, "--areas");
   const domain = v(notes.domain) !== UNKNOWN ? v(notes.domain) : v(brief.oldSiteUrl);
   const urls = [domain, brief.oldSiteUrl, gbp, ...Object.values(socials)]
     .filter((u) => known(u) && /^https?:\/\/|\./.test(String(u)))
@@ -224,9 +257,11 @@ export function buildQuestionnaire({ site, notes, brief }, facts) {
   const other = Object.entries(socials)
     .filter(([k, u]) => !["facebook", "instagram", "linkedin"].includes(k) && known(u))
     .map(([k, u]) => `${k}: ${u}`);
-  const state = facts.address.match(/,\s*([A-Z]{2})\s+\d{5}/)?.[1] ?? UNKNOWN;
+  const stateOf = (/** @type {string} */ t) => t.match(/,\s*([A-Z]{2})(?:\s+\d{5}(?:-\d{4})?)?\s*$/)?.[1];
+  const state = stateOf(facts.address) ?? stateOf(facts.primaryCity) ?? UNKNOWN;
   const year = String(biz.yearsInBusiness ?? "").match(/(19|20)\d{2}/)?.[0] ?? v(biz.yearsInBusiness);
   const D = " (drafted from old site)";
+  const I = " (from the intake, prefilled from the old site)";
   const items = site.services?.items ?? [];
   const L = [
     `# Client Website Questionnaire: ${facts.name} (generated from the SiteLaunch launch file)`,
@@ -246,22 +281,26 @@ export function buildQuestionnaire({ site, notes, brief }, facts) {
     `- Primary service / main category: ${v(site.business?.niche)}${D}`,
     "- All services to include:",
     ...facts.services.map((s) => {
-      const d = items.find((i) => slugify(i.title) === s.slug)?.description;
+      const d = items.find((/** @type {any} */ i) => slugify(i.title) === slugify(s.name))?.description;
       return `  - ${s.name}${d ? `: ${d}${D}` : ""}`;
     }),
     `- Most important / profitable services: ${v(q.notes)}`,
     "- Services not offered: UNKNOWN",
     "## 3. Service Area",
     `- Primary service area: ${facts.primaryCity}`,
-    `- Additional cities / areas served: ${(q.serviceAreas?.cities ?? []).filter(known).join(", ") || UNKNOWN}`,
+    `- Additional cities / areas served: ${
+      facts.areas.filter((a) => slugify(a.name) !== slugify(facts.primaryCity)).map((a) => a.name).join(", ") || UNKNOWN
+    }`,
     "- Maximum service radius: UNKNOWN",
     "- Areas we should not claim to serve: UNKNOWN",
     "## 4. Branding",
-    `- Primary brand color: ${v(site.theme?.accent ?? colors[0])}${D}`,
-    `- Secondary brand color: ${v(colors[1])}${D}`,
-    `- Accent color: ${v(colors[2])}${D}`,
+    known(site.theme?.accent)
+      ? `- Primary brand color: ${v(site.theme.accent)}${D}`
+      : `- Primary brand color: ${v(colors[0])}${known(colors[0]) ? I : ""}`,
+    `- Secondary brand color: ${v(colors[1])}${known(colors[1]) ? I : ""}`,
+    `- Accent color: ${v(colors[2])}${known(colors[2]) ? I : ""}`,
     "- Background colors: UNKNOWN",
-    `- Logo file or URL: ${v(brand.logoUrl)} (tone: ${v(brand.logoTone)})${D}`,
+    `- Logo file or URL: ${v(brand.logoUrl)} (tone: ${v(brand.logoTone)})${known(brand.logoUrl) ? I : ""}`,
     "- Favicon: UNKNOWN",
     "- Font / style preferences: UNKNOWN",
     "## 5. Calls to Action & Website Integrations",
@@ -367,12 +406,19 @@ Once connected, wire src/lib/submit-lead.ts to it and send all seven fields with
 Do not submit the form yourself while testing. Report what was connected, any custom fields you created, and which files changed.`;
 }
 
+/** The area page for the office's own town, matched by name, or undefined. @param {Facts} facts */
+export function officeArea(facts) {
+  const towns = [cityOf(facts.primaryCity), cityOf(facts.address)].filter(Boolean).map(slugify);
+  return facts.areas.find((a) => towns.includes(slugify(cityOf(a.name))));
+}
+
+/** @param {Facts} facts */
 export function mapEmbedUrl(facts) {
   return `https://www.google.com/maps?q=${encodeURIComponent(`${facts.name}, ${facts.address}`)}&output=embed`;
 }
 
 function mapAddon(facts) {
-  const primary = facts.areas[0];
+  const primary = officeArea(facts);
   const link = facts.gbp !== UNKNOWN ? facts.gbp : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${facts.name}, ${facts.address}`)}`;
   return `
 
@@ -515,7 +561,7 @@ ${warnings.length ? warnings.map((w) => `- ${w}`).join("\n") : "- None."}
 ${rows.join("\n")}
 
 ## Checkpoints
-1. After 01: the fact brief separates confirmed facts, drafts and gaps. Send the client its questions (team approval first). Nothing else runs until the answers come back as 01b. If the answers change the services, towns or address, run the script again with --services / --areas (and a corrected launch file) and use the new files from 02 on.
+1. After 01: the fact brief separates confirmed facts, drafts and gaps. Send the client its questions (team approval first). Nothing else runs until the answers come back as 01b. If the answers change any fact the kit uses (business name, phone, address, URLs, services or towns), correct the launch file or pass --name / --services / --areas, run the script again and use the new files from 02 on. If the name or a URL changed, first send the new CLIENT SPELLING RULE block from the new 00 as its own message.
 2. After 07 and after the first 09: open the live preview at 1440px and 390px. Check the H1, phone, layout and that no "CRM" text or invented claim appears.
 3. Before 13b: the boss knows this client's form is going live. After it, AI Studio may create custom contact fields; note them.
 4. Before 15: settle the photo source. Any paid Photo Studio batch needs approval. Reuse accepted images first.
