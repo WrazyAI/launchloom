@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Keep the required PR workflow visible for documentation-only changes.
   # Workflow-level paths-ignore would leave required checks pending on GitHub.
@@ -86,8 +90,37 @@ jobs:
   validate:
     needs: classify
     if: needs.classify.outputs.runtime == 'true'
+    name: validate${{ matrix.suffix }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: "1/12"
+            suffix: ""
+          - shard: "2/12"
+            suffix: "-shard-2"
+          - shard: "3/12"
+            suffix: "-shard-3"
+          - shard: "4/12"
+            suffix: "-shard-4"
+          - shard: "5/12"
+            suffix: "-shard-5"
+          - shard: "6/12"
+            suffix: "-shard-6"
+          - shard: "7/12"
+            suffix: "-shard-7"
+          - shard: "8/12"
+            suffix: "-shard-8"
+          - shard: "9/12"
+            suffix: "-shard-9"
+          - shard: "10/12"
+            suffix: "-shard-10"
+          - shard: "11/12"
+            suffix: "-shard-11"
+          - shard: "12/12"
+            suffix: "-shard-12"
     steps:
       - uses: actions/checkout@v5
         with:
@@ -104,36 +137,12 @@ jobs:
         with:
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - name: Run application tests (shard 1/2)
+      - name: Run application tests (shard ${{ matrix.shard }})
+        env:
+          LL_SPLIT_TESTS: "1"
         run: |
           mkdir -p /tmp/opencode
-          npx vitest run --dir tests --shard=1/2
-
-  validate-shard-2:
-    needs: classify
-    if: needs.classify.outputs.runtime == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Install browser runtime
-        uses: ./.github/actions/install-playwright-chromium
-      - name: Hydrate reference dossier PNGs from R2
-        uses: ./.github/actions/hydrate-reference-assets
-        with:
-          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - name: Run application tests (shard 2/2)
-        run: |
-          mkdir -p /tmp/opencode
-          npx vitest run --dir tests --shard=2/2
+          npx vitest run --dir tests --shard=${{ matrix.shard }}
 
   worker-and-checks:
     needs: classify
@@ -165,16 +174,18 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-  route-fixtures:
+  route_fixtures_matrix:
     needs: classify
-    # Keep this required check green on unrelated PRs without spending the
-    # twelve-minute rendered-route suite. The job still appears and passes.
-    if: always() && needs.classify.result == 'success'
+    if: needs.classify.outputs.routes == 'true'
+    name: route-fixtures-${{ matrix.scenario }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [trades-static, care-static, trades-authored]
     steps:
       - uses: actions/checkout@v5
-        if: needs.classify.outputs.routes == 'true'
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -183,31 +194,47 @@ jobs:
             !/data/reference-library/dossiers/
             !/data/reference-library/*.png
       - uses: actions/setup-node@v5
-        if: needs.classify.outputs.routes == 'true'
         with:
           node-version: 22
           cache: npm
       - name: Install dependencies
-        if: needs.classify.outputs.routes == 'true'
         run: npm ci
       - name: Install browser runtime
-        if: needs.classify.outputs.routes == 'true'
         uses: ./.github/actions/install-playwright-chromium
-      - name: Verify synthetic approved-route matrix
-        if: needs.classify.outputs.routes == 'true'
-        run: npm run verify:site-route-fixtures
-      - name: Record deferred route verification
-        if: needs.classify.outputs.routes != 'true'
-        run: |
-          echo "Rendered-route fixtures are not required for the changed paths." >> "$GITHUB_STEP_SUMMARY"
-          echo "The full suite runs nightly at 05:00 UTC and on manual dispatch." >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify synthetic approved-route matrix (${{ matrix.scenario }})
+        run: node scripts/verify-site-route-fixtures.mjs ${{ matrix.scenario }}
       - name: Retain private fixture route evidence
-        if: always() && needs.classify.outputs.routes == 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: synthetic-route-verification
+          name: synthetic-route-verification-${{ matrix.scenario }}
           path: |
-            artifacts/stage4/*/route-handoff.json
-            artifacts/stage4/*/screenshots
+            artifacts/stage4/${{ matrix.scenario }}/route-handoff.json
+            artifacts/stage4/${{ matrix.scenario }}/screenshots
           if-no-files-found: ignore
           retention-days: 7
+
+  route-fixtures:
+    needs: [classify, route_fixtures_matrix]
+    # Keep this required aggregate check green on unrelated PRs without
+    # running the rendered-route matrix.
+    if: always() && needs.classify.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Record rendered-route verification result
+        shell: bash
+        env:
+          ROUTES: ${{ needs.classify.outputs.routes }}
+          MATRIX_RESULT: ${{ needs.route_fixtures_matrix.result }}
+        run: |
+          if [ "$ROUTES" != "true" ]; then
+            echo "Rendered-route fixtures are not required for the changed paths." >> "$GITHUB_STEP_SUMMARY"
+            echo "The full suite runs nightly at 05:00 UTC and on manual dispatch." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$MATRIX_RESULT" != "success" ]; then
+            echo "Rendered-route fixture matrix did not succeed: $MATRIX_RESULT" >&2
+            exit 1
+          fi
+          echo "Rendered-route fixtures passed for all scenarios." >> "$GITHUB_STEP_SUMMARY"
