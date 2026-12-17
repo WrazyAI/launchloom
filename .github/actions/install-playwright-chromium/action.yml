@@ -15,10 +15,6 @@ runs:
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.pw.outputs.version }}
-    - name: Install Chromium system dependencies (cache hit)
-      if: steps.cache.outputs.cache-hit == 'true'
-      shell: bash
-      run: npx playwright install-deps chromium || true
     - name: Install Chromium browser and dependencies (cache miss)
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
