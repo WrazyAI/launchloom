@@ -142,7 +142,7 @@ jobs:
           LL_SPLIT_TESTS: "1"
         run: |
           mkdir -p /tmp/opencode
-          npx vitest run --dir tests --shard=${{ matrix.shard }}
+          npx vitest run --dir tests --shard=${{ matrix.shard }} --maxWorkers=2
 
   worker-and-checks:
     needs: classify

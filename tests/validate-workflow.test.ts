@@ -40,7 +40,7 @@ describe("main validation workflow", () => {
     expect(source).toContain('suffix: "-shard-2"');
     expect(source).toContain("name: validate${{ matrix.suffix }}");
     expect(source).toContain(
-      "npx vitest run --dir tests --shard=${{ matrix.shard }}",
+      "npx vitest run --dir tests --shard=${{ matrix.shard }} --maxWorkers=2",
     );
     expect(source.match(/npx vitest run --dir tests --shard=/gu)).toHaveLength(1);
   });
