@@ -79,7 +79,7 @@ describe("bounded client review uploads", () => {
     expect(response.status).toBe(202);
     expect(await response.json()).toMatchObject({ ok: true, stage: "client" });
     expect(comments).toHaveLength(1);
-    expect(comments[0].body).toContain("Replacement asset: https://assets.launchloom.wrazyos.com/client-replacements/example-client/12/client-feedback-upload-001/");
+    expect(comments[0].body).toContain("Replacement asset: https://assets.launchloom.wrazyhq.com/client-replacements/example-client/12/client-feedback-upload-001/");
     expect(comments[0].body).not.toContain(token);
     expect(comments[0].body).not.toContain(`?review=${token}`);
     expect(dispatches).toBe(1);

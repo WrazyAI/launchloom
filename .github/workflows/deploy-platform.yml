@@ -54,7 +54,7 @@ jobs:
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       SENTRY_ORG: ${{ vars.SENTRY_ORG }}
       SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
-      PUBLIC_LAUNCHLOOM_API_URL: https://api.launchloom.wrazyos.com
+      PUBLIC_LAUNCHLOOM_API_URL: https://api.launchloom.wrazyhq.com
       GENERATION_ACTIVITY_ENABLED: ${{ vars.GENERATION_ACTIVITY_ENABLED || 'false' }}
       AGENT_FOLLOW_UPS_ENABLED: ${{ vars.AGENT_FOLLOW_UPS_ENABLED || 'false' }}
     steps:

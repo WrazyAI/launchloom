@@ -7,7 +7,7 @@ const baseConfig = () => ({
   design: { recipe: "local-trades", treatment: { typography: "strong", density: "balanced" } },
   assets: {
     logo: undefined as string | undefined,
-    photoOne: "https://assets.launchloom.wrazyos.com/old/photo.png",
+    photoOne: "https://assets.launchloom.wrazyhq.com/old/photo.png",
     photoTwo: undefined as string | undefined,
     photoThree: undefined as string | undefined,
   },
@@ -22,8 +22,8 @@ describe("bounded client feedback", () => {
   it("replaces a logo or business photo only from a server-hosted signed upload URL", () => {
     const config = baseConfig();
     const result = applyBoundedClientFeedback(config, [
-      "[Logo] Replacement asset: https://assets.launchloom.wrazyos.com/client-replacements/harbor/12/a1/logo.png\n\nPlease use this logo.",
-      "[Business photos] Replacement asset: https://assets.launchloom.wrazyos.com/client-replacements/harbor/12/a2/team.webp\n\nPlease use the team photo.",
+      "[Logo] Replacement asset: https://assets.launchloom.wrazyhq.com/client-replacements/harbor/12/a1/logo.png\n\nPlease use this logo.",
+      "[Business photos] Replacement asset: https://assets.launchloom.wrazyhq.com/client-replacements/harbor/12/a2/team.webp\n\nPlease use the team photo.",
     ]);
     expect(result.ok).toBe(true);
     expect(result.operations.map((operation) => operation.kind)).toEqual(["replace_asset", "replace_asset"]);
@@ -36,10 +36,10 @@ describe("bounded client feedback", () => {
 
   it("always routes an ambiguous business photo replacement to the hero slot", () => {
     const config = baseConfig();
-    config.assets.photoTwo = "https://assets.launchloom.wrazyos.com/old/about.png";
-    config.assets.photoThree = "https://assets.launchloom.wrazyos.com/old/gallery.png";
+    config.assets.photoTwo = "https://assets.launchloom.wrazyhq.com/old/about.png";
+    config.assets.photoThree = "https://assets.launchloom.wrazyhq.com/old/gallery.png";
     config.images = { hero: "old-hero", secondary: "old-about", tertiary: "old-gallery" };
-    const replacement = "https://assets.launchloom.wrazyos.com/client-replacements/harbor/12/a3/service.webp";
+    const replacement = "https://assets.launchloom.wrazyhq.com/client-replacements/harbor/12/a3/service.webp";
 
     const result = applyBoundedClientFeedback(config, [
       `[Business photos] Replacement asset: ${replacement}\n\nUse this updated service photo.`,
@@ -118,7 +118,7 @@ describe("structured client feedback", () => {
   it("applies a generated replacement to an explicit photo placement", () => {
     const config = baseConfig();
     const url =
-      "https://assets.launchloom.wrazyos.com/client-replacements/harbor/12/a4/about.webp";
+      "https://assets.launchloom.wrazyhq.com/client-replacements/harbor/12/a4/about.webp";
     const result = applyBoundedClientFeedback(config, [
       {
         text: "[Business photos]",
@@ -132,7 +132,7 @@ describe("structured client feedback", () => {
     expect(result.config.assets.photoTwo).toBe(url);
     expect(result.config.images.secondary).toBe(url);
     expect(result.config.assets.photoOne).toBe(
-      "https://assets.launchloom.wrazyos.com/old/photo.png",
+      "https://assets.launchloom.wrazyhq.com/old/photo.png",
     );
     expect(result.operations).toEqual([
       expect.objectContaining({ kind: "replace_asset", slot: "photoTwo" }),

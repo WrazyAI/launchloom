@@ -11,7 +11,7 @@ const workflow = fs.readFileSync(
 describe("focused workflow generation tracking", () => {
   it("supplies the API URL and focused attempt identity", () => {
     expect(workflow).toMatch(
-      /LAUNCHLOOM_API_URL:\s*\$\{\{\s*vars\.LAUNCHLOOM_API_URL\s*\|\|\s*'https:\/\/api\.launchloom\.wrazyos\.com'\s*\}\}/u,
+      /LAUNCHLOOM_API_URL:\s*\$\{\{\s*vars\.LAUNCHLOOM_API_URL\s*\|\|\s*'https:\/\/api\.launchloom\.wrazyhq\.com'\s*\}\}/u,
     );
     expect(workflow).toMatch(
       /TRACK_PROFILE:\s*\$\{\{\s*inputs\.test_profile\s*\}\}/u,

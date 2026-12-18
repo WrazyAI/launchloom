@@ -137,7 +137,7 @@ describe("generation activity environment context", () => {
         ACTIONS_ID_TOKEN_REQUEST_URL:
           "https://pipelines.actions.githubusercontent.com/token?api-version=2.0",
         ACTIONS_ID_TOKEN_REQUEST_TOKEN: "request-token",
-        LAUNCHLOOM_API_URL: "https://api.launchloom.wrazyos.com",
+        LAUNCHLOOM_API_URL: "https://api.launchloom.wrazyhq.com",
       },
       identity: { namespace: "legacy", attemptId: "test" },
       fetchImpl,
@@ -177,7 +177,7 @@ describe("generation activity environment context", () => {
           ACTIONS_ID_TOKEN_REQUEST_URL:
             "https://pipelines.actions.githubusercontent.com/token?api-version=2.0",
           ACTIONS_ID_TOKEN_REQUEST_TOKEN: "request-token",
-          LAUNCHLOOM_API_URL: "https://api.launchloom.wrazyos.com",
+          LAUNCHLOOM_API_URL: "https://api.launchloom.wrazyhq.com",
         },
         identity: { namespace: "legacy", attemptId: "test" },
         fetchImpl,

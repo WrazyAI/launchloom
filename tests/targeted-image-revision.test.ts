@@ -56,7 +56,7 @@ it("applies an exact uploaded hero request through the workflow CLI without rewr
           {
             target: "hero",
             kind: "upload",
-            url: "https://assets.launchloom.wrazyos.com/feedback/juniper/upload.webp",
+            url: "https://assets.launchloom.wrazyhq.com/feedback/juniper/upload.webp",
           },
         ],
         colors: [],
@@ -160,7 +160,7 @@ it("applies the saved hero and page background choices without a design rewrite"
           {
             target: "hero",
             kind: "upload",
-            url: "https://assets.launchloom.wrazyos.com/feedback/juniper/upload.webp",
+            url: "https://assets.launchloom.wrazyhq.com/feedback/juniper/upload.webp",
           },
         ],
         colors: [{ role: "surface", hex: "#e8d391" }],

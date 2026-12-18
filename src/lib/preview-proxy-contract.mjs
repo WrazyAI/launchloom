@@ -74,6 +74,8 @@ export function isAllowedClientSiteHost(
     return false;
   if (isAllowedPreviewHost(normalized, suffixes)) return false;
   return (
+    normalized === "launchloom.wrazyhq.com" ||
+    normalized.endsWith(".wrazyhq.com") ||
     normalized === "launchloom.wrazyos.com" ||
     normalized.endsWith(".wrazyos.com") ||
     normalized.endsWith(".pages.dev")

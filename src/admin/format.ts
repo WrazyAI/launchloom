@@ -252,6 +252,8 @@ export function safeSiteUrl(value: string | null | undefined): string | null {
   return safeHttpUrl(
     value,
     (host) =>
+      host === "launchloom.wrazyhq.com" ||
+      host.endsWith(".wrazyhq.com") ||
       host === "launchloom.wrazyos.com" ||
       host.endsWith(".wrazyos.com") ||
       host.endsWith(".pages.dev"),

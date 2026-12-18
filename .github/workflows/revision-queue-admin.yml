@@ -46,5 +46,5 @@ jobs:
           REVISION_REQUEST_ID: ${{ inputs.request_id }}
           REVISION_COORDINATOR_SECRET: ${{ secrets.REVISION_COORDINATOR_SECRET }}
           REVISION_FAILURE_REASON: ${{ inputs.reason }}
-          LAUNCHLOOM_API_URL: https://api.launchloom.wrazyos.com
+          LAUNCHLOOM_API_URL: https://api.launchloom.wrazyhq.com
         run: node scripts/revision-queue-client.mjs

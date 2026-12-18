@@ -51,7 +51,7 @@ export function createActivityTransport({
   const api = apiOrigin(
     env.OPERATIONS_API_URL ||
       env.LAUNCHLOOM_API_URL ||
-      "https://api.launchloom.wrazyos.com",
+      "https://api.launchloom.wrazyhq.com",
   );
   const audience = env.OPERATIONS_OIDC_AUDIENCE || "launchloom-operations";
   // Reuse the short-lived OIDC token across sends. Acquiring a fresh token for

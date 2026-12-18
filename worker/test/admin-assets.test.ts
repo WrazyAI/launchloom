@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import worker, { type Env } from "../src/index";
 import { serveAdminAsset } from "../src/admin/asset-handler";
 
-const origin = "https://api.launchloom.wrazyos.com";
+const origin = "https://api.launchloom.wrazyhq.com";
 const testEnv = env as unknown as Env;
 
 function accessContext(

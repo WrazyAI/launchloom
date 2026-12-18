@@ -10,7 +10,7 @@ Cloudflare Access application that predates the Neon admin-auth cutover.
 Cloudflare Access runs at the edge, before the Pages site or the Worker. A
 preview link that pointed at the raw Pages host therefore asked for the old
 Access one-time PIN. The Neon session on
-`api.launchloom.wrazyos.com` could not satisfy it because it is a different
+`api.launchloom.wrazyhq.com` could not satisfy it because it is a different
 origin and a different authentication system.
 
 Public client previews (`review-initial.<client>.pages.dev`) are not covered by
@@ -22,7 +22,7 @@ Developer-facing preview emails and the admin workspace use the authenticated
 preview entry:
 
 ```
-https://api.launchloom.wrazyos.com/admin/preview/<preview-host>/<path>?<query>
+https://api.launchloom.wrazyhq.com/admin/preview/<preview-host>/<path>?<query>
 ```
 
 1. The Worker requires an active Neon admin session and membership.

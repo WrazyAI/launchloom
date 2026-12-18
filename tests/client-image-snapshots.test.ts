@@ -7,9 +7,9 @@ import {
 } from "../scripts/client-image-snapshots.mjs";
 
 const url =
-  "https://assets.launchloom.wrazyos.com/intakes/synthetic/photo.webp";
+  "https://assets.launchloom.wrazyhq.com/intakes/synthetic/photo.webp";
 const otherUrl =
-  "https://assets.launchloom.wrazyos.com/intakes/synthetic/other.webp";
+  "https://assets.launchloom.wrazyhq.com/intakes/synthetic/other.webp";
 const image = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3ioAAAAASUVORK5CYII=",
   "base64",
@@ -20,17 +20,17 @@ describe("sealed client image snapshots", () => {
     expect(isClientImageSnapshotUrl(url)).toBe(true);
     for (const rejected of [
       "https://evil.test/intakes/synthetic/photo.webp",
-      "http://assets.launchloom.wrazyos.com/intakes/synthetic/photo.webp",
-      "https://assets.launchloom.wrazyos.com/client-replacements/synthetic/photo.webp",
-      "https://assets.launchloom.wrazyos.com/intakes/synthetic/photo.svg",
+      "http://assets.launchloom.wrazyhq.com/intakes/synthetic/photo.webp",
+      "https://assets.launchloom.wrazyhq.com/client-replacements/synthetic/photo.webp",
+      "https://assets.launchloom.wrazyhq.com/intakes/synthetic/photo.svg",
       `${url}?visitor=private`,
       `${url}#fragment`,
       `${url}#`,
       `${url}?`,
-      "https://assets.launchloom.wrazyos.com/not-intakes/%2e%2e/intakes/synthetic/photo.webp",
-      "https://assets.launchloom.wrazyos.com/intakes/../photo.webp",
-      "https://ASSETS.launchloom.wrazyos.com/intakes/synthetic/photo.webp",
-      "https://assets.launchloom.wrazyos.com:443/intakes/synthetic/photo.webp",
+      "https://assets.launchloom.wrazyhq.com/not-intakes/%2e%2e/intakes/synthetic/photo.webp",
+      "https://assets.launchloom.wrazyhq.com/intakes/../photo.webp",
+      "https://ASSETS.launchloom.wrazyhq.com/intakes/synthetic/photo.webp",
+      "https://assets.launchloom.wrazyhq.com:443/intakes/synthetic/photo.webp",
     ])
       expect(isClientImageSnapshotUrl(rejected), rejected).toBe(false);
   });
@@ -57,7 +57,7 @@ describe("sealed client image snapshots", () => {
   it.each([
     `${url}#`,
     `${url}?`,
-    "https://assets.launchloom.wrazyos.com/not-intakes/%2e%2e/intakes/synthetic/photo.webp",
+    "https://assets.launchloom.wrazyhq.com/not-intakes/%2e%2e/intakes/synthetic/photo.webp",
   ])("rejects a noncanonical sealed spelling before fetching: %s", async (value) => {
     const retrieve = vi.fn(async () => {
       throw new Error("must not fetch a noncanonical sealed URL");
@@ -120,7 +120,7 @@ describe("sealed client image snapshots", () => {
     const urls = Array.from(
       { length: 5 },
       (_, index) =>
-        `https://assets.launchloom.wrazyos.com/intakes/synthetic/set-${index}.webp`,
+        `https://assets.launchloom.wrazyhq.com/intakes/synthetic/set-${index}.webp`,
     );
     const fourMegabytes = Buffer.alloc(4 * 1024 * 1024 + 1);
     await expect(
@@ -140,7 +140,7 @@ describe("sealed client image snapshots", () => {
     const urls = Array.from(
       { length: MAX_CLIENT_IMAGE_SNAPSHOTS + 1 },
       (_, index) =>
-        `https://assets.launchloom.wrazyos.com/intakes/synthetic/many-${index}.webp`,
+        `https://assets.launchloom.wrazyhq.com/intakes/synthetic/many-${index}.webp`,
     );
     const retrieve = vi.fn(async () => {
       throw new Error("must not fetch when the request set is unbounded");
@@ -156,13 +156,13 @@ describe("sealed client image snapshots", () => {
     const retrieve: typeof fetch = async () =>
       new Response(image, { headers: { "content-type": "image/png" } });
     for (let index = 0; index < MAX_CLIENT_IMAGE_CACHE_ENTRIES + 1; index++) {
-      const current = `https://assets.launchloom.wrazyos.com/intakes/synthetic/cache-${index}.webp`;
+      const current = `https://assets.launchloom.wrazyhq.com/intakes/synthetic/cache-${index}.webp`;
       await snapshotClientImages({ hero: { image: current } }, { retrieve, cache });
     }
     expect(cache.size).toBe(MAX_CLIENT_IMAGE_CACHE_ENTRIES);
     expect(
       cache.has(
-        "https://assets.launchloom.wrazyos.com/intakes/synthetic/cache-0.webp",
+        "https://assets.launchloom.wrazyhq.com/intakes/synthetic/cache-0.webp",
       ),
     ).toBe(false);
   });

@@ -101,7 +101,7 @@ describe("feedback images", () => {
     expect(payload.ok).toBe(true);
     expect(payload.target).toBe("hero");
     expect(payload.url).toMatch(
-      /^https:\/\/assets\.launchloom\.wrazyos\.com\/feedback\/example-client\/[a-f0-9-]+-hero\.png$/u,
+      /^https:\/\/assets\.launchloom\.wrazyhq\.com\/feedback\/example-client\/[a-f0-9-]+-hero\.png$/u,
     );
     const key = new URL(payload.url).pathname.replace(/^\//u, "");
     const object = await r2Object(key);
@@ -196,7 +196,7 @@ describe("feedback images", () => {
     expect(falModel).toBe("fal-ai/minimax/image-01");
     expect(payload.model).toBe("fal-ai/minimax/image-01");
     expect(payload.images[0].url).toMatch(
-      /^https:\/\/assets\.launchloom\.wrazyos\.com\/feedback-drafts\/example-client\/[a-f0-9-]+\.png$/u,
+      /^https:\/\/assets\.launchloom\.wrazyhq\.com\/feedback-drafts\/example-client\/[a-f0-9-]+\.png$/u,
     );
     expect(payload.images[0].url).not.toContain("fal.example.test");
     const built = prompts[0] || "";
@@ -292,7 +292,7 @@ describe("feedback images", () => {
               {
                 target: "hero",
                 kind: "upload",
-                url: "https://assets.launchloom.wrazyos.com/feedback/example-client/a-hero.webp",
+                url: "https://assets.launchloom.wrazyhq.com/feedback/example-client/a-hero.webp",
               },
             ],
             colors: [{ role: "primary", hex: "#123456" }],
@@ -436,7 +436,7 @@ describe("bounded client image feedback", () => {
               {
                 target: "hero",
                 kind: "generated",
-                url: `https://assets.launchloom.wrazyos.com/${draftKey}`,
+                url: `https://assets.launchloom.wrazyhq.com/${draftKey}`,
                 prompt: "A warm workshop scene",
                 model: "fal-ai/minimax/image-01",
               },

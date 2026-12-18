@@ -150,11 +150,11 @@ describe("admin view model formatting", () => {
       relatedPreviewLink(
         {
           ...related,
-          previewUrl: "https://review-initial.client.wrazyos.com/services/",
+          previewUrl: "https://review-initial.client.wrazyhq.com/services/",
         },
         null,
       )?.href,
-    ).toBe("https://review-initial.client.wrazyos.com/services/");
+    ).toBe("https://review-initial.client.wrazyhq.com/services/");
   });
   it("does not manufacture an actor name or a zero price", () => {
     expect(formatActor(unknownActor).label).toBe("Not recorded");
@@ -315,8 +315,8 @@ describe("admin view model formatting", () => {
     expect(safeSiteUrl("https://acme.pages.dev/")).toBe(
       "https://acme.pages.dev/",
     );
-    expect(safeSiteUrl("https://launchloom.wrazyos.com/")).toBe(
-      "https://launchloom.wrazyos.com/",
+    expect(safeSiteUrl("https://launchloom.wrazyhq.com/")).toBe(
+      "https://launchloom.wrazyhq.com/",
     );
     expect(safeSiteUrl("https://acme.pages.dev/?token=secret")).toBeNull();
     expect(safeSiteUrl("javascript:window.alert(1)")).toBeNull();
@@ -332,8 +332,8 @@ describe("admin view model formatting", () => {
     ).toBe(
       "/admin/preview/abc.launchloom-pipeline-preview.pages.dev/services/",
     );
-    expect(previewHref("https://launchloom.wrazyos.com/about")).toBe(
-      "https://launchloom.wrazyos.com/about",
+    expect(previewHref("https://launchloom.wrazyhq.com/about")).toBe(
+      "https://launchloom.wrazyhq.com/about",
     );
     expect(previewHref("javascript:window.alert(1)")).toBeNull();
 
@@ -343,7 +343,7 @@ describe("admin view model formatting", () => {
       ),
     ).toBe("https://abc123.launchloom-pipeline-preview.pages.dev/");
     expect(safeFocusedPreviewUrl("https://evil.pages.dev/")).toBeNull();
-    expect(safeFocusedPreviewUrl("https://launchloom.wrazyos.com/")).toBeNull();
+    expect(safeFocusedPreviewUrl("https://launchloom.wrazyhq.com/")).toBeNull();
     expect(safeFocusedPreviewUrl(null)).toBeNull();
   });
 

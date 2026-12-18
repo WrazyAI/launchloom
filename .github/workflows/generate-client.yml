@@ -412,7 +412,7 @@ jobs:
       OPERATION_ID: ${{ inputs.operation_id }}
       # Diagnostic only. Off by default; never affects generation outcomes.
       GENERATION_ACTIVITY_ENABLED: ${{ vars.GENERATION_ACTIVITY_ENABLED || 'false' }}
-      OPERATIONS_API_URL: ${{ vars.LAUNCHLOOM_OPERATIONS_API_URL || vars.LAUNCHLOOM_API_URL || 'https://api.launchloom.wrazyos.com' }}
+      OPERATIONS_API_URL: ${{ vars.LAUNCHLOOM_OPERATIONS_API_URL || vars.LAUNCHLOOM_API_URL || 'https://api.launchloom.wrazyhq.com' }}
       OPERATIONS_OIDC_AUDIENCE: ${{ vars.OPERATIONS_OIDC_AUDIENCE || 'launchloom-operations' }}
       GH_TOKEN: ${{ secrets.LAUNCHLOOM_GITHUB_ORG_TOKEN }}
       GITHUB_ORG_TOKEN: ${{ secrets.LAUNCHLOOM_GITHUB_ORG_TOKEN }}
@@ -489,10 +489,10 @@ jobs:
       TRACK_ACTOR: ${{ github.triggering_actor }}
       TRACK_ISSUE: ${{ github.event.client_payload.issue || inputs.issue }}
       FAL_IMAGE_USD_PER_IMAGE: ${{ vars.FAL_IMAGE_USD_PER_IMAGE }}
-      LAUNCHLOOM_API_URL: https://api.launchloom.wrazyos.com
+      LAUNCHLOOM_API_URL: https://api.launchloom.wrazyhq.com
       # Developer preview emails route Access-protected previews through the
       # Neon-authenticated Worker proxy instead of the retired Access PIN.
-      LAUNCHLOOM_ADMIN_ORIGIN: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyos.com' }}
+      LAUNCHLOOM_ADMIN_ORIGIN: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyhq.com' }}
       REUSE_AUTHORED_CANDIDATES: ${{ github.event_name == 'workflow_dispatch' && inputs.reuse_authored_candidates || false }}
       REUSABLE_CANDIDATE_REPO: ${{ inputs.candidate_repository || '' }}
       PREVIEW_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.preview_only || false }}
@@ -512,7 +512,7 @@ jobs:
         id: claim
         if: ${{ inputs.operation_id != '' }}
         env:
-          OPERATIONS_API_URL: ${{ vars.LAUNCHLOOM_OPERATIONS_API_URL || vars.LAUNCHLOOM_API_URL || 'https://api.launchloom.wrazyos.com' }}
+          OPERATIONS_API_URL: ${{ vars.LAUNCHLOOM_OPERATIONS_API_URL || vars.LAUNCHLOOM_API_URL || 'https://api.launchloom.wrazyhq.com' }}
           OPERATIONS_OIDC_AUDIENCE: ${{ vars.OPERATIONS_OIDC_AUDIENCE || 'launchloom-operations' }}
           OPERATION_ID: ${{ inputs.operation_id }}
           REQUEST_ID: ${{ inputs.request_id }}
@@ -570,7 +570,7 @@ jobs:
           LAUNCHLOOM_INTAKE_ID: ${{ github.event.client_payload.issue || inputs.issue }}
           OPERATION_ID: ${{ inputs.operation_id }}
           INTAKE_ID: ${{ steps.claim.outputs.intake_id }}
-          OPERATIONS_API_URL: ${{ vars.LAUNCHLOOM_OPERATIONS_API_URL || vars.LAUNCHLOOM_API_URL || 'https://api.launchloom.wrazyos.com' }}
+          OPERATIONS_API_URL: ${{ vars.LAUNCHLOOM_OPERATIONS_API_URL || vars.LAUNCHLOOM_API_URL || 'https://api.launchloom.wrazyhq.com' }}
           OPERATIONS_OIDC_AUDIENCE: ${{ vars.OPERATIONS_OIDC_AUDIENCE || 'launchloom-operations' }}
         run: |
           if [ -n "$OPERATION_ID" ]; then
@@ -1393,7 +1393,7 @@ jobs:
             --creative-repair-session "$SESSION_ID" \
             --token-only true)
           echo "::add-mask::$TOKEN"
-          REVIEW_LINK="${LAUNCHLOOM_PLATFORM_URL:-https://launchloom.wrazyos.com}/review?token=$TOKEN"
+          REVIEW_LINK="${LAUNCHLOOM_PLATFORM_URL:-https://launchloom.wrazyhq.com}/review?token=$TOKEN"
           umask 077
           printf '%s' "$REVIEW_LINK" > "$RUNNER_TEMP/creative-repair-link"
           printf '%s' "$DIAGNOSTIC_PREVIEW_URL" > "$RUNNER_TEMP/creative-repair-preview"

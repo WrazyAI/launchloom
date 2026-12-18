@@ -145,7 +145,7 @@ describe("bounded rendered interaction evidence", () => {
   );
   it("fulfills exact sealed client images offline and records provenance hashes", async () => {
     const url =
-      "https://assets.launchloom.wrazyos.com/intakes/synthetic/photo.webp";
+      "https://assets.launchloom.wrazyhq.com/intakes/synthetic/photo.webp";
     const body = Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3ioAAAAASUVORK5CYII=",
       "base64",
@@ -189,7 +189,7 @@ describe("bounded rendered interaction evidence", () => {
 
   it("does not fulfill a snapshot for a different exact URL or non-image request", async () => {
     const url =
-      "https://assets.launchloom.wrazyos.com/intakes/synthetic/photo.webp";
+      "https://assets.launchloom.wrazyhq.com/intakes/synthetic/photo.webp";
     const body = Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3ioAAAAASUVORK5CYII=",
       "base64",
@@ -284,7 +284,7 @@ describe("bounded rendered interaction evidence", () => {
 
   it("rejects an image beacon even on the snapshotted client asset host", async () => {
     const url =
-      "https://assets.launchloom.wrazyos.com/intakes/synthetic/photo.webp";
+      "https://assets.launchloom.wrazyhq.com/intakes/synthetic/photo.webp";
     const body = Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3ioAAAAASUVORK5CYII=",
       "base64",

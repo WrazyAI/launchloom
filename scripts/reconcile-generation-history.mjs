@@ -474,7 +474,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const postImpl = async (body) => {
     const origin = new URL(
-      process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyos.com",
+      process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyhq.com",
     );
     if (
       origin.protocol !== "https:" ||

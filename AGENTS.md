@@ -267,7 +267,7 @@ in the ignored local file `/home/maigreeks/projects/launchloom/.env`:
 
 Read these values only inside the verification process. Never print, paste,
 screenshot, commit, or send them, and never copy the file into a worktree. Use
-the account to sign in at `https://api.launchloom.wrazyos.com/admin/login` when
+the account to sign in at `https://api.launchloom.wrazyhq.com/admin/login` when
 a live admin session is required. Prefer an existing signed-in browser tab; if
 the session expired, sign in again and preserve the `returnTo` path.
 

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 import type { RevisionCoordinator } from "../src/revision-coordinator";
 
-const reviewOrigin = "https://launchloom.wrazyos.com";
+const reviewOrigin = "https://launchloom.wrazyhq.com";
 const previewOrigin = "https://creative-diagnostic.example-client.pages.dev";
 const api = "https://api.launchloom.test";
 const repo = "WrazyAI/launchloom-123-example-client";
@@ -754,7 +754,7 @@ async function completedFeedbackScenario(
       {
         target: "hero",
         kind: "upload",
-        url: "https://assets.launchloom.wrazyos.com/feedback/test-client/hero.webp",
+        url: "https://assets.launchloom.wrazyhq.com/feedback/test-client/hero.webp",
       },
     ],
     colors: [{ role: "surface", hex: "#e8d391" }],

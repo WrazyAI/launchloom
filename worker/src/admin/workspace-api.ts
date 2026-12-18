@@ -104,6 +104,8 @@ function safeSiteLink(value: unknown): unknown {
   try {
     const url = new URL(value);
     const allowedHost =
+      url.hostname === "launchloom.wrazyhq.com" ||
+      url.hostname.endsWith(".wrazyhq.com") ||
       url.hostname === "launchloom.wrazyos.com" ||
       url.hostname.endsWith(".wrazyos.com") ||
       url.hostname.endsWith(".pages.dev");

@@ -698,6 +698,8 @@ function safeGenerationUrl(value: unknown) {
     const allowed =
       host === "github.com" ||
       host.endsWith(".pages.dev") ||
+      host === "launchloom.wrazyhq.com" ||
+      host.endsWith(".wrazyhq.com") ||
       host === "launchloom.wrazyos.com" ||
       host.endsWith(".wrazyos.com");
     url.username = "";

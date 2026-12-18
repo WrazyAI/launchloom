@@ -1890,7 +1890,7 @@ if (
       await publishAgentRunEvidence(evidence, {
         apiUrl:
           process.env.LAUNCHLOOM_API_URL ||
-          "https://api.launchloom.wrazyos.com",
+          "https://api.launchloom.wrazyhq.com",
         secret: process.env.REVISION_COORDINATOR_SECRET,
       });
       console.log("failed_run_evidence=recorded");
@@ -1918,7 +1918,7 @@ if (
         observation: tracking.observation,
         site: dependencies.site,
         api: (
-          process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyos.com"
+          process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyhq.com"
         ).replace(/\/$/u, ""),
         secret: process.env.GENERATION_TRACKING_SECRET,
       }).catch(() => false);

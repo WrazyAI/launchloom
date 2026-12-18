@@ -57,7 +57,7 @@ const html = await readFile(onboardingPage, "utf8");
 if (!/<meta\s+name="robots"\s+content="noindex, nofollow"/iu.test(html)) {
   throw new Error("The onboarding page must remain noindex and nofollow.");
 }
-if (/<a\b[^>]*href="(?:\/|https?:\/\/launchloom\.wrazyos\.com)/iu.test(html)) {
+if (/<a\b[^>]*href="(?:\/|https?:\/\/launchloom\.wrazyhq\.com)/iu.test(html)) {
   throw new Error(
     "The onboarding page must not link to the public LaunchLoom site.",
   );

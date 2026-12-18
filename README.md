@@ -130,7 +130,7 @@ GitHub Actions is the production automation control plane; most deploy credentia
 | Production Sentry | `PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` |
 | Optional features | `FAL_KEY` (contextual imagery), `GENERATION_TRACKING_SECRET` (ledger ingestion), `TURNSTILE_SECRET_KEY` (form challenge) |
 
-The Worker is deployed to `api.launchloom.wrazyos.com`, client media uses `assets.launchloom.wrazyos.com`, and the invite-only page is at `launchloom-onboarding.pages.dev/onboard/`. Provider and model knobs (including `CREATIVE_EXPERIENCE_MODEL`, `FAL_IMAGE_MODEL` and SEO spend caps) are configured in [`generate-client.yml`](.github/workflows/generate-client.yml). Production creative defaults to `openai/gpt-6-luna`, with a frozen reasoning effort for the author/repair session; the structured site-config lane defaults to `z-ai/glm-5.3-flash`.
+The Worker is deployed to `api.launchloom.wrazyhq.com`, client media uses `assets.launchloom.wrazyhq.com`, and the invite-only page is at `launchloom-onboarding.pages.dev/onboard/`. Provider and model knobs (including `CREATIVE_EXPERIENCE_MODEL`, `FAL_IMAGE_MODEL` and SEO spend caps) are configured in [`generate-client.yml`](.github/workflows/generate-client.yml). Production creative defaults to `openai/gpt-6-luna`, with a frozen reasoning effort for the author/repair session; the structured site-config lane defaults to `z-ai/glm-5.3-flash`.
 
 ### Initial deployment and validation
 

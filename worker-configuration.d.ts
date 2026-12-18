@@ -3,8 +3,8 @@
 interface __BaseEnv_Env {
 	ASSETS: R2Bucket;
 	ADMIN_STATIC: Fetcher;
-	ASSET_BASE_URL: "https://assets.launchloom.wrazyos.com";
-	PLATFORM_ORIGINS: "https://api.launchloom.wrazyos.com,https://launchloom-bhl.pages.dev,https://launchloom.wrazyos.com";
+	ASSET_BASE_URL: "https://assets.launchloom.wrazyhq.com";
+	PLATFORM_ORIGINS: "https://api.launchloom.wrazyhq.com,https://launchloom-bhl.pages.dev,https://launchloom.wrazyhq.com";
 	REVISION_COORDINATOR: DurableObjectNamespace<import("./worker/src/index").RevisionCoordinator>;
 	ONBOARDING_INVITES: DurableObjectNamespace<import("./worker/src/index").OnboardingInvites>;
 	GENERATION_LEDGER: DurableObjectNamespace<import("./worker/src/index").GenerationLedger>;

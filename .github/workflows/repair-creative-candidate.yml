@@ -29,10 +29,10 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       LAUNCHLOOM_FROM_EMAIL: ${{ vars.LAUNCHLOOM_FROM_EMAIL }}
       LAUNCHLOOM_DEVELOPER_EMAIL: ${{ vars.LAUNCHLOOM_DEVELOPER_EMAIL }}
-      LAUNCHLOOM_API_URL: https://api.launchloom.wrazyos.com
+      LAUNCHLOOM_API_URL: https://api.launchloom.wrazyhq.com
       # Developer preview emails route Access-protected previews through the
       # Neon-authenticated Worker proxy instead of the retired Access PIN.
-      LAUNCHLOOM_ADMIN_ORIGIN: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyos.com' }}
+      LAUNCHLOOM_ADMIN_ORIGIN: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyhq.com' }}
     steps:
       - uses: actions/checkout@v5
       - name: Verify OpenCode Go credential
@@ -227,7 +227,7 @@ jobs:
           CLIENT_DIR: ${{ steps.client.outputs.dir }}
           SITE_ID: ${{ steps.input.outputs.site_id }}
           CANDIDATE: ${{ steps.input.outputs.candidate }}
-          LAUNCHLOOM_API_URL: https://api.launchloom.wrazyos.com
+          LAUNCHLOOM_API_URL: https://api.launchloom.wrazyhq.com
         run: |
           cd "$CLIENT_DIR"
           LOCK_SHA=$(sha256sum package-lock.json | cut -d' ' -f1)
@@ -279,7 +279,7 @@ jobs:
         env:
           CLIENT_DIR: ${{ steps.client.outputs.dir }}
           CANDIDATE: ${{ steps.input.outputs.candidate }}
-          LAUNCHLOOM_API_URL: https://api.launchloom.wrazyos.com
+          LAUNCHLOOM_API_URL: https://api.launchloom.wrazyhq.com
           LAUNCHLOOM_TEST_PAGES_PROJECT: ${{ vars.LAUNCHLOOM_TEST_PAGES_PROJECT || 'launchloom-pipeline-preview' }}
           CLOUDFLARE_ACCESS_CLIENT_ID: ${{ secrets.CLOUDFLARE_ACCESS_CLIENT_ID }}
           CLOUDFLARE_ACCESS_CLIENT_SECRET: ${{ secrets.CLOUDFLARE_ACCESS_CLIENT_SECRET }}
@@ -335,7 +335,7 @@ jobs:
             --creative-repair-session "$OVERRIDE_SESSION_ID" \
             --token-only true)
           echo "::add-mask::$TOKEN"
-          REVIEW_URL="${LAUNCHLOOM_PLATFORM_URL:-https://launchloom.wrazyos.com}/review?token=$TOKEN"
+          REVIEW_URL="${LAUNCHLOOM_PLATFORM_URL:-https://launchloom.wrazyhq.com}/review?token=$TOKEN"
           SEND_ANYWAY_URL="$DIAGNOSTIC_URL?review=$TOKEN"
           FINDINGS=$(jq -c '.findings // []' .launchloom/creative-recovery.json)
           SESSION_JSON=$(jq -n \
@@ -382,7 +382,7 @@ jobs:
             ORIGINS="$PREVIEW_URL,https://$SITE_ID.pages.dev"
             TOKEN=$(node "$GITHUB_WORKSPACE/scripts/create-review-link.mjs" --stage developer --repo "$CLIENT_REPO" --pr "$CLIENT_PR" --sha "$(git rev-parse HEAD)" --site "$SITE_ID" --email "$LAUNCHLOOM_DEVELOPER_EMAIL" --client-email "$CLIENT_EMAIL" --feedback-issue "$FEEDBACK_ISSUE" --origins "$ORIGINS" --preview-url "$PREVIEW_URL" --token-only true)
             echo "::add-mask::$TOKEN"
-            REVIEW_URL="${LAUNCHLOOM_PLATFORM_URL:-https://launchloom.wrazyos.com}/review?token=$TOKEN"
+            REVIEW_URL="${LAUNCHLOOM_PLATFORM_URL:-https://launchloom.wrazyhq.com}/review?token=$TOKEN"
             OUTCOME=passed
             RESULT_PREVIEW="$PREVIEW_URL"
             RESULT_REVIEW="$REVIEW_URL"
