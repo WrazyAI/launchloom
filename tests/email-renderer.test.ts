@@ -322,7 +322,7 @@ describe("LaunchLoom email link safety", () => {
     const official = run({});
     expect(official.ok).toBe(true);
     expect(official.stdout).toMatch(
-      /^https:\/\/launchloom\.wrazyos\.com\/review\?token=/u,
+      /^https:\/\/launchloom\.wrazyhq\.com\/review\?token=/u,
     );
   });
 });

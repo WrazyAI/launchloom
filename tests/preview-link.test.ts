@@ -8,7 +8,7 @@ import {
 
 const previewHost = "63ae786d.launchloom-pipeline-preview.pages.dev";
 const previewUrl = `https://${previewHost}/services/?review=token`;
-const adminOrigin = "https://api.launchloom.wrazyos.com";
+const adminOrigin = "https://api.launchloom.wrazyhq.com";
 
 describe("preview link resolution", () => {
   it("builds an authenticated Worker URL that preserves the preview path and query", () => {

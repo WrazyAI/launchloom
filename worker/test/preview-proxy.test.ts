@@ -18,7 +18,7 @@ import {
 } from "../src/preview-proxy";
 
 const previewHost = "63ae786d.launchloom-pipeline-preview.pages.dev";
-const adminOrigin = "https://api.launchloom.wrazyos.com";
+const adminOrigin = "https://api.launchloom.wrazyhq.com";
 const previewOrigin = "https://preview.example.test";
 const previewSecret = "preview-proxy-test-secret";
 const proxyEnv = {
@@ -69,7 +69,7 @@ describe("preview proxy links", () => {
     expect(
       parsePreviewProxyTarget(
         new URL(
-          `https://api.launchloom.wrazyos.com/admin/preview/${previewHost}/about`,
+          `https://api.launchloom.wrazyhq.com/admin/preview/${previewHost}/about`,
         ),
       ),
     ).toEqual({ host: previewHost, path: "/about" });
@@ -78,7 +78,7 @@ describe("preview proxy links", () => {
     expect(
       parsePreviewProxyTarget(
         new URL(
-          `https://api.launchloom.wrazyos.com/admin/preview/${token}/${previewHost}/about`,
+          `https://api.launchloom.wrazyhq.com/admin/preview/${token}/${previewHost}/about`,
         ),
       ),
     ).toEqual({ host: previewHost, path: "/about", token });
@@ -86,35 +86,35 @@ describe("preview proxy links", () => {
     expect(
       parsePreviewProxyTarget(
         new URL(
-          "https://api.launchloom.wrazyos.com/admin/preview/evil.example/about",
+          "https://api.launchloom.wrazyhq.com/admin/preview/evil.example/about",
         ),
       ),
     ).toBeNull();
     expect(
       parsePreviewProxyTarget(
         new URL(
-          "https://api.launchloom.wrazyos.com/admin/preview/evil.pages.dev/about",
+          "https://api.launchloom.wrazyhq.com/admin/preview/evil.pages.dev/about",
         ),
       ),
     ).toBeNull();
     expect(
       parsePreviewProxyTarget(
         new URL(
-          "https://api.launchloom.wrazyos.com/admin/preview/evil.pages.dev.evil.example/about",
+          "https://api.launchloom.wrazyhq.com/admin/preview/evil.pages.dev.evil.example/about",
         ),
       ),
     ).toBeNull();
     expect(
       parsePreviewProxyTarget(
         new URL(
-          "https://api.launchloom.wrazyos.com/admin/preview/pages.dev/about",
+          "https://api.launchloom.wrazyhq.com/admin/preview/pages.dev/about",
         ),
       ),
     ).toBeNull();
     expect(
       parsePreviewProxyTarget(
         new URL(
-          "https://api.launchloom.wrazyos.com/admin/preview/63ae786d.launchloom-pipeline-preview.pages.dev%2Fevil/about",
+          "https://api.launchloom.wrazyhq.com/admin/preview/63ae786d.launchloom-pipeline-preview.pages.dev%2Fevil/about",
         ),
       ),
     ).toBeNull();

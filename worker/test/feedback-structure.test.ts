@@ -9,7 +9,7 @@ import {
   sanitizeFeedbackStructure,
 } from "../src/feedback-structure";
 
-const ASSET_BASE = "https://assets.launchloom.wrazyos.com";
+const ASSET_BASE = "https://assets.launchloom.wrazyhq.com";
 
 describe("feedback structure sanitization", () => {
   it("accepts uploads, generated drafts, and palette choices", () => {

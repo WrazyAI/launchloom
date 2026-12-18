@@ -19,7 +19,7 @@ describe("rendered revision image acceptance", () => {
     expect(revisionImageMatches({ ...image, placement: "" }, artifact, page)).toBe(false);
   });
   it("also checks client replacement assets in their requested placement", () => {
-    const url = "https://assets.launchloom.wrazyos.com/client-replacements/juniper/hero.webp";
+    const url = "https://assets.launchloom.wrazyhq.com/client-replacements/juniper/hero.webp";
     expect(revisionImageMatches({ ...image, src: url }, { type: "asset", placement: "hero", url }, page)).toBe(true);
     expect(revisionImageMatches({ ...image, src: url, placement: "section gallery" }, { type: "asset", placement: "hero", url }, page)).toBe(false);
   });

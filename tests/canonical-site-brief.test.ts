@@ -57,7 +57,7 @@ describe("canonical site brief compilation", () => {
         brandNotes: "Forest green and straightforward",
         brandColor: "#245a46",
         assets: {
-          logo: "https://assets.launchloom.wrazyos.com/submission/logo.png",
+          logo: "https://assets.launchloom.wrazyhq.com/submission/logo.png",
         },
         leadEmail: "leads@example.test",
       },
@@ -155,11 +155,11 @@ describe("canonical site brief compilation", () => {
     ).toEqual(["client_confirmed", "client_confirmed"]);
     expect(brief.brand.primaryColor).toBe("#245a46");
     expect(brief.verifiedAssets.logo).toMatchObject({
-      url: "https://assets.launchloom.wrazyos.com/submission/logo.png",
+      url: "https://assets.launchloom.wrazyhq.com/submission/logo.png",
       provenance: "client_supplied_asset",
     });
     expect(brief.assets.logo).toBe(
-      "https://assets.launchloom.wrazyos.com/submission/logo.png",
+      "https://assets.launchloom.wrazyhq.com/submission/logo.png",
     );
     expect(
       brief.seoResearch.pageMap.some((page) => page.service === "Roof Repair"),

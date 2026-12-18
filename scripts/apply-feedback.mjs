@@ -16,7 +16,7 @@ import { createCreativeRepairScopeDeclaration } from "./creative-revision-scope.
 
 import { bindCreativePalette } from "./creative-palette-bindings.mjs";
 
-const DEFAULT_ASSET_BASE_URL = "https://assets.launchloom.wrazyos.com";
+const DEFAULT_ASSET_BASE_URL = "https://assets.launchloom.wrazyhq.com";
 
 const [repo, pr, configPath] = [
   process.env.CLIENT_REPO,

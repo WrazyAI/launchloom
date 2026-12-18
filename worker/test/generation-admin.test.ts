@@ -3,7 +3,7 @@ import { SELF } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import worker, { type Env } from "../src/index";
 
-const apiOrigin = "https://api.launchloom.wrazyos.com";
+const apiOrigin = "https://api.launchloom.wrazyhq.com";
 const secret = "test-generation-tracking-secret";
 const testEnv = env as unknown as Env;
 

@@ -28,7 +28,7 @@ const creativeRepairSessionId = String(args["creative-repair-session"] || "")
   .toLowerCase();
 const previewUrl = String(args["preview-url"] || "").trim();
 const base = (
-  process.env.LAUNCHLOOM_PLATFORM_URL || "https://launchloom.wrazyos.com"
+  process.env.LAUNCHLOOM_PLATFORM_URL || "https://launchloom.wrazyhq.com"
 ).replace(/\/$/, "");
 if (!isPublicHttpsUrl(base)) {
   throw new Error(

@@ -375,7 +375,7 @@ export async function captureRenderedInteractionEvidence({
           contentType: type,
           headers: initialDocument
             ? {
-                "content-security-policy": `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:${imageSnapshots.size ? " https://assets.launchloom.wrazyos.com" : ""}; font-src 'self' data:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'`,
+                "content-security-policy": `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:${imageSnapshots.size ? " https://assets.launchloom.wrazyhq.com https://assets.launchloom.wrazyos.com" : ""}; font-src 'self' data:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'`,
               }
             : {},
         });

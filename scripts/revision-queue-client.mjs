@@ -5,7 +5,7 @@ const repo = String(process.env.CLIENT_REPO || "").trim();
 const requestId = String(process.env.REVISION_REQUEST_ID || "").trim();
 const secret = String(process.env.REVISION_COORDINATOR_SECRET || "");
 const api = String(
-  process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyos.com",
+  process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyhq.com",
 ).replace(/\/$/, "");
 
 if (!action || !repo || !requestId || !secret)

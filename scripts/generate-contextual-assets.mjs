@@ -558,7 +558,7 @@ function sealedCreativeAsset(value) {
   if (!url) return "";
   if (url.startsWith("/") && !url.startsWith("//")) return url;
   if (/^data:image\/(?:png|jpeg|webp|avif);base64,/iu.test(url)) return url;
-  if (/^https:\/\/assets\.launchloom\.wrazyos\.com\//u.test(url)) return url;
+  if (/^https:\/\/assets\.launchloom\.(?:wrazyhq|wrazyos)\.com\//u.test(url)) return url;
   return "";
 }
 

@@ -5,7 +5,7 @@ import worker, { type Env } from "../src/index";
 import type { OnboardingInvites } from "../src/onboarding-invites";
 import { network } from "./network";
 
-const apiOrigin = "https://api.launchloom.wrazyos.com";
+const apiOrigin = "https://api.launchloom.wrazyhq.com";
 const testEnv = env as unknown as Env;
 const inviteNamespace = (env as unknown as {
   ONBOARDING_INVITES: DurableObjectNamespace<OnboardingInvites>;

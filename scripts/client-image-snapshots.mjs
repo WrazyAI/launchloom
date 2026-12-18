@@ -6,7 +6,10 @@ export const MAX_CLIENT_IMAGE_SET_BYTES = 20 * 1024 * 1024;
 export const MAX_CLIENT_IMAGE_CACHE_ENTRIES = 64;
 export const MAX_CLIENT_IMAGE_CACHE_BYTES = 64 * 1024 * 1024;
 const CLIENT_IMAGE_TIMEOUT_MS = 15_000;
-const ALLOWED_ORIGIN = "https://assets.launchloom.wrazyos.com";
+const ALLOWED_ORIGINS = new Set([
+  "https://assets.launchloom.wrazyhq.com",
+  "https://assets.launchloom.wrazyos.com",
+]);
 const ALLOWED_PATH =
   /^\/intakes\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.(?:png|webp|jpg|jpeg|avif)$/iu;
 const RASTER_MIME = /^image\/(?:png|webp|jpeg|avif)$/u;
@@ -18,7 +21,7 @@ export function isClientImageSnapshotUrl(value) {
     const canonical = `${url.origin}${url.pathname}`;
     return (
       value === canonical &&
-      url.origin === ALLOWED_ORIGIN &&
+      ALLOWED_ORIGINS.has(url.origin) &&
       !url.username &&
       !url.password &&
       !url.search &&
@@ -32,7 +35,7 @@ export function isClientImageSnapshotUrl(value) {
 
 function hasAllowedAssetOrigin(value) {
   try {
-    return new URL(value).origin === ALLOWED_ORIGIN;
+    return ALLOWED_ORIGINS.has(new URL(value).origin);
   } catch {
     return false;
   }

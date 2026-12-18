@@ -1,10 +1,10 @@
 # Admin auth compatibility (Neon same-origin sessions)
 
 **Status: production Neon cutover is enabled on the branded origin
-`https://api.launchloom.wrazyos.com`.** The Worker uses a dedicated
+`https://api.launchloom.wrazyhq.com`.** The Worker uses a dedicated
 least-privilege production database role; David's verified owner account reached
 `/workspace/me` and `/workspace/team` in a real production Chromium sign-in. The
-public `https://launchloom.wrazyos.com/admin/` entry is live and redirects to the
+public `https://launchloom.wrazyhq.com/admin/` entry is live and redirects to the
 branded Worker login; production WebKit sign-in and password-settings proof
 passed. The obsolete Cloudflare Access application on the old admin path was
 removed after backing up its app and policy configuration. Remaining release
@@ -215,7 +215,7 @@ Completed before and during the Worker-origin cutover:
 6. A canonical password-reset request accepted by the provider on the deployed
    Worker origin.
 7. Public branded `/admin` redirect live at
-   `https://launchloom.wrazyos.com/admin/`.
+   `https://launchloom.wrazyhq.com/admin/`.
 8. Production WebKit sign-in and password-settings proof on the deployed Worker.
 9. Bounded retained-history reconciliation dry run and authorized write. Both
    completed with 0 eligible attempts and no fabricated routing or actor data.

@@ -54,9 +54,9 @@ describe("revision operations", () => {
   it("requires bounded client copy, fact, and asset changes in rendered output", () => {
     const draft = config();
     const assetUrl =
-      "https://assets.launchloom.wrazyos.com/client-replacements/logo-001.png";
+      "https://assets.launchloom.wrazyhq.com/client-replacements/logo-001.png";
     const photoUrl =
-      "https://assets.launchloom.wrazyos.com/client-replacements/photo-one-001.jpg";
+      "https://assets.launchloom.wrazyhq.com/client-replacements/photo-one-001.jpg";
     draft.copy.heroHeading = "A clear path";
     const planned = applyBoundedClientFeedback(draft, [
       '[Text/factual correction] Replace text "Clear care" with "Care that listens"',
@@ -1859,7 +1859,7 @@ describe("client replacement artifacts", () => {
         {
           kind: "replace_asset",
           slot: "photoOne",
-          url: "https://assets.launchloom.wrazyos.com/client-replacements/site/1/a/hero.webp",
+          url: "https://assets.launchloom.wrazyhq.com/client-replacements/site/1/a/hero.webp",
         },
         {
           kind: "update_design_token",
@@ -1874,7 +1874,7 @@ describe("client replacement artifacts", () => {
     expect(artifacts).toEqual([
       {
         type: "asset",
-        url: "https://assets.launchloom.wrazyos.com/client-replacements/site/1/a/hero.webp",
+        url: "https://assets.launchloom.wrazyhq.com/client-replacements/site/1/a/hero.webp",
         route: "/",
         placement: "hero",
         slot: "photoOne",

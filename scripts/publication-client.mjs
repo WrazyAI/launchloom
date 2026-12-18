@@ -30,7 +30,7 @@ export async function coordinatePublication(
       "Publication action, repository, operation ID, and coordinator secret are required.",
     );
   const api = (
-    env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyos.com"
+    env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyhq.com"
   ).replace(/\/$/u, "");
   const runId =
     env.PUBLICATION_RUN_ID || `${env.GITHUB_RUN_ID}:${env.GITHUB_RUN_ATTEMPT}`;

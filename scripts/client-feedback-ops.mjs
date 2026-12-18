@@ -65,7 +65,8 @@ function signedReplacementUrl(value) {
     const url = new URL(String(value || ""));
     if (
       url.protocol !== "https:" ||
-      url.hostname !== "assets.launchloom.wrazyos.com" ||
+      (url.hostname !== "assets.launchloom.wrazyhq.com" &&
+        url.hostname !== "assets.launchloom.wrazyos.com") ||
       !url.pathname.startsWith("/client-replacements/") ||
       url.username ||
       url.password ||

@@ -626,7 +626,7 @@ describe("focused pipeline orchestration", () => {
       to: "developer@example.com",
       from: "sender@example.com",
       key: "test-key",
-      adminOrigin: "https://api.launchloom.wrazyos.com",
+      adminOrigin: "https://api.launchloom.wrazyhq.com",
       probe: async () =>
         new Response(null, {
           status: 302,
@@ -644,7 +644,7 @@ describe("focused pipeline orchestration", () => {
     });
 
     expect(payload.text).toContain(
-      "Diagnostic preview: https://api.launchloom.wrazyos.com/admin/preview/63ae786d.launchloom-pipeline-preview.pages.dev/",
+      "Diagnostic preview: https://api.launchloom.wrazyhq.com/admin/preview/63ae786d.launchloom-pipeline-preview.pages.dev/",
     );
     expect(payload.text).not.toContain(
       "Diagnostic preview: https://63ae786d.launchloom-pipeline-preview.pages.dev",

@@ -36,7 +36,7 @@ jobs:
       REVISION_QUEUE_ACTION: ${{ inputs.action == 'dismiss' && 'dismiss' || 'resume' }}
       REVISION_FAILURE_REASON: ${{ inputs.reason }}
       REVISION_COORDINATOR_SECRET: ${{ secrets.REVISION_COORDINATOR_SECRET }}
-      LAUNCHLOOM_API_URL: https://api.launchloom.wrazyos.com
+      LAUNCHLOOM_API_URL: https://api.launchloom.wrazyhq.com
     steps:
       - uses: actions/checkout@v5
         with:

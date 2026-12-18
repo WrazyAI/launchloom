@@ -9,7 +9,7 @@
    trailing slash. The invitation manager creates one-use links under that
    origin.
 2. Create a Cloudflare Access application covering the Worker host
-   `api.launchloom.wrazyos.com` and protect both paths:
+   `api.launchloom.wrazyhq.com` and protect both paths:
    `/admin/onboarding-invites*` and `/api/admin/onboarding-invites*`.
 3. Set the same Access application audience in the GitHub variable
    `ONBOARDING_ACCESS_AUD`. Set `ONBOARDING_ADMIN_EMAILS` to a comma-separated
@@ -27,7 +27,7 @@ API custom domain, and Pages certificate are active.
 
 ## Creating and using invitations
 
-Open `https://api.launchloom.wrazyos.com/admin/onboarding-invites` while signed
+Open `https://api.launchloom.wrazyhq.com/admin/onboarding-invites` while signed
 in through the allowlisted Access identity. Create a link, optionally bind it
 to the preview email, then copy and send that link directly to the client.
 The link token is placed in the URL fragment, validated by the Worker, and

@@ -7,7 +7,7 @@ import {
   buildAttemptEvents,
 } from "./generation-tracking-contract.mjs";
 
-const DEFAULT_API_URL = "https://api.launchloom.wrazyos.com";
+const DEFAULT_API_URL = "https://api.launchloom.wrazyhq.com";
 /**
  * Opaque stable keys, controlled fields only. Legacy content is never forwarded.
  * @param {string} attemptId

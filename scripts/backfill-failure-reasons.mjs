@@ -113,7 +113,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const limit = Number(value("limit") || 20);
   const dryRun = args.includes("--dry-run");
   const api = (
-    process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyos.com"
+    process.env.LAUNCHLOOM_API_URL || "https://api.launchloom.wrazyhq.com"
   ).replace(/\/$/u, "");
   const secret = process.env.GENERATION_TRACKING_SECRET || "";
   if (!dryRun && !secret) throw new Error("tracking secret required");

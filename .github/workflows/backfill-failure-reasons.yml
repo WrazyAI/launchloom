@@ -43,7 +43,7 @@ jobs:
       - name: Backfill bounded failure evidence
         env:
           GH_TOKEN: ${{ github.token }}
-          LAUNCHLOOM_API_URL: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyos.com' }}
+          LAUNCHLOOM_API_URL: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyhq.com' }}
           GENERATION_TRACKING_SECRET: ${{ inputs.dry_run == false && secrets.GENERATION_TRACKING_SECRET || '' }}
         run: |
           ARGS=(--limit "${{ inputs.limit }}")

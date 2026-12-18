@@ -56,7 +56,7 @@ jobs:
       - name: Bounded metadata reconciliation with trusted default-branch code
         env:
           GH_TOKEN: ${{ github.token }}
-          LAUNCHLOOM_API_URL: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyos.com' }}
+          LAUNCHLOOM_API_URL: ${{ vars.ADMIN_PUBLIC_ORIGIN || 'https://api.launchloom.wrazyhq.com' }}
           GENERATION_TRACKING_SECRET: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run' || github.event.inputs.dry_run == 'false') && secrets.GENERATION_TRACKING_SECRET || '' }}
           RECONCILE_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run || 'false' }}
           RECONCILE_MODE: ${{ github.event.inputs.mode || 'incremental' }}
