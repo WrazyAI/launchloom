@@ -257,6 +257,7 @@ describe("Neon same-origin session adapter", () => {
       { ADMIN_AUTH_MODE: "neon", NEON_AUTH_BASE_URL: authOrigin, NEON_AUTH_COOKIE_SECRET: "short", ADMIN_PUBLIC_ORIGIN: publicOrigin },
       { ADMIN_AUTH_MODE: "neon", NEON_AUTH_BASE_URL: "http://auth.example.test", NEON_AUTH_COOKIE_SECRET: cookieSecret, ADMIN_PUBLIC_ORIGIN: publicOrigin },
       { ADMIN_AUTH_MODE: "neon", NEON_AUTH_BASE_URL: authOrigin, NEON_AUTH_COOKIE_SECRET: cookieSecret, ADMIN_PUBLIC_ORIGIN: "https://api.example.test/admin" },
+      { ADMIN_AUTH_MODE: "neon", NEON_AUTH_BASE_URL: authOrigin, NEON_AUTH_COOKIE_SECRET: cookieSecret, ADMIN_PUBLIC_ORIGIN: publicOrigin, ADMIN_LEGACY_ORIGINS: "https://legacy.example.test/admin" },
     ];
 
     for (const config of cases) {
@@ -476,6 +477,79 @@ describe("Neon same-origin session adapter", () => {
     expect(forwarded[1]).toMatchObject({ callbackURL: "/admin/onboarding-invites" });
   });
 
+  it("accepts a configured legacy admin origin for auth, callbacks, and session reads", async () => {
+    const legacyOrigin = "https://legacy-api.example.test";
+    const forwarded: Array<{ origin: string | null; body: Record<string, unknown> }> = [];
+    const sessionOrigins: Array<string | null> = [];
+    network.use(
+      http.post(`${authOrigin}/request-password-reset`, async ({ request: providerRequest }) => {
+        forwarded.push({
+          origin: providerRequest.headers.get("origin"),
+          body: (await providerRequest.json()) as Record<string, unknown>,
+        });
+        return HttpResponse.json({ status: true });
+      }),
+      http.get(`${authOrigin}/get-session`, ({ request: providerRequest }) => {
+        sessionOrigins.push(providerRequest.headers.get("origin"));
+        return HttpResponse.json(sessionPayload());
+      }),
+    );
+
+    const legacyEnv = neonEnv({ ADMIN_LEGACY_ORIGINS: legacyOrigin });
+    const reset = await proxyAdminAuth(
+      new Request(`${legacyOrigin}${sessionPath}/request-password-reset`, {
+        method: "POST",
+        headers: {
+          Origin: legacyOrigin,
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": syntheticAddress(),
+        },
+        body: JSON.stringify({ email: "owner@example.test" }),
+      }),
+      legacyEnv,
+    );
+    expect(reset.status).toBe(200);
+    expect(forwarded[0]).toMatchObject({
+      origin: legacyOrigin,
+      body: { redirectTo: `${legacyOrigin}/admin/onboarding-invites` },
+    });
+
+    const session = await readNeonSession(
+      new Request(`${legacyOrigin}/admin/onboarding-invites`, {
+        headers: { Cookie: `${sessionCookieName}=opaque-session` },
+      }),
+      legacyEnv,
+    );
+    expect(session.session?.email).toBe("owner@example.test");
+    expect(sessionOrigins).toEqual([legacyOrigin]);
+
+    const mismatchedOrigin = await proxyAdminAuth(
+      new Request(`${legacyOrigin}${sessionPath}/sign-in/email`, {
+        ...jsonBody({ email: "owner@example.test", password: "password" }),
+        headers: {
+          Origin: publicOrigin,
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": syntheticAddress(),
+        },
+      }),
+      legacyEnv,
+    );
+    expect(mismatchedOrigin.status).toBe(403);
+
+    const untrusted = await proxyAdminAuth(
+      new Request("https://untrusted.example.test/api/admin/onboarding-invites/auth/sign-in/email", {
+        ...jsonBody({ email: "owner@example.test", password: "password" }),
+        headers: {
+          Origin: "https://untrusted.example.test",
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": syntheticAddress(),
+        },
+      }),
+      legacyEnv,
+    );
+    expect(untrusted.status).toBe(404);
+  });
+
   it("rejects cross-origin, originless, and oversized mutations before upstream", async () => {
     let providerCalls = 0;
     network.use(
@@ -651,6 +725,36 @@ describe("Neon same-origin session adapter", () => {
     const body = await response.text();
     expect(body).toContain("dependency_unavailable");
     expect(body).not.toContain("provider internal detail");
+  });
+
+  it("accepts legacy-host admin authentication through the Worker route", async () => {
+    const legacyOrigin = "https://api.launchloom.wrazyos.com";
+    network.use(
+      http.post(`${authOrigin}/sign-in/email`, () =>
+        HttpResponse.json(
+          { ok: true },
+          { headers: [["Set-Cookie", `${sessionCookieName}=legacy-session; Path=/; HttpOnly; Secure`]] },
+        ),
+      ),
+    );
+    const response = await worker.fetch(
+      new Request(`${legacyOrigin}${sessionPath}/sign-in/email`, {
+        method: "POST",
+        headers: {
+          Origin: legacyOrigin,
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": syntheticAddress(),
+        },
+        body: JSON.stringify({ email: "owner@example.test", password: "password" }),
+      }),
+      {
+        ...(env as unknown as Env),
+        ...neonEnv({ ADMIN_LEGACY_ORIGINS: legacyOrigin }),
+      },
+      {} as ExecutionContext,
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.getSetCookie().some((cookie) => cookie.includes(`${sessionCookieName}=legacy-session`))).toBe(true);
   });
 
   it("keeps the auth route closed unless neon mode is explicit", async () => {

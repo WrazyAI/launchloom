@@ -142,6 +142,7 @@ export interface Env {
   NEON_AUTH_BASE_URL?: string;
   NEON_AUTH_COOKIE_SECRET?: string;
   ADMIN_PUBLIC_ORIGIN?: string;
+  ADMIN_LEGACY_ORIGINS?: string;
   ADMIN_DATABASE_URL?: string;
   OPERATIONS_DATABASE_URL?: string;
   OPERATIONS_RECONCILE_MODE?: string;

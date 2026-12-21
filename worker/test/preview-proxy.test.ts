@@ -273,6 +273,27 @@ describe("API-origin preview entry", () => {
     );
   });
 
+  it("keeps legacy-host preview links on the legacy login origin", async () => {
+    const legacyOrigin = "https://api.launchloom.wrazyos.com";
+    const response = await handlePreviewProxy(
+      new Request(`${legacyOrigin}/admin/preview/${previewHost}/services/?x=1`),
+      proxyEnv,
+      {} as ExecutionContext,
+      {
+        authorize: async () => {
+          throw new AdminAuthError("signed_out");
+        },
+      },
+    );
+
+    expect(response.status).toBe(303);
+    expect(response.headers.get("Location")).toBe(
+      `/admin/login?returnTo=${encodeURIComponent(
+        `/admin/preview/${previewHost}/services/?x=1`,
+      )}`,
+    );
+  });
+
   it("redirects an authorized admin to the preview origin with a token", async () => {
     const response = await handlePreviewProxy(
       new Request(`${adminOrigin}/admin/preview/${previewHost}/services/?x=1`),
