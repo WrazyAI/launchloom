@@ -69,5 +69,6 @@
     "ASSET_BASE_URL": "https://assets.launchloom.wrazyhq.com",
     "PLATFORM_ORIGINS": "https://api.launchloom.wrazyhq.com,https://launchloom-bhl.pages.dev,https://launchloom.wrazyhq.com,https://api.launchloom.wrazyos.com,https://launchloom.wrazyos.com",
     "PREVIEW_ORIGIN": "https://launchloom-api.dark-sound-e4eb.workers.dev",
+    "ADMIN_LEGACY_ORIGINS": "https://api.launchloom.wrazyos.com",
   },
 }
