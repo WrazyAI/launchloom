@@ -181,8 +181,7 @@ export async function auditRouteContent({
           (image.origin ===
             new URL(origin || "https://review.invalid").origin ||
             (mode === "review" && image.hostname.endsWith(".pages.dev")) ||
-            image.hostname === "assets.launchloom.wrazyhq.com" ||
-            image.hostname === "assets.launchloom.wrazyos.com");
+            image.hostname === "assets.launchloom.wrazyhq.com");
       } catch {}
       add(
         "open-graph-image",
@@ -267,8 +266,7 @@ export async function auditRouteContent({
           ok =
             url.protocol === "https:" &&
             assets.has(src) &&
-            (url.hostname === "assets.launchloom.wrazyhq.com" ||
-              url.hostname === "assets.launchloom.wrazyos.com");
+            url.hostname === "assets.launchloom.wrazyhq.com";
       } catch {}
       imageObservations.push({ src, local, status: ok ? "pass" : "fail" });
       add(

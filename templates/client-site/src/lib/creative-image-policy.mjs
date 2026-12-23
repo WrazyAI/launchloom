@@ -22,8 +22,7 @@ export function isSafeSealedImageUrl(value) {
   try {
     const parsed = new URL(url);
     return parsed.protocol === "https:" &&
-      (parsed.hostname === "assets.launchloom.wrazyhq.com" ||
-        parsed.hostname === "assets.launchloom.wrazyos.com") &&
+      parsed.hostname === "assets.launchloom.wrazyhq.com" &&
       parsed.username === "" && parsed.password === "" && parsed.port === "" &&
       parsed.pathname.startsWith("/") &&
       !parsed.pathname.split("/").some((part) => part === "." || part === "..");

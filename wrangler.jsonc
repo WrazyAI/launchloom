@@ -23,7 +23,6 @@
   },
   "routes": [
     { "pattern": "api.launchloom.wrazyhq.com", "custom_domain": true },
-    { "pattern": "api.launchloom.wrazyos.com", "custom_domain": true },
   ],
   "r2_buckets": [{ "binding": "ASSETS", "bucket_name": "launchloom-assets" }],
   "assets": {
@@ -67,8 +66,7 @@
   },
   "vars": {
     "ASSET_BASE_URL": "https://assets.launchloom.wrazyhq.com",
-    "PLATFORM_ORIGINS": "https://api.launchloom.wrazyhq.com,https://launchloom-bhl.pages.dev,https://launchloom.wrazyhq.com,https://api.launchloom.wrazyos.com,https://launchloom.wrazyos.com",
+    "PLATFORM_ORIGINS": "https://api.launchloom.wrazyhq.com,https://launchloom-bhl.pages.dev,https://launchloom.wrazyhq.com",
     "PREVIEW_ORIGIN": "https://launchloom-api.dark-sound-e4eb.workers.dev",
-    "ADMIN_LEGACY_ORIGINS": "https://api.launchloom.wrazyos.com",
   },
 }
