@@ -8,7 +8,6 @@ export const MAX_CLIENT_IMAGE_CACHE_BYTES = 64 * 1024 * 1024;
 const CLIENT_IMAGE_TIMEOUT_MS = 15_000;
 const ALLOWED_ORIGINS = new Set([
   "https://assets.launchloom.wrazyhq.com",
-  "https://assets.launchloom.wrazyos.com",
 ]);
 const ALLOWED_PATH =
   /^\/intakes\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.(?:png|webp|jpg|jpeg|avif)$/iu;

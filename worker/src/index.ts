@@ -142,7 +142,6 @@ export interface Env {
   NEON_AUTH_BASE_URL?: string;
   NEON_AUTH_COOKIE_SECRET?: string;
   ADMIN_PUBLIC_ORIGIN?: string;
-  ADMIN_LEGACY_ORIGINS?: string;
   ADMIN_DATABASE_URL?: string;
   OPERATIONS_DATABASE_URL?: string;
   OPERATIONS_RECONCILE_MODE?: string;
@@ -700,9 +699,7 @@ function safeGenerationUrl(value: unknown) {
       host === "github.com" ||
       host.endsWith(".pages.dev") ||
       host === "launchloom.wrazyhq.com" ||
-      host.endsWith(".wrazyhq.com") ||
-      host === "launchloom.wrazyos.com" ||
-      host.endsWith(".wrazyos.com");
+      host.endsWith(".wrazyhq.com");
     url.username = "";
     url.password = "";
     return allowed ? url.href : "";

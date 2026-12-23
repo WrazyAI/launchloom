@@ -37,7 +37,6 @@ export interface AdminAuthEnv {
   NEON_AUTH_BASE_URL?: string;
   NEON_AUTH_COOKIE_SECRET?: string;
   ADMIN_PUBLIC_ORIGIN?: string;
-  ADMIN_LEGACY_ORIGINS?: string;
 }
 
 export interface VerifiedSession {
@@ -79,7 +78,6 @@ type NeonConfig = {
   baseUrl: string;
   cookieSecret: string;
   publicOrigin: string;
-  trustedOrigins: string[];
 };
 
 type AuthRoute = {
@@ -143,19 +141,6 @@ function isTrustedAdminOrigin(value: string | undefined) {
   }
 }
 
-function parseLegacyAdminOrigins(value: string | undefined) {
-  if (!value?.trim()) return { origins: [] as string[], invalid: false };
-  const parts = value.split(",").map((part) => part.trim()).filter(Boolean);
-  if (parts.length === 0 || parts.length > 8) return { origins: [] as string[], invalid: true };
-  const origins: string[] = [];
-  for (const part of parts) {
-    const origin = isTrustedAdminOrigin(part);
-    if (!origin) return { origins: [] as string[], invalid: true };
-    if (!origins.includes(origin)) origins.push(origin);
-  }
-  return { origins, invalid: false };
-}
-
 function readiness(env: AdminAuthEnv) {
   const missing: string[] = [];
   if (env.ADMIN_AUTH_MODE !== "neon") missing.push("ADMIN_AUTH_MODE=neon");
@@ -163,7 +148,6 @@ function readiness(env: AdminAuthEnv) {
   if (!env.NEON_AUTH_COOKIE_SECRET || env.NEON_AUTH_COOKIE_SECRET.length < MIN_COOKIE_SECRET_LENGTH)
     missing.push("NEON_AUTH_COOKIE_SECRET");
   if (!isTrustedAdminOrigin(env.ADMIN_PUBLIC_ORIGIN)) missing.push("ADMIN_PUBLIC_ORIGIN");
-  if (parseLegacyAdminOrigins(env.ADMIN_LEGACY_ORIGINS).invalid) missing.push("ADMIN_LEGACY_ORIGINS");
   return missing;
 }
 
@@ -176,12 +160,10 @@ function requireNeonConfig(env: AdminAuthEnv): NeonConfig {
   const missing = readiness(env);
   if (missing.length > 0) throw new AdminAuthConfigError(missing);
   const publicOrigin = isTrustedAdminOrigin(env.ADMIN_PUBLIC_ORIGIN)!;
-  const legacy = parseLegacyAdminOrigins(env.ADMIN_LEGACY_ORIGINS);
   return {
     baseUrl: isHttpsUrl(env.NEON_AUTH_BASE_URL, true)!,
     cookieSecret: env.NEON_AUTH_COOKIE_SECRET!,
     publicOrigin,
-    trustedOrigins: [publicOrigin, ...legacy.origins.filter((origin) => origin !== publicOrigin)],
   };
 }
 
@@ -603,8 +585,8 @@ export async function proxyAdminAuth(request: Request, env: AdminAuthEnv): Promi
   }
 
   const requestUrl = new URL(request.url);
-  if (!config.trustedOrigins.includes(requestUrl.origin)) return notFound();
-  const activeOrigin = requestUrl.origin;
+  if (requestUrl.origin !== config.publicOrigin) return notFound();
+  const activeOrigin = config.publicOrigin;
   if (!requestUrl.pathname.startsWith(AUTH_PATH_PREFIX)) return notFound();
 
   const path = requestUrl.pathname.slice(AUTH_PATH_PREFIX.length).replace(/\/$/u, "");
@@ -729,10 +711,7 @@ export async function readNeonSession(
   const config = requireNeonConfig(env);
   const cookieHeader = request.headers.get("cookie") || "";
   if (!NEON_AUTH_COOKIE_PATTERN.test(cookieHeader)) return { session: null, setCookies: [] };
-  const requestOrigin = new URL(request.url).origin;
-  const activeOrigin = config.trustedOrigins.includes(requestOrigin)
-    ? requestOrigin
-    : config.publicOrigin;
+  const activeOrigin = config.publicOrigin;
 
   let authModule: NeonAuthModule;
   try {
